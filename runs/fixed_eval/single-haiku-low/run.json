@@ -1,0 +1,29 @@
+{
+  "run_name": "single-haiku-low",
+  "split": "fixed_eval",
+  "engine_spec": "labeler.pipeline:build_single",
+  "engine_kwargs": {
+    "prefilter": "none"
+  },
+  "engine": {
+    "engine": "single",
+    "role": {
+      "role": "single",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "method": "m1",
+    "confidence_threshold": 0.0,
+    "prefilter": "none",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "3130cb5-dirty",
+  "started_at": "2026-12-09T11:34:25+00:00",
+  "reason": "final: single-model baseline (tier-1 model, effort low, no tier 0), chosen on dev_val in experiments/05_llm_single"
+}

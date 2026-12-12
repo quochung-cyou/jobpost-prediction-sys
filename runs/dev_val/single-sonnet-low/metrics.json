@@ -1,0 +1,68 @@
+{
+  "n": 400,
+  "n_fraud": 100,
+  "confusion": {
+    "1": {
+      "VIOLATING": 12,
+      "NEEDS_REVIEW": 40,
+      "ALLOWED": 48
+    },
+    "0": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 65,
+      "ALLOWED": 235
+    }
+  },
+  "review_rate": 0.2625,
+  "review_rate_on_legit": 0.21666666666666667,
+  "cost_usd_total": 3.32381324,
+  "cost_usd_per_1k": 8.3095331,
+  "latency_ms_p50": 3754.3276908108965,
+  "latency_ms_p95": 5002.749140420926,
+  "flagged": {
+    "precision": 0.4444444444444444,
+    "recall": 0.52,
+    "f1": 0.4792626728110599,
+    "precision_at_prod_prevalence": 0.10886006997548762,
+    "f1_at_prod_prevalence": 0.18003126320123988,
+    "ci95": {
+      "precision": [
+        0.37208821833557565,
+        0.5135135135135135
+      ],
+      "recall": [
+        0.42,
+        0.61
+      ],
+      "f1": [
+        0.4,
+        0.548091814159292
+      ]
+    }
+  },
+  "strict": {
+    "precision": 1.0,
+    "recall": 0.12,
+    "f1": 0.21428571428571425,
+    "precision_at_prod_prevalence": 1.0,
+    "f1_at_prod_prevalence": 0.21428571428571425,
+    "ci95": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        0.06,
+        0.19
+      ],
+      "f1": [
+        0.11320754716981131,
+        0.319327731092437
+      ]
+    }
+  },
+  "decided_by": {
+    "single:claude-sonnet-5-5": 400
+  },
+  "complete": true
+}

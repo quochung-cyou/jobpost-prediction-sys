@@ -1,0 +1,5 @@
+{
+  "source_sha256": "7d107886db19407153d1f600d1d7d7077b55df92a8ac044b74c736304666c0c4",
+  "source_files": 146,
+  "hash": "sha256 of '<path>\\0<sha256>\\n' per file under web/ (no node_modules, dot-files, README.md), sorted by path"
+}

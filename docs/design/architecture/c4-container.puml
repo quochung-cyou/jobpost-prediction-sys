@@ -1,0 +1,87 @@
+@startuml c4-container
+!$TECHN_FONT_SIZE = 13
+!include <C4/C4_Container>
+LAYOUT_LANDSCAPE()
+
+skinparam defaultFontSize 15
+UpdateRelStyle("#222222", "#555555")
+skinparam wrapWidth 230
+skinparam nodesep 45
+skinparam ranksep 95
+
+title Docket labeling system: architecture
+
+Person(analyst, "Trust & Safety analyst", "Works the review queue: confirms or overturns the labels the models could not settle.")
+Person(admin, "Policy admin", "Edits, dry-runs and publishes policy versions, then watches the re-label.")
+System_Ext(mkt, "Marketplace backend", "Sends every new or edited job posting for labeling, reads the label back, and acts on label events: distribute, remove or hold the posting.")
+Person(dataops, "Data / ops analyst", "Watches quality, cost and latency on dashboards.")
+System_Ext(bedrock, "Amazon Bedrock", "Hosts the two language models: Haiku 5.5 for tier 1, Opus 5.5 for tier 2 (us.* profiles from us-west-2).")
+
+System_Boundary(docket, "Docket labeling system") {
+  Container(web, "Analyst web app", "React 19, TypeScript, Vite, Tailwind, shadcn/ui", "The screens analysts and admins use: review queue, posting case, policy editor, pipeline health. Static files, served by the API at /.")
+  Container(api, "Labeling API", "Python, FastAPI", "The one way in. Intake: POST /v1/postings (:batch for backfills). Labels and reviews. Policies: draft, validate, diff, dry run, publish. Re-label. Stats. Verifies Keycloak JWTs against the realm JWKS and checks roles.")
+  Container(keycloak, "Keycloak", "OIDC identity provider, realm docket", "Signs analysts and admins in with SSO. Clients: docket-web (PKCE, the web app), marketplace (client credentials), grafana (authorization code). Roles: analyst, policy_admin.")
+  ContainerDb(pg, "Operational database", "PostgreSQL: databases docket and keycloak", "Postings, labels and their history, reviews, policy versions, dry runs, re-label runs, the job ledger and the outbox. Serves the app, never analytics. Every app service connects with LABELER_DATABASE_URL.")
+  Container(orch, "Orchestrator", "Python", "Drives each posting through the cascade: runs the tier-0 pre-filter in process, sends model calls, applies the routing rules, writes the label. Also drives dry runs and re-labels.")
+  Container(relay, "Outbox relay", "Python", "Moves committed outbox rows to Kafka in order, so a job is never lost or sent twice. Also republishes due retries and records dead letters.")
+  ContainerQueue(kafka, "Kafka", "Apache Kafka 3.9, topic prefix labeler.", "Jobs between the steps, and the label events:\nlabel-requests.live, .backfill\nmodel-calls.tier1.live, .backfill\nmodel-calls.tier2.live, .backfill\nmodel-results.live, .backfill\nretry.1s, .5s, .30s, .120s; dlq\nlabel-events")
+  Container(t2, "Tier-2 worker", "Python, Opus 5.5 escalation agent", "Re-reads the about 24% of postings tier 1 cannot settle, with tier 1's notes, the 3 most similar labeled postings and read-only tools.")
+  Container(t1, "Tier-1 worker", "Python, Haiku 5.5 labeling agent", "Reads every posting against the policy and returns the label, the policy sections it breaks and verbatim quotes as evidence.")
+  Boundary(analytics, "Analytics") {
+    ContainerDb(ch, "Data warehouse", "ClickHouse", "A Kafka engine table reads label-events into ReplacingMergeTree fact tables: labels and reviews over time. Separate from the operational database.")
+    Container(grafana, "Dashboards", "Grafana", "Quality (overturn rate, review share, drift), cost per 1,000 postings, latency p50 / p95, throughput. Signs in through Keycloak (client grafana).")
+  }
+}
+
+Boundary(dev, "Development and evaluation (not deployed)") {
+  Container(cli, "labeler CLI", "Python, uv", "Fetches the datasets, trains the tier-0 models, runs evaluations and the red team, computes the cost model.")
+  ContainerDb(runs, "Run records", "files: runs/, artifacts/llm_cache/", "Every evaluation run with the model responses it recorded, so any run replays without model calls.")
+  System_Ext(hf, "Hugging Face Hub", "Public job-posting datasets at pinned revisions.")
+}
+
+Rel_R(mkt, api, "1. each new or edited posting; later reads its label", "HTTPS/JSON, Keycloak service-account token: POST /v1/postings, GET /v1/postings/{job_id}")
+Rel_R(api, pg, "2. posting, job ledger row and outbox command, one transaction", "SQL")
+Rel_L(relay, pg, "3. reads committed outbox rows", "SQL")
+Rel_R(relay, kafka, "4. publishes jobs and label events", "Kafka producer")
+Rel_L(kafka, orch, "5. label requests, model results", "label-requests.*, model-results.*")
+Rel_L(orch, pg, "6. run state; next model call into the outbox; the label and its event", "SQL, one transaction per step")
+Rel_R(kafka, t1, "7. tier-1 calls", "model-calls.tier1.*")
+Rel_R(t1, bedrock, "8. one structured-output call (+ one repair turn)", "HTTPS: Haiku 5.5")
+Rel_L(t1, kafka, "9. answers", "model-results.*")
+Rel_R(kafka, t2, "escalations", "model-calls.tier2.*")
+Rel_R(t2, bedrock, "up to 4 tool turns", "HTTPS: Opus 5.5")
+Rel_L(t2, kafka, "answers", "model-results.*")
+Rel_L(kafka, mkt, "10. label events: posting.labeled, label.changed, review.completed", "label-events")
+
+Rel_R(analyst, web, "works the review queue", "HTTPS")
+Rel_R(admin, web, "drafts, dry-runs, publishes policies", "HTTPS")
+Rel_D(web, api, "labels, reviews, policies, dry runs, re-labels, stats", "HTTPS/JSON, Keycloak bearer token")
+Rel_R(web, keycloak, "signs in", "OIDC with PKCE, client docket-web")
+Rel_R(api, keycloak, "verifies JWTs", "JWKS of realm docket")
+Rel_D(keycloak, pg, "stores the realm", "database keycloak, JDBC")
+
+Rel_R(kafka, ch, "label events into fact tables", "label-events, Kafka engine table")
+Rel_L(grafana, ch, "queries the facts", "SQL over HTTP")
+Rel_L(dataops, grafana, "reads dashboards", "HTTPS")
+
+Rel_L(cli, orch, "trained tier-0 model files, shipped in the image", "models/")
+Rel_R(cli, hf, "fetches datasets", "HTTPS")
+Rel_R(cli, runs, "writes runs and recorded responses; replays them", "files")
+
+Lay_D(analyst, admin)
+Lay_D(admin, mkt)
+Lay_D(keycloak, pg)
+Lay_U(orch, relay)
+Lay_D(ch, t1)
+Lay_U(t2, t1)
+Lay_D(grafana, bedrock)
+
+HIDE_STEREOTYPE()
+legend right
+|<#08427B><color:#FFFFFF> Person </color>|
+|<#438DD5><color:#FFFFFF> Container: one deployable part of the system </color>|
+|<#999999><color:#FFFFFF> External system </color>|
+|<#FFFFFF><color:#333333> Dashed frame: boundary </color>|
+|<#FFFFFF><color:#333333> **1 to 10**: one posting, from intake to its label event </color>|
+endlegend
+@enduml

@@ -1,0 +1,411 @@
+{
+ "window": {
+  "from": "2026-12-10T01:44:18.090Z",
+  "to": "2026-12-11T01:44:18.090Z",
+  "labels": 401
+ },
+ "baseline": {
+  "from": "2026-11-12T01:44:18.090Z",
+  "to": "2026-12-10T01:44:18.090Z",
+  "labels": 0
+ },
+ "source": null,
+ "population": "labels of new content (live, backfill, seed); re-label rows and re-stored copies excluded",
+ "label_mix": {
+  "VIOLATING": {
+   "window": 0.0324,
+   "baseline": null,
+   "delta": null
+  },
+  "ALLOWED": {
+   "window": 0.6459,
+   "baseline": null,
+   "delta": null
+  },
+  "NEEDS_REVIEW": {
+   "window": 0.3217,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "needs_review_rate": {
+  "window": 0.3217,
+  "baseline": null,
+  "delta": null
+ },
+ "decided_by": {
+  "tier1": {
+   "window": 0.6658,
+   "baseline": null,
+   "delta": null
+  },
+  "tier2": {
+   "window": 0.3342,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "tier2_rate": {
+  "window": 0.3342,
+  "baseline": null,
+  "delta": null
+ },
+ "escalation_rate": {
+  "window": 0.3342,
+  "baseline": null,
+  "delta": null
+ },
+ "escalation_reasons": {
+  "injection_flag": {
+   "window": 0.0025,
+   "baseline": null,
+   "delta": null
+  },
+  "injection_reported": {
+   "window": 0.0025,
+   "baseline": null,
+   "delta": null
+  },
+  "label_disagreement": {
+   "window": 0.1621,
+   "baseline": null,
+   "delta": null
+  },
+  "low_confidence": {
+   "window": 0.015,
+   "baseline": null,
+   "delta": null
+  },
+  "review_low_risk": {
+   "window": 0.1571,
+   "baseline": null,
+   "delta": null
+  },
+  "risk_disagreement": {
+   "window": 0.0923,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "repair_rate": {
+  "window": 0.0374,
+  "baseline": null,
+  "delta": null
+ },
+ "section_hit_rates": {
+  "§2": {
+   "window": 0.005,
+   "baseline": null,
+   "delta": null
+  },
+  "§4": {
+   "window": 0.0274,
+   "baseline": null,
+   "delta": null
+  },
+  "§5": {
+   "window": 0.2294,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "injection_flag_rate": {
+  "window": 0.0025,
+  "baseline": null,
+  "delta": null
+ },
+ "item_error_rate": {
+  "window": 0.0,
+  "baseline": null,
+  "delta": null
+ },
+ "risk": {
+  "edges": [
+   0.0,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7,
+   1.0
+  ],
+  "window": [
+   0.6658,
+   0.0349,
+   0.0299,
+   0.0175,
+   0.01,
+   0.015,
+   0.01,
+   0.01,
+   0.207
+  ],
+  "baseline": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "psi": null,
+  "n": {
+   "window": 401,
+   "baseline": 0
+  },
+  "missing": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "confidence": {
+  "edges": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "window": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0499,
+   0.1397,
+   0.182,
+   0.3516,
+   0.2768
+  ],
+  "baseline": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "psi": null,
+  "n": {
+   "window": 401,
+   "baseline": 0
+  }
+ },
+ "posting_chars": {
+  "window": {
+   "p50": 2392.5,
+   "p95": 5106.3,
+   "n": 400
+  },
+  "baseline": {
+   "p50": null,
+   "p95": null,
+   "n": 0
+  }
+ },
+ "missingness": {
+  "title": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "company_profile": {
+   "window": 0.3,
+   "baseline": null,
+   "delta": null
+  },
+  "description": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "requirements": {
+   "window": 0.135,
+   "baseline": null,
+   "delta": null
+  },
+  "benefits": {
+   "window": 0.395,
+   "baseline": null,
+   "delta": null
+  },
+  "location": {
+   "window": 0.0275,
+   "baseline": null,
+   "delta": null
+  },
+  "department": {
+   "window": 0.6225,
+   "baseline": null,
+   "delta": null
+  },
+  "salary_range": {
+   "window": 0.81,
+   "baseline": null,
+   "delta": null
+  },
+  "employment_type": {
+   "window": 0.2,
+   "baseline": null,
+   "delta": null
+  },
+  "required_experience": {
+   "window": 0.395,
+   "baseline": null,
+   "delta": null
+  },
+  "required_education": {
+   "window": 0.4775,
+   "baseline": null,
+   "delta": null
+  },
+  "industry": {
+   "window": 0.2925,
+   "baseline": null,
+   "delta": null
+  },
+  "function": {
+   "window": 0.3675,
+   "baseline": null,
+   "delta": null
+  },
+  "no_company_logo": {
+   "window": 0.3175,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "not_provided": {
+  "title": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "company_profile": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "description": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "requirements": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "benefits": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "location": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "department": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "salary_range": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "employment_type": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "required_experience": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "required_education": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "industry": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "function": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "telecommuting": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "has_company_logo": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  },
+  "has_questions": {
+   "window": 0.0,
+   "baseline": null,
+   "delta": null
+  }
+ },
+ "content_unavailable": {
+  "window": 1,
+  "baseline": 0
+ },
+ "model": {
+  "cost_per_label_usd": {
+   "window": 0.007591,
+   "baseline": null,
+   "delta": null
+  },
+  "tokens_per_label": {
+   "window": 15963.630923,
+   "baseline": null,
+   "delta": null
+  },
+  "engine_latency_ms": {
+   "window": {
+    "p50": 3804.3,
+    "p95": 13937.7,
+    "n": 401
+   },
+   "baseline": {
+    "p50": null,
+    "p95": null,
+    "n": 0
+   }
+  }
+ },
+ "not_available": {
+  "language": "no language detection is stored with a posting",
+  "link_domains": "links are not fetched (and EMSCAD masks URLs); no domain or redirect host is stored",
+  "templated_share": "postings are not fingerprinted into template clusters"
+ }
+}

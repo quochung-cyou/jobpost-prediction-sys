@@ -1,0 +1,76 @@
+{
+ "id": 42,
+ "relabel_job_id": 42,
+ "policy_version": "v2",
+ "previous_version": "v1",
+ "scope": "affected",
+ "scope_requested": "affected",
+ "since_days": 30,
+ "force": false,
+ "selected": 22,
+ "done": 4,
+ "changed": 1,
+ "failed": 6,
+ "skipped": 1,
+ "status": "paused",
+ "trigger": "publish",
+ "created_by": "admin",
+ "started_at": "2026-12-09T06:30:00Z",
+ "finished_at": null,
+ "selection": {
+  "window_total": 29,
+  "reasons": {
+   "label": 15,
+   "cited": 0,
+   "hint": 2,
+   "hint_new": 5,
+   "global_change": 0,
+   "scope_all": 0,
+   "failed": 0,
+   "in_flight": 0
+  },
+  "by_version": {
+   "v1": 29
+  }
+ },
+ "transitions": {
+  "NEEDS_REVIEW->VIOLATING": 1,
+  "VIOLATING->VIOLATING": 2
+ },
+ "sample_changes": [
+  {
+   "job_id": "4651",
+   "title": "Make Easy Money at Home",
+   "reason": "label",
+   "old_label": "NEEDS_REVIEW",
+   "new_label": "VIOLATING",
+   "old_sections": [
+    "§4"
+   ],
+   "new_sections": [
+    "§4",
+    "§6"
+   ]
+  }
+ ],
+ "aborted_by": null,
+ "resumed_by": null,
+ "selection_done": true,
+ "chunk_size": 10,
+ "chunks": 3,
+ "chunks_passed": 0,
+ "breaker": {
+  "error_max_share": 0.1,
+  "trips": 1,
+  "from_chunk": 1,
+  "paused_at": "2026-12-09T06:41:00Z",
+  "paused_reason": "breaker",
+  "detail": {
+   "chunk": 1,
+   "n": 10,
+   "item_errors": 6,
+   "share": 0.6,
+   "from_chunk": 1
+  }
+ }
+}

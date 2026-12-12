@@ -1,0 +1,59 @@
+{
+  "run_name": "policy-v2-haiku-current",
+  "split": "dev_val",
+  "engine_spec": "labeler.pipeline:build_single",
+  "engine_kwargs": {
+    "prefilter": "none",
+    "model": "claude-haiku-5-5",
+    "effort": "low"
+  },
+  "engine": {
+    "engine": "single",
+    "role": {
+      "role": "single",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "method": "m1",
+    "confidence_threshold": 0.0,
+    "prefilter": "none",
+    "detector": true,
+    "deadline_s": 55.0,
+    "fingerprint": {
+      "prompt": "dc3e36ff49333c41",
+      "profiles": {
+        "claude-haiku-5-5": "us.anthropic.claude-haiku-5-5"
+      },
+      "code": "41c800c3bce8cf29",
+      "fewshot": "e9bfbfda62a4148e",
+      "tier0_artifacts": "85ef440e42fb223b",
+      "libraries": {
+        "anthropic": "2.18.0",
+        "lightgbm": "4.7.0",
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "pydantic": "2.14.4",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      }
+    }
+  },
+  "policy_version": "v2",
+  "policy_hash": "227e70b914216325",
+  "git_sha": "d0891cf-dirty",
+  "started_at": "2026-12-09T23:01:46+00:00",
+  "reason": null,
+  "concurrency": 4,
+  "sessions": [
+    {
+      "started_at": "2026-12-09T23:01:46+00:00",
+      "git_sha": "d0891cf-dirty",
+      "concurrency": 4,
+      "reason": null,
+      "items_done_before": 0
+    }
+  ]
+}

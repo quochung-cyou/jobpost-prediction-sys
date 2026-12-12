@@ -1,0 +1,56 @@
+{
+ "by_label": {
+  "NEEDS_REVIEW": 7,
+  "ALLOWED": 14,
+  "VIOLATING": 9
+ },
+ "by_section": {
+  "§1": 2,
+  "§2": 2,
+  "§3": 1,
+  "§4": 6,
+  "§5": 8,
+  "§6": 3
+ },
+ "by_decided_by": {
+  "tier2:claude-opus-5-5": 9,
+  "fallback": 1,
+  "tier1:claude-haiku-5-5": 20
+ },
+ "queue": {
+  "live": 1,
+  "backfill": 7,
+  "failed": 0,
+  "oldest_live_wait_s": 0.4,
+  "detail": {
+   "live": {
+    "queued": 1,
+    "leased": 0,
+    "dead": 0
+   },
+   "backfill": {
+    "queued": 7,
+    "leased": 0,
+    "dead": 0
+   }
+  }
+ },
+ "cost_usd_24h": 0.11627,
+ "labels_24h": 30,
+ "cost_per_1k_usd": 3.8757,
+ "latency_ms": {
+  "p50": 1516.4,
+  "p95": 10666.4,
+  "n": 27
+ },
+ "within_60s_share": 0.963,
+ "engine_latency_ms": {
+  "p50": 1126.4,
+  "p95": 10266.4,
+  "n": 30
+ },
+ "review_rate": 0.2333,
+ "reviewed": 6,
+ "overturn_rate": 0.3333,
+ "postings": 30
+}

@@ -1,0 +1,20 @@
+{
+  "job_id": "demo-1",
+  "title": "Backend Engineer",
+  "location": "GB, LND, London",
+  "department": "Engineering",
+  "salary_range": "60000-75000",
+  "employment_type": "Full-time",
+  "required_experience": "Mid-Senior level",
+  "required_education": "Bachelor's Degree",
+  "industry": "Computer Software",
+  "function": "Engineering",
+  "company_profile": "Acme builds warehouse management software used by 300 logistics companies across Europe. We are 80 people, based in Shoreditch.",
+  "description": "Design, build and run the Python services behind our order-routing API. You will own features from design to production, take part in an on-call rotation of one week in six, and review code with a team of nine engineers.",
+  "requirements": "5 years of Python in production. Experience with PostgreSQL and message queues. Comfortable debugging distributed systems.",
+  "benefits": "25 days of holiday, private health insurance, 5% pension contribution, a yearly learning budget of 1,500 GBP.",
+  "has_company_logo": true,
+  "has_questions": true,
+  "telecommuting": false,
+  "wait_seconds": 20
+}

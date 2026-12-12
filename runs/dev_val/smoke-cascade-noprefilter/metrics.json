@@ -1,0 +1,69 @@
+{
+  "n": 30,
+  "n_fraud": 8,
+  "confusion": {
+    "1": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 1,
+      "ALLOWED": 7
+    },
+    "0": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 7,
+      "ALLOWED": 15
+    }
+  },
+  "review_rate": 0.26666666666666666,
+  "review_rate_on_legit": 0.3181818181818182,
+  "cost_usd_total": 0.385015334,
+  "cost_usd_per_1k": 12.833844466666665,
+  "latency_ms_p50": 3808.746461421065,
+  "latency_ms_p95": 39416.06288314901,
+  "flagged": {
+    "precision": 0.125,
+    "recall": 0.125,
+    "f1": 0.125,
+    "precision_at_prod_prevalence": 0.019604130738108076,
+    "f1_at_prod_prevalence": 0.03389275713985832,
+    "ci95": {
+      "precision": [
+        0.0,
+        0.375
+      ],
+      "recall": [
+        0.0,
+        0.375
+      ],
+      "f1": [
+        0.0,
+        0.375
+      ]
+    }
+  },
+  "strict": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "precision_at_prod_prevalence": 0.0,
+    "f1_at_prod_prevalence": 0.0,
+    "ci95": {
+      "precision": [
+        0.0,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.0
+      ],
+      "f1": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "decided_by": {
+    "tier1:claude-haiku-5-5": 25,
+    "tier2:claude-opus-5-5": 5
+  },
+  "complete": false
+}

@@ -1,0 +1,48 @@
+@startuml policy-change
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam defaultFontColor #18181B
+skinparam roundCorner 6
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #3B5B8C
+skinparam ActivityDiamondBackgroundColor #FFF4E0
+skinparam ActivityDiamondBorderColor #B7791F
+skinparam ActivityDiamondFontSize 14
+skinparam NoteBackgroundColor #FAFAFA
+skinparam NoteBorderColor #888888
+skinparam NoteFontSize 13
+
+title Policy change: draft, dry run, publish, re-label
+
+start
+:**Draft** a policy version (policy admin, in the UI);
+:**Validate**; read the **diff** against the active version;
+note right
+  **Rollback**: publish the previous,
+  unchanged version through
+  this same path; each label
+  stores its policy version,
+  so it is clear what to re-label
+end note
+:**Dry run** on recent postings, re-label queue:
+which labels change, by section; errors; cost
+(about $11 for 2,000 postings);
+if (**Publish gate**: a finished, error-free\ndry run of exactly this content?) then (yes)
+  :**Publish**;
+else (no)
+  :Publish refused;
+  stop
+endif
+repeat
+  :**Re-label** the next chunk of the diff's scope
+  on the re-label queue, with progress;
+  if (more than 1% of the\nchunk's postings fail?) then (yes)
+    :**Paused**: an admin
+    resumes or aborts;
+  else (no)
+  endif
+repeat while (chunks left?) is (yes) not (no)
+:Re-label finished;
+stop
+@enduml

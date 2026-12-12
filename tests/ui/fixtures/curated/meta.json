@@ -1,0 +1,6 @@
+{
+ "kind": "curated",
+ "source": "tests/ui/mock_cases.yaml: hand-written labels, reviews, a paused re-label and a dry run over real dev_train postings, for the browser tests' edge states (never the public demo)",
+ "tool": "python -m tests.ui.mockdata build",
+ "reviews": 6
+}

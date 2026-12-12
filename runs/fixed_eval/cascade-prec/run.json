@@ -1,0 +1,50 @@
+{
+  "run_name": "cascade-prec",
+  "split": "fixed_eval",
+  "engine_spec": "labeler.pipeline:build_cascade",
+  "engine_kwargs": {
+    "prefilter": "ensemble-fast",
+    "use_precedents": true
+  },
+  "engine": {
+    "engine": "cascade",
+    "tier1": {
+      "role": "tier1",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "tier2": {
+      "role": "tier2",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "max_tokens": 8000,
+      "timeout_s": 40,
+      "max_tool_calls": 4
+    },
+    "use_precedents": true,
+    "method": "m1",
+    "routing": {
+      "t1_confidence": 0.75,
+      "t2_confidence": 0.5,
+      "risk_high": 0.3,
+      "risk_low": 0.02,
+      "review_high_risk": true,
+      "trust_low_risk_allowed": true,
+      "escalate_review_low_risk": true,
+      "escalate_all": false,
+      "tier0_allow_below": 0.0
+    },
+    "prefilter": "ensemble:ensemble_fast (models manifest 2026-12-09T11:24:16+00:00)",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "d4f40cb-dirty",
+  "started_at": "2026-12-09T11:42:31+00:00",
+  "reason": "completes the aborted look: this is the policy-grounded default chosen on dev_val (no gate, precedents on; paired dF1 +0.034, CI +0.016..+0.055 vs precedents off). The cascade-noprec look above used the gated option's precedent setting by mistake; both are reported",
+  "resumed_at": "2026-12-09T12:36:08+00:00"
+}

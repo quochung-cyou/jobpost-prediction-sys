@@ -1,0 +1,42 @@
+{
+  "base_repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "base_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "max_len": 256,
+  "target_cols": [
+    "fraudulent"
+  ],
+  "checkpoint": "epoch_2.pt",
+  "epoch": 2,
+  "holdout_fold": 4,
+  "holdout_metrics_torch": {
+    "fraudulent": {
+      "roc_auc": 0.9806861487807762,
+      "pr_auc": 0.7998788090262714
+    }
+  },
+  "field_budgets": {
+    "title": 24,
+    "company_profile": 64,
+    "description": 160,
+    "requirements": 48
+  },
+  "quantization": {
+    "variant": "qint8_pc_rr_constb",
+    "weight_type": "QInt8",
+    "per_channel": true,
+    "reduce_range": true,
+    "const_b_only": true
+  },
+  "calibration": {
+    "method": "platt",
+    "a": 0.5645540952682495,
+    "b": -2.239506959915161,
+    "fit_on": "dev_train fold 4 (3416 rows)",
+    "train_prior": 0.039227166276346606,
+    "holdout_int8": {
+      "roc_auc": 0.979838012860742,
+      "pr_auc": 0.7960293298271653,
+      "brier": 0.01607285772361374
+    }
+  }
+}

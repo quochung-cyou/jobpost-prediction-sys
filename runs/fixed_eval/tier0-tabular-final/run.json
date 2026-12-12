@@ -1,0 +1,25 @@
+{
+  "run_name": "tier0-tabular-final",
+  "split": "fixed_eval",
+  "engine_spec": "labeler.prefilter.engines:build_classifier_engine",
+  "engine_kwargs": {
+    "model": "tabular",
+    "encoder": "off",
+    "t_low": 0.029370842033415494,
+    "t_high": 0.24878432982889212
+  },
+  "engine": {
+    "name": "tier0-tabular",
+    "model": "tabular",
+    "score_key": "tabular",
+    "t_low": 0.029370842033415494,
+    "t_high": 0.24878432982889212,
+    "scale": "P(fraud) at the 4.84% production prior",
+    "models_manifest_created_at": "2026-12-09T11:24:16+00:00"
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "3130cb5-dirty",
+  "started_at": "2026-12-09T11:29:42+00:00",
+  "reason": "tier-0 baselines final"
+}

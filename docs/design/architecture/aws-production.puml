@@ -1,0 +1,41 @@
+@startuml aws-production
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontSize 15
+UpdateRelStyle("#222222", "#555555")
+skinparam wrapWidth 210
+skinparam nodesep 40
+skinparam ranksep 60
+HIDE_STEREOTYPE()
+
+System_Ext(mkt, "Marketplace", "submits postings, acts on labels")
+Person(analyst, "Analysts", "review held postings, edit the policy")
+System_Boundary(aws, "AWS, us-west-2") {
+  Container(api, "API + analyst UI", "API Gateway, WAF, ECS Fargate", "replies accepted at once")
+  Container(kc, "Keycloak", "ECS Fargate", "sign-in for analysts and the marketplace")
+  ContainerDb(aurora, "Aurora PostgreSQL", "system of record", "postings, labels, policy versions, outbox")
+  Container(relay, "Outbox relay", "ECS Fargate", "moves saved commands and label events to the queue")
+  ContainerQueue(msk, "Amazon MSK (Kafka)", "queue", "live and re-label queues per tier, label events")
+  Container(orch, "Orchestrator", "ECS Fargate", "tier 0 on CPU, routing, decision rule")
+  Container(workers, "Tier-1 and tier-2 workers", "ECS Fargate", "one model call per job")
+  System_Ext(bedrock, "Amazon Bedrock", "Haiku 5.5, Opus 5.5")
+  ContainerDb(os, "OpenSearch", "precedents", "similar decided postings; replaces the in-memory search of the built system")
+  ContainerDb(ch, "ClickHouse + Grafana", "analytics", "months of labels, off the main database")
+}
+Rel(mkt, api, "1. POST posting")
+Rel(analyst, api, "UI")
+Rel(api, kc, "verifies tokens")
+Lay_D(mkt, analyst)
+Rel(api, aurora, "1. posting + first command, one transaction")
+Rel(relay, aurora, "2. reads saved commands")
+Rel(relay, msk, "2. publishes")
+Rel(msk, orch, "3. next step, results")
+Rel(orch, aurora, "3. state + next command; 5. label + label event, one transaction")
+Rel(msk, workers, "model-call jobs")
+Rel(workers, bedrock, "4. call model")
+Rel(workers, aurora, "4. save the answer")
+Rel(workers, msk, "4. result")
+Rel(workers, os, "similar postings (tier 2)")
+Rel_Back(mkt, msk, "5. label events: publish, remove, hold")
+Rel(msk, ch, "label events")
+@enduml

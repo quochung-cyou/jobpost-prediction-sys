@@ -1,0 +1,23 @@
+defaults:
+  replication_factor: 3
+  config:
+    cleanup.policy: delete
+    min.insync.replicas: "2"
+    max.message.bytes: "1048588"
+    retention.ms: "259200000"
+
+topics:
+  label-requests.live:     {partitions: 12, config: {retention.ms: "604800000"}}
+  label-requests.backfill: {partitions: 6,  config: {retention.ms: "604800000"}}
+  model-calls.tier1.live:     {partitions: 24}
+  model-calls.tier1.backfill: {partitions: 6}
+  model-calls.tier2.live:     {partitions: 12}
+  model-calls.tier2.backfill: {partitions: 6}
+  model-results.live:     {partitions: 12}
+  model-results.backfill: {partitions: 6}
+  retry.1s:   {partitions: 3, config: {retention.ms: "86400000"}}
+  retry.5s:   {partitions: 3, config: {retention.ms: "86400000"}}
+  retry.30s:  {partitions: 3, config: {retention.ms: "86400000"}}
+  retry.120s: {partitions: 3, config: {retention.ms: "86400000"}}
+  dlq: {partitions: 1, config: {retention.ms: "2592000000"}}
+  label-events: {partitions: 6, config: {retention.ms: "604800000"}}

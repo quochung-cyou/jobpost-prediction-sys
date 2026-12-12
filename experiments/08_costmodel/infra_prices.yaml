@@ -1,0 +1,233 @@
+region: us-west-2
+retrieved: '2026-12-11'
+note: On-demand list prices from the AWS Price List bulk files; extracted by `labeler
+  costmodel infra-prices`.
+sources:
+  AmazonECS:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/us-west-2/index.json
+    publication_date: '2026-12-10T17:55:00Z'
+  AmazonMSK:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonMSK/20261207033816/us-west-2/index.json
+    publication_date: '2026-12-07T03:38:16Z'
+  AmazonEC2:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261210235143/us-west-2/index.json
+    publication_date: '2026-12-10T23:51:43Z'
+  AmazonRDS:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/20261210180110/us-west-2/index.json
+    publication_date: '2026-12-10T18:01:10Z'
+  AmazonES:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonES/20261210175508/us-west-2/index.json
+    publication_date: '2026-12-10T17:55:08Z'
+  AmazonApiGateway:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonApiGateway/20261210175445/us-west-2/index.json
+    publication_date: '2026-12-10T17:54:45Z'
+  AmazonS3:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210175531/us-west-2/index.json
+    publication_date: '2026-12-10T17:55:31Z'
+  AmazonCloudWatch:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261210175448/us-west-2/index.json
+    publication_date: '2026-12-10T17:54:48Z'
+  AmazonVPC:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/20261210175546/us-west-2/index.json
+    publication_date: '2026-12-10T17:55:46Z'
+  AWSLambda:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/20261210235912/us-west-2/index.json
+    publication_date: '2026-12-10T23:59:12Z'
+  AmazonRekognition:
+    url: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRekognition/20260911124504/us-west-2/index.json
+    publication_date: '2026-09-11T12:45:04Z'
+prices:
+  fargate_arm_vcpu_hour:
+    usd: 0.03238
+    unit: USD per vCPU-hour (Linux/ARM)
+    service: AmazonECS
+    usagetype: USW2-Fargate-ARM-vCPU-Hours:perCPU
+    sku: 5UAMYEN99PSY23D6
+    price_list_description: AWS Fargate - ARM - vCPU - US West (Oregon)
+  fargate_arm_gb_hour:
+    usd: 0.00356
+    unit: USD per GB-hour (Linux/ARM)
+    service: AmazonECS
+    usagetype: USW2-Fargate-ARM-GB-Hours
+    sku: TAE28FJERF797NWS
+    price_list_description: AWS Fargate - ARM - Memory - US West (Oregon)
+  msk_kafka_m7g_large_hour:
+    usd: 0.204
+    unit: USD per broker-hour (MSK provisioned, Standard broker kafka.m7g.large)
+    service: AmazonMSK
+    usagetype: USW2-Kafka.m7g.large
+    sku: YP6RYGN3J2G4CGG7
+    price_list_description: $0.204 per broker hour for Kafka.m7g.large in US West
+      (Oregon)
+  msk_kafka_m7g_xlarge_hour:
+    usd: 0.408
+    unit: USD per broker-hour (MSK provisioned, Standard broker kafka.m7g.xlarge)
+    service: AmazonMSK
+    usagetype: USW2-Kafka.m7g.xlarge
+    sku: KV9ZQWUVCMDMZQRD
+    price_list_description: $0.408 per broker hour for Kafka.m7g.xlarge in US West
+      (Oregon)
+  msk_storage_gb_month:
+    usd: 0.1
+    unit: USD per GB-month of provisioned broker storage (Standard brokers)
+    service: AmazonMSK
+    usagetype: USW2-Kafka.Storage.GP2
+    sku: NFAM9YRQX362M5J9
+    price_list_description: $0.10 per GB-Mo for storage in US West (Oregon)
+  ec2_r7g_xlarge_hour:
+    usd: 0.2142
+    unit: USD per instance-hour (EC2 r7g.xlarge, Linux, on demand)
+    service: AmazonEC2
+    usagetype: USW2-BoxUsage:r7g.xlarge
+    sku: NNHQ9TUM8VD5Q8AB
+    price_list_description: $0.2142 per On Demand Linux r7g.xlarge Instance Hour
+  ec2_r7g_2xlarge_hour:
+    usd: 0.4284
+    unit: USD per instance-hour (EC2 r7g.2xlarge, Linux, on demand)
+    service: AmazonEC2
+    usagetype: USW2-BoxUsage:r7g.2xlarge
+    sku: 7SUJGBHJKVN6YXPU
+    price_list_description: $0.4284 per On Demand Linux r7g.2xlarge Instance Hour
+  ebs_gp3_gb_month:
+    usd: 0.08
+    unit: USD per GB-month of gp3 EBS (3,000 IOPS and 125 MiB/s included)
+    service: AmazonEC2
+    usagetype: USW2-EBS:VolumeUsage.gp3
+    sku: BB8UJWJ4XPFJB95G
+    price_list_description: $0.08 per GB-month of General Purpose (gp3) provisioned
+      storage - US West (Oregon)
+  ec2_regional_transfer_gb:
+    usd: 0.01
+    unit: USD per GB between Availability Zones, billed on the sending and on the
+      receiving side
+    service: AmazonEC2
+    usagetype: USW2-DataTransfer-Regional-Bytes
+    sku: VJSFUFWPB2TZ7RG3
+    price_list_description: $0.010 per GB Regional Data Transfer - in/out/between
+      AZs or using public or Elastic IPs or Elastic Load Balancing
+  aurora_pg_r7g_large_hour:
+    usd: 0.276
+    unit: USD per instance-hour (Aurora PostgreSQL, Aurora Standard)
+    service: AmazonRDS
+    usagetype: USW2-InstanceUsage:db.r7g.large
+    sku: RHZCKKTX8U85D2JF
+    price_list_description: $ 0.276 per RDS db.r7g.large Single-AZ instance hour (or
+      partial hour) running Aurora PostgreSQL
+  aurora_pg_r7g_2xlarge_hour:
+    usd: 1.106
+    unit: USD per instance-hour (Aurora PostgreSQL, Aurora Standard)
+    service: AmazonRDS
+    usagetype: USW2-InstanceUsage:db.r7g.2xl
+    sku: 94Q86Q8WUEGZ2PXT
+    price_list_description: $ 1.106 per RDS db.r7g.2xlarge Single-AZ instance hour
+      (or partial hour) running Aurora PostgreSQL
+  aurora_storage_gb_month:
+    usd: 0.1
+    unit: USD per GB-month (Aurora Standard storage)
+    service: AmazonRDS
+    usagetype: USW2-Aurora:StorageUsage
+    sku: XN6AM4AHVSYQ6BFC
+    price_list_description: $0.10 per GB-month of consumed storage (Aurora PostgreSQL)
+  aurora_io_per_million:
+    usd: 0.19999999999999998
+    unit: USD per 1M I/O requests (Aurora Standard)
+    service: AmazonRDS
+    usagetype: USW2-Aurora:StorageIOUsage
+    sku: FP5XU5WFCUVXQXF5
+    price_list_description: $0.20 per 1 million I/O requests (Aurora PostgreSQL)
+  opensearch_r7g_large_hour:
+    usd: 0.178
+    unit: USD per instance-hour (r7g.large.search)
+    service: AmazonES
+    usagetype: USW2-ESInstance:r7g.large
+    sku: DHP7U7993J8ABYY3
+    price_list_description: USD $0.178/Hr r7g.large.search - US West (Oregon)
+  opensearch_r7g_xlarge_hour:
+    usd: 0.356
+    unit: USD per instance-hour (r7g.xlarge.search)
+    service: AmazonES
+    usagetype: USW2-ESInstance:r7g.xlarge
+    sku: 3RRRNAXQ8TAGJZ4D
+    price_list_description: USD $0.356/Hr r7g.xlarge.search - US West (Oregon)
+  opensearch_gp3_gb_month:
+    usd: 0.122
+    unit: USD per GB-month (gp3 EBS)
+    service: AmazonES
+    usagetype: USW2-ES:GP3-Storage
+    sku: RMZFJ6B82NF9BMTV
+    price_list_description: USD 0.122/GB-month provisioned gp3 storage - USW2
+  apigw_http_per_million:
+    usd: 1.0
+    unit: USD per 1M HTTP API requests (first tier)
+    service: AmazonApiGateway
+    usagetype: USW2-ApiGatewayHttpRequest
+    sku: 3SQQ3927Z9JFR3Z7
+    price_list_description: $1/million requests - API Gateway HTTP API (first 300
+      million)
+  s3_standard_gb_month:
+    usd: 0.023
+    unit: USD per GB-month (S3 Standard, first 50 TB)
+    service: AmazonS3
+    usagetype: USW2-TimedStorage-ByteHrs
+    sku: Z3FQZG73HYSPVABR
+    price_list_description: $0.023 per GB - first 50 TB / month of storage used
+  s3_put_per_1k:
+    usd: 0.005
+    unit: USD per 1,000 PUT/COPY/POST/LIST requests
+    service: AmazonS3
+    usagetype: USW2-Requests-Tier1
+    sku: D4PMUVH6F64HK2D6
+    price_list_description: $0.005 per 1,000 PUT, COPY, POST, or LIST requests
+  cloudwatch_logs_ingest_gb:
+    usd: 0.5
+    unit: USD per GB ingested (Logs, Standard)
+    service: AmazonCloudWatch
+    usagetype: USW2-DataProcessing-Bytes
+    sku: CWY7X4MZ4F3MP5SD
+    price_list_description: $0.50 per GB custom log data ingested in Standard log
+      class - US West (Oregon)
+  cloudwatch_metric_month:
+    usd: 0.3
+    unit: USD per custom metric-month (first tier)
+    service: AmazonCloudWatch
+    usagetype: USW2-CW:MetricMonitorUsage
+    sku: CN6TP6ZEVS58RK7M
+    price_list_description: $0.30 per metric-month for the first 10,000 metrics -
+      US West (Oregon)
+  vpc_endpoint_hour:
+    usd: 0.01
+    unit: USD per interface endpoint per AZ per hour
+    service: AmazonVPC
+    usagetype: USW2-VpcEndpoint-Hours
+    sku: 3CXT4SN26EPSKK5A
+    price_list_description: $0.01 per VPC Endpoint Hour
+  vpc_endpoint_gb:
+    usd: 0.01
+    unit: USD per GB processed by interface endpoints (first tier)
+    service: AmazonVPC
+    usagetype: USW2-VpcEndpoint-Bytes
+    sku: 2JJVAP3Z4PAMVWMJ
+    price_list_description: $0.01 per GB for upto 1 PB monthly data processed by VPC
+      Endpoints
+  lambda_arm_gb_second:
+    usd: 1.33334e-05
+    unit: USD per GB-second (ARM, first tier)
+    service: AWSLambda
+    usagetype: USW2-Lambda-GB-Second-ARM
+    sku: T3BEHFG5V4TZDT76
+    price_list_description: AWS Lambda - Total Compute for ARM - US West (Oregon)-Tier-1
+  lambda_arm_per_million:
+    usd: 0.19999999999999998
+    unit: USD per 1M requests (ARM)
+    service: AWSLambda
+    usagetype: USW2-Request-ARM
+    sku: 6SKZPR8753NAAQ4W
+    price_list_description: AWS Lambda - Total Requests for ARM - US West (Oregon)
+  rekognition_detect_text_per_image:
+    usd: 0.001
+    unit: USD per image (Group 2 APIs incl. DetectText, first 1M images/month)
+    service: AmazonRekognition
+    usagetype: USW2-Group2-ImagesProcessed
+    sku: PP7VR99TC8FK6PAH
+    price_list_description: 'Images Processed: Non Free Tier : 0 - 1000000 images
+      processed per month'

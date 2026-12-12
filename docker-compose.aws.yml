@@ -1,0 +1,10 @@
+services:
+  model-worker-tier1:
+    volumes:
+      - ${HOME}/.aws:/home/labeler/.aws:ro
+  model-worker-tier2:
+    volumes:
+      - ${HOME}/.aws:/home/labeler/.aws:ro
+  worker:
+    volumes:
+      - ${HOME}/.aws:/home/labeler/.aws:ro

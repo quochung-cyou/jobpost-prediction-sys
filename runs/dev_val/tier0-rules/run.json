@@ -1,0 +1,16 @@
+{
+  "run_name": "tier0-rules",
+  "split": "dev_val",
+  "engine_spec": "labeler.prefilter.engines:build_rules_engine",
+  "engine_kwargs": {},
+  "engine": {
+    "name": "rules",
+    "kind": "tier0 baseline",
+    "confidence": "constant 0.5 (uncalibrated)"
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "794d3f1-dirty",
+  "started_at": "2026-12-09T10:15:56+00:00",
+  "reason": null
+}

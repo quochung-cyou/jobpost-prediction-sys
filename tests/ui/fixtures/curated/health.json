@@ -1,0 +1,23 @@
+{
+ "status": "ok",
+ "reason": null,
+ "ok": true,
+ "db": "ok",
+ "queue_depth": 0,
+ "engine": "offline sample (bundled outcomes)",
+ "engine_status": "ok",
+ "engine_error": null,
+ "workers": [
+  {
+   "worker_id": "offline",
+   "engine": "offline sample (bundled outcomes)",
+   "engine_status": "ok",
+   "engine_error": null,
+   "engine_attempts": 1,
+   "threads": 1,
+   "in_flight": 0,
+   "last_seen_s": 0
+  }
+ ],
+ "active_policy": "v2"
+}

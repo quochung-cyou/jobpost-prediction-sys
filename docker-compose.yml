@@ -1,0 +1,349 @@
+name: alice-labeler
+
+x-app: &app
+  build: .
+  image: ${LABELER_IMAGE:-alice-labeler:local}
+  env_file:
+    - path: .env
+      required: false
+  environment: &env
+    LABELER_DATABASE_URL: postgresql://docket:${POSTGRES_PASSWORD:-docket-dev}@postgres:5432/docket
+    LABELER_ENV: ${LABELER_ENV:-dev}
+    LABELER_AUTH: ${LABELER_AUTH:-on}
+    LABELER_OIDC_ISSUER: ${KEYCLOAK_URL:-http://localhost:8080}/realms/docket
+    LABELER_OIDC_JWKS_URL: http://keycloak:8080/realms/docket/protocol/openid-connect/certs
+    LABELER_ENGINE: ${LABELER_ENGINE:-labeler.pipeline:build_cascade}
+    LABELER_ENGINE_KWARGS: ${LABELER_ENGINE_KWARGS:-}
+    LABELER_ENGINE_RETRY_SECONDS: ${LABELER_ENGINE_RETRY_SECONDS:-30}
+    LABELER_LLM_MODE: ${LABELER_LLM_MODE:-replay}
+    LABELER_BOUNDARY_KEY: ${LABELER_BOUNDARY_KEY:-}
+    LABELER_SEED_RUNS: ${LABELER_SEED_RUNS-runs/dev_val/cascade-prec}
+    LABELER_SEED_PUBLISH: ${LABELER_SEED_PUBLISH:-}
+    LABELER_SEED_DRY_RUN: ${LABELER_SEED_DRY_RUN-v2}
+    LABELER_WORKER_THREADS: ${LABELER_WORKER_THREADS:-8}
+    LABELER_BACKFILL_MAX_SHARE: ${LABELER_BACKFILL_MAX_SHARE:-0.5}
+    LABELER_BACKFILL_RATE: ${LABELER_BACKFILL_RATE:-0}
+    LABELER_TRANSPORT: ${LABELER_TRANSPORT:-kafka}
+    LABELER_KAFKA_BOOTSTRAP: ${LABELER_KAFKA_BOOTSTRAP:-kafka:9092}
+    LABELER_KAFKA_REPLICATION_FACTOR: "1"
+    LABELER_KAFKA_MIN_INSYNC_REPLICAS: "1"
+    LABELER_KAFKA_PARTITIONS: ${LABELER_KAFKA_PARTITIONS:-0}
+    LABELER_DRAIN_SECONDS: ${LABELER_DRAIN_SECONDS:-60}
+    LABELER_CLICKHOUSE_URL: http://clickhouse:8123
+    LABELER_CLICKHOUSE_USER: ${CLICKHOUSE_USER:-warehouse}
+    LABELER_CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-warehouse-dev}
+    LABELER_LLM_FAULTS: ${LABELER_LLM_FAULTS:-}
+    LABELER_AUTO_MIGRATE: ${LABELER_AUTO_MIGRATE:-0}
+    AWS_ACCESS_KEY_ID:
+    AWS_SECRET_ACCESS_KEY:
+    AWS_SESSION_TOKEN:
+    AWS_PROFILE:
+    AWS_REGION: ${AWS_REGION:-us-west-2}
+    AWS_EC2_METADATA_DISABLED: "true"
+  cpus: 1.0
+  cpu_shares: 128
+  mem_limit: ${LABELER_MEM_LIMIT:-512m}
+
+x-role: &role
+  <<: *app
+  depends_on:
+    postgres:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+    init:
+      condition: service_completed_successfully
+    kafka-init:
+      condition: service_completed_successfully
+  restart: unless-stopped
+  stop_grace_period: 75s
+  healthcheck:
+    test: ["CMD", "labeler", "app", "healthcheck", "--worker", "--max-age", "30"]
+    interval: 15s
+    timeout: 5s
+    start_period: 60s
+    retries: 3
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docket
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docket-dev}
+      POSTGRES_DB: docket
+    command: ["postgres", "-c", "max_connections=300"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${LABELER_POSTGRES_PORT:-15432}:5432"
+    restart: unless-stopped
+    cpus: 1.0
+    cpu_shares: 128
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docket -d docket"]
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 10
+
+  keycloak:
+    build: deploy/keycloak
+    image: ${KEYCLOAK_IMAGE:-alice-keycloak:26.8.2}
+    command: ["start", "--optimized", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: docket
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-docket-dev}
+      KC_HOSTNAME: ${KEYCLOAK_URL:-http://localhost:8080}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-docket-admin-dev}
+      MARKETPLACE_CLIENT_SECRET: ${MARKETPLACE_CLIENT_SECRET:-marketplace-dev-secret}
+      GRAFANA_OAUTH_CLIENT_SECRET: ${GRAFANA_OAUTH_CLIENT_SECRET:-grafana-dev-secret}
+      JAVA_OPTS_KC_HEAP: -XX:MaxRAMPercentage=65 -XX:InitialRAMPercentage=25
+    volumes:
+      - ./deploy/keycloak/realm-docket.json:/opt/keycloak/data/import/realm-docket.json:ro
+    ports:
+      - "127.0.0.1:${KEYCLOAK_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    cpus: 1.0
+    cpu_shares: 128
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '^HTTP/1.1 200' <&3"]
+      interval: 10s
+      timeout: 5s
+      start_period: 180s
+      retries: 6
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      CLUSTER_ID: vcZ6q9EXSgSqlKifSfNkCw
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:${LABELER_KAFKA_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx384m"
+    ports:
+      - "127.0.0.1:${LABELER_KAFKA_PORT:-9094}:9094"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    cpus: 1.0
+    cpu_shares: 128
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 15s
+      start_period: 30s
+      retries: 10
+
+  kafka-init:
+    <<: *app
+    command: ["labeler", "app", "kafka-topics", "--apply", "--wait", "120"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  migrate:
+    <<: *app
+    command: ["labeler", "app", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  init:
+    <<: *app
+    command: ["labeler", "app", "seed"]
+    mem_limit: 1g
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+    healthcheck:
+      disable: true
+
+  api:
+    <<: *app
+    command: ["labeler", "app", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "${LABELER_PORT:-8000}:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "labeler", "app", "healthcheck", "--url", "http://127.0.0.1:8000"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  relay:
+    <<: *role
+    command: ["labeler", "app", "relay", "--kafka"]
+    mem_limit: 384m
+    stop_grace_period: 30s
+
+  orchestrator:
+    <<: *role
+    command: ["labeler", "app", "orchestrator"]
+    mem_limit: 640m
+
+  model-worker-tier1:
+    <<: *role
+    command: ["labeler", "app", "model-worker", "--tier", "tier1"]
+
+  model-worker-tier2:
+    <<: *role
+    command: ["labeler", "app", "model-worker", "--tier", "tier2"]
+    mem_limit: 2g
+
+  worker:
+    <<: *app
+    command: ["labeler", "app", "worker"]
+    mem_limit: 2560m
+    profiles: ["db"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "labeler", "app", "healthcheck", "--worker", "--max-age", "30"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8.61.11
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-warehouse}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-warehouse-dev}
+      CLICKHOUSE_GRAFANA_PASSWORD: ${CLICKHOUSE_GRAFANA_PASSWORD:-grafana-reader-dev}
+      CLICKHOUSE_ALWAYS_RUN_INITDB_SCRIPTS: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./deploy/clickhouse/init:/docker-entrypoint-initdb.d:ro
+      - ./deploy/clickhouse/config.d/warehouse.xml:/etc/clickhouse-server/config.d/warehouse.xml:ro
+      - ./deploy/clickhouse/users.d/grafana.xml:/etc/clickhouse-server/users.d/grafana.xml:ro
+    ports:
+      - "127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+    cpus: 1.0
+    cpu_shares: 128
+    mem_limit: 512m
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" -q 'SELECT count() FROM warehouse.label_events' > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
+  grafana:
+    image: grafana/grafana-oss:13.0.2
+    environment:
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
+      GF_DATABASE_TYPE: postgres
+      GF_DATABASE_HOST: postgres:5432
+      GF_DATABASE_NAME: grafana
+      GF_DATABASE_USER: docket
+      GF_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-docket-dev}
+      GF_DATABASE_SSL_MODE: disable
+      GF_PLUGINS_PREINSTALL_SYNC: grafana-clickhouse-datasource@4.25.0
+      CLICKHOUSE_GRAFANA_PASSWORD: ${CLICKHOUSE_GRAFANA_PASSWORD:-grafana-reader-dev}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/labeling-overview.json
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-grafana-admin-dev}
+      GF_AUTH_DISABLE_LOGIN_FORM: ${GRAFANA_DISABLE_LOGIN_FORM:-false}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
+      GF_AUTH_GENERIC_OAUTH_NAME: Keycloak
+      GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
+      GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: ${GRAFANA_OAUTH_CLIENT_SECRET:-grafana-dev-secret}
+      GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email
+      GF_AUTH_GENERIC_OAUTH_USE_PKCE: "true"
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: ${KEYCLOAK_URL:-http://localhost:8080}/realms/docket/protocol/openid-connect/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: http://keycloak:8080/realms/docket/protocol/openid-connect/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: http://keycloak:8080/realms/docket/protocol/openid-connect/userinfo
+      GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH: preferred_username
+      GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: name
+      GF_AUTH_GENERIC_OAUTH_EMAIL_ATTRIBUTE_PATH: email
+      GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "contains(roles[*], 'policy_admin') && 'Editor' || contains(roles[*], 'analyst') && 'Viewer'"
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT: "true"
+      GF_AUTH_SIGNOUT_REDIRECT_URL: ${KEYCLOAK_URL:-http://localhost:8080}/realms/docket/protocol/openid-connect/logout?client_id=grafana&post_logout_redirect_uri=${GRAFANA_ROOT_URL:-http://localhost:3000}/login
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/etc/grafana/dashboards:ro
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    cpus: 1.0
+    cpu_shares: 128
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 10
+
+volumes:
+  postgres-data:
+  kafka-data:
+  clickhouse-data:
+  grafana-data:

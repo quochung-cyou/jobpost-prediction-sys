@@ -1,0 +1,647 @@
+{
+  "postings": {
+    "dev_val": 400,
+    "before_outage": 300,
+    "during_outage": 100
+  },
+  "sign_in": {
+    "marketplace": {
+      "azp": "marketplace",
+      "iss": "http://localhost:8080/realms/docket"
+    },
+    "unauthenticated_submit_status": 401,
+    "tokens_fetched": {
+      "marketplace": 1,
+      "ana": 1,
+      "paul": 1
+    }
+  },
+  "first_batch": {
+    "batch": {
+      "batch_id": "b-a4ac406ecb0b4b97",
+      "total": 300,
+      "labeled": 300,
+      "failed": 0,
+      "pending": 0,
+      "rejected": 0,
+      "priority": "live",
+      "created_at": "2026-12-10T19:52:21.586Z"
+    },
+    "seconds": 22.4
+  },
+  "reviews_before_outage": [
+    {
+      "job_id": "120",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "145",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "277",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "285",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "309",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "330",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "377",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "511",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "524",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "607",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "628",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "741",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "750",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "815",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "826",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "844",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "860",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "993",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1009",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1034",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1035",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1044",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1160",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1200",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1226",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1268",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1519",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1584",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1858",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "1942",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "2020",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "2022",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "2026",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "2049",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "2076",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "VIOLATING",
+      "reviewer": "ana"
+    }
+  ],
+  "dry_run": {
+    "id": 1,
+    "status": "done",
+    "sample": "relabel",
+    "total": 83,
+    "done": 83,
+    "failed": 0,
+    "cost_usd": 3.085809
+  },
+  "relabel": {
+    "id": 1,
+    "status": "done",
+    "scope": "affected",
+    "selected": 83,
+    "done": 83,
+    "changed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "held": 12,
+    "transitions": {
+      "ALLOWED->ALLOWED": 1,
+      "NEEDS_REVIEW->ALLOWED": 6,
+      "NEEDS_REVIEW->NEEDS_REVIEW": 68,
+      "NEEDS_REVIEW->VIOLATING": 1,
+      "VIOLATING->NEEDS_REVIEW": 1,
+      "VIOLATING->VIOLATING": 6
+    },
+    "seconds_with_dry_run": 32.0
+  },
+  "check_before_outage": {
+    "ok": true,
+    "operational": {
+      "labels": 383,
+      "reviews": 35,
+      "labels_by_label": {
+        "ALLOWED": 217,
+        "NEEDS_REVIEW": 152,
+        "VIOLATING": 14
+      }
+    },
+    "warehouse": {
+      "events": 418,
+      "rows_before_dedup": 418,
+      "load_errors": 0
+    },
+    "missing": 0,
+    "extra": 0,
+    "differ": 0,
+    "missing_sample": [],
+    "extra_sample": [],
+    "differ_sample": [],
+    "waited_s": 4.2
+  },
+  "second_batch": {
+    "batch": {
+      "batch_id": "b-f557095b5e6f4019",
+      "total": 100,
+      "labeled": 100,
+      "failed": 0,
+      "pending": 0,
+      "rejected": 0,
+      "priority": "live",
+      "created_at": "2026-12-10T19:53:28.936Z"
+    },
+    "seconds": 10.5
+  },
+  "reviews_during_outage": [
+    {
+      "job_id": "14784",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "14810",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "14926",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "14941",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15062",
+      "model_label": "ALLOWED",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15093",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15108",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15332",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15372",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    },
+    {
+      "job_id": "15658",
+      "model_label": "NEEDS_REVIEW",
+      "decision": "ALLOWED",
+      "reviewer": "ana"
+    }
+  ],
+  "outage": {
+    "clickhouse_down_s": 19.7,
+    "kafka_lag_while_down": 225,
+    "clickhouse_healthy_after_s": 12.6,
+    "caught_up_after_s": 16.3,
+    "kafka_lag_after": 0
+  },
+  "check_after_outage": {
+    "ok": true,
+    "operational": {
+      "labels": 483,
+      "reviews": 45,
+      "labels_by_label": {
+        "ALLOWED": 265,
+        "NEEDS_REVIEW": 191,
+        "VIOLATING": 27
+      }
+    },
+    "warehouse": {
+      "events": 528,
+      "rows_before_dedup": 528,
+      "load_errors": 0
+    },
+    "missing": 0,
+    "extra": 0,
+    "differ": 0,
+    "missing_sample": [],
+    "extra_sample": [],
+    "differ_sample": [],
+    "waited_s": 2.2
+  },
+  "warehouse_rows_final": 528,
+  "stats_api": {
+    "by_label": {
+      "NEEDS_REVIEW": 116,
+      "VIOLATING": 20,
+      "ALLOWED": 264
+    },
+    "by_section": {
+      "\u00a72": 1,
+      "\u00a73": 1,
+      "\u00a74": 12,
+      "\u00a75": 91,
+      "\u00a76": 16
+    },
+    "by_decided_by": {
+      "tier2:claude-opus-5-5": 133,
+      "tier1:claude-haiku-5-5": 267
+    },
+    "queue": {
+      "live": 0,
+      "backfill": 0,
+      "failed": 0,
+      "oldest_live_wait_s": 0.0,
+      "detail": {
+        "live": {
+          "queued": 0,
+          "leased": 0,
+          "dead": 0
+        },
+        "backfill": {
+          "queued": 0,
+          "leased": 0,
+          "dead": 0
+        }
+      }
+    },
+    "cost_usd_24h": 4.735002,
+    "labels_24h": 483,
+    "cost_per_1k_usd": 9.8033,
+    "latency_ms": {
+      "p50": 7910.6,
+      "p95": 15773.8,
+      "n": 400
+    },
+    "within_60s_share": 1.0,
+    "engine_latency_ms": {
+      "p50": 5861.5,
+      "p95": 18353.6,
+      "n": 483
+    },
+    "review_rate": 0.29,
+    "reviewed": 45,
+    "overturn_rate": 0.5556,
+    "postings": 400
+  },
+  "grafana": {
+    "ana": {
+      "button": "Sign in with Keycloak",
+      "login": "ana",
+      "email": "ana@docket.example",
+      "name": "Ana Analyst",
+      "isGrafanaAdmin": false,
+      "authLabels": [
+        "Generic OAuth"
+      ],
+      "org_roles": {
+        "Main Org.": "Viewer"
+      },
+      "light_theme_preference_status": 200,
+      "viewer_create_folder_status": 403
+    },
+    "dashboard_all": {
+      "queries": 12,
+      "errors": [],
+      "labels": 483,
+      "reviews": 45,
+      "overturn_rate": 0.5555555555555556,
+      "tier2_share": 0.40993788819875776,
+      "needs_review_share": 0.39544513457556935,
+      "cost_per_1000": 9.803316160455488,
+      "screenshot": "labeling-overview.png"
+    },
+    "dashboard_v2": {
+      "queries": 12,
+      "errors": [],
+      "labels": 183,
+      "reviews": 10,
+      "overturn_rate": 0.5,
+      "tier2_share": 0.5792349726775956,
+      "needs_review_share": 0.5901639344262295,
+      "cost_per_1000": 13.722754412568305,
+      "screenshot": "labeling-overview-v2.png"
+    },
+    "paul": {
+      "button": "Sign in with Keycloak",
+      "login": "paul",
+      "email": "paul@docket.example",
+      "name": "Paul Policy",
+      "isGrafanaAdmin": false,
+      "authLabels": [
+        "Generic OAuth"
+      ],
+      "org_roles": {
+        "Main Org.": "Editor"
+      },
+      "light_theme_preference_status": 200
+    },
+    "local_admin": {
+      "status": 200,
+      "login": "admin",
+      "isGrafanaAdmin": true
+    }
+  },
+  "memory": {
+    "api": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 271.6,
+      "oom_kill_events": 0,
+      "now_anon_mib": 215.7,
+      "now_file_mib": 0.0
+    },
+    "clickhouse": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 258.5,
+      "oom_kill_events": 0,
+      "now_anon_mib": 170.5,
+      "now_file_mib": 11.2
+    },
+    "grafana": {
+      "limit_mib": 768,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 547.5,
+      "oom_kill_events": 0,
+      "now_anon_mib": 444.3,
+      "now_file_mib": 93.0
+    },
+    "init": {
+      "limit_mib": 1024,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "exited"
+    },
+    "kafka": {
+      "limit_mib": 768,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 544.5,
+      "oom_kill_events": 0,
+      "now_anon_mib": 408.4,
+      "now_file_mib": 34.5
+    },
+    "kafka-init": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "exited"
+    },
+    "keycloak": {
+      "limit_mib": 1536,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 560.5,
+      "oom_kill_events": 0,
+      "now_anon_mib": 552.0,
+      "now_file_mib": 0.4
+    },
+    "migrate": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "exited"
+    },
+    "model-worker-tier1": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 338.0,
+      "oom_kill_events": 0,
+      "now_anon_mib": 292.7,
+      "now_file_mib": 0.0
+    },
+    "model-worker-tier2": {
+      "limit_mib": 2048,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 1044.3,
+      "oom_kill_events": 0,
+      "now_anon_mib": 887.2,
+      "now_file_mib": 0.0
+    },
+    "orchestrator": {
+      "limit_mib": 640,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 356.6,
+      "oom_kill_events": 0,
+      "now_anon_mib": 313.4,
+      "now_file_mib": 0.0
+    },
+    "postgres": {
+      "limit_mib": 512,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 362.8,
+      "oom_kill_events": 0,
+      "now_anon_mib": 131.9,
+      "now_file_mib": 199.0
+    },
+    "relay": {
+      "limit_mib": 384,
+      "restarts": 0,
+      "oom_killed": false,
+      "status": "running",
+      "peak_mib": 213.0,
+      "oom_kill_events": 0,
+      "now_anon_mib": 170.0,
+      "now_file_mib": 0.0
+    }
+  },
+  "verdicts": {
+    "warehouse_before_outage": true,
+    "warehouse_after_outage": true,
+    "events_waited_in_kafka": true,
+    "grafana_roles": true,
+    "grafana_viewer_cannot_write": true,
+    "dashboard_answers": true,
+    "dashboard_counts_match": true,
+    "local_admin_login": true,
+    "no_oom_kills": true
+  }
+}

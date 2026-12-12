@@ -1,0 +1,30 @@
+{
+  "run_name": "policy-v2-haiku",
+  "split": "dev_val",
+  "engine_spec": "labeler.pipeline:build_single",
+  "engine_kwargs": {
+    "prefilter": "none",
+    "model": "claude-haiku-5-5",
+    "effort": "low"
+  },
+  "engine": {
+    "engine": "single",
+    "role": {
+      "role": "single",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "confidence_threshold": 0.0,
+    "prefilter": "none",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "policy_version": "v2",
+  "policy_hash": "227e70b914216325",
+  "git_sha": "794d3f1-dirty",
+  "started_at": "2026-12-09T10:41:37+00:00",
+  "reason": null
+}

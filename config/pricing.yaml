@@ -1,0 +1,34 @@
+source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261208131252/us-west-2/index.json
+publication_date: '2026-12-08T13:12:52Z'
+retrieved: '2026-12-09'
+region: us-west-2
+endpoint: bedrock-runtime, US cross-region inference profile (us.*)
+unit: USD per 1M tokens
+models:
+  claude-haiku-5-5:
+    aws_model_name: Claude Haiku 5.5
+    bedrock_model_id: us.anthropic.claude-haiku-5-5
+    input: 0.11
+    output: 0.55
+    cache_read: 0.011
+    cache_write_5m: 0.1375
+    batch_input: null
+    batch_output: null
+  claude-sonnet-5-5:
+    aws_model_name: Claude Sonnet 5.5
+    bedrock_model_id: us.anthropic.claude-sonnet-5-5
+    input: 2.2
+    output: 11.0
+    cache_read: 0.11
+    cache_write_5m: 2.75
+    batch_input: null
+    batch_output: null
+  claude-opus-5-5:
+    aws_model_name: Claude Opus 5.5
+    bedrock_model_id: us.anthropic.claude-opus-5-5
+    input: 4.4
+    output: 22.0
+    cache_read: 0.22
+    cache_write_5m: 5.5
+    batch_input: null
+    batch_output: null

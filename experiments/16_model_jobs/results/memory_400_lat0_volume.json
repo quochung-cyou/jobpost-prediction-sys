@@ -1,0 +1,288 @@
+{
+  "name": "memory_400_lat0_volume",
+  "command": "uv run python experiments/16_model_jobs/bench.py --bus memory --items 400 --name memory_400_lat0_volume --database-url postgresql://docket:docket-dev@localhost:55439/docket",
+  "bus": "in-process",
+  "roles": "threads",
+  "items": 400,
+  "partitions": 6,
+  "model_latency_ms": 0.0,
+  "arrivals": "one burst",
+  "labels_done": 400,
+  "labels_mismatched_vs_recording": 1,
+  "mismatched_job_ids": [
+    "6576"
+  ],
+  "model_calls": {
+    "tier2": 133,
+    "tier1": 400
+  },
+  "calls_executed_more_than_once": 0,
+  "throughput_items_per_s": 13.042736985722744,
+  "wall_s": 30.83426523208618,
+  "e2e_latency_ms": {
+    "n": 400,
+    "p50": 17741.461753845215,
+    "p95": 28231.94694519043,
+    "p99": 28627.92134284973,
+    "max": 28674.111366271973,
+    "mean": 17298.874301314354
+  },
+  "e2e_latency_ms_by_deciding_tier": {
+    "tier1": {
+      "n": 267,
+      "p50": 17655.35879135132,
+      "p95": 27254.160165786743,
+      "p99": 28061.167240142822,
+      "max": 28231.94694519043,
+      "mean": 16599.459881193183
+    },
+    "tier2": {
+      "n": 133,
+      "p50": 17741.461753845215,
+      "p95": 28566.594123840332,
+      "p99": 28670.345067977905,
+      "max": 28674.111366271973,
+      "mean": 18702.961896595203
+    }
+  },
+  "e2e_p95_ms_by_arrival_decile": [
+    7892,
+    10513,
+    12609,
+    15775,
+    18367,
+    20886,
+    22785,
+    25853,
+    27424,
+    28666
+  ],
+  "relay_delay_ms": {
+    "n": 933,
+    "p50": 34.636735916137695,
+    "p95": 1762.7613544464111,
+    "p99": 1955.2552700042725,
+    "max": 2018.3544158935547,
+    "mean": 167.8665954328171
+  },
+  "tier0_ms_single_thread": {
+    "n": 100,
+    "p50": 15.164048178121448,
+    "p95": 31.432069139555097,
+    "p99": 32.5363299343735,
+    "max": 41.22559097595513,
+    "mean": 15.744564582128078
+  },
+  "cpu_s_by_role": {},
+  "cpu_ms_per_item_by_role": {},
+  "consumer_loops": {
+    "orchestrator": {
+      "received": 933,
+      "completed": 932,
+      "retried": 0,
+      "stale": 0,
+      "commits": 28,
+      "commit_failures": 0,
+      "step_ms_max": 2465.7,
+      "slow_steps": 4,
+      "bp_pauses": 0
+    },
+    "model-worker-tier1": {
+      "received": 400,
+      "completed": 400,
+      "retried": 0,
+      "stale": 0,
+      "commits": 27,
+      "commit_failures": 0,
+      "step_ms_max": 2465.9,
+      "slow_steps": 4,
+      "bp_pauses": 0
+    },
+    "model-worker-tier2": {
+      "received": 133,
+      "completed": 133,
+      "retried": 0,
+      "stale": 0,
+      "commits": 22,
+      "commit_failures": 0,
+      "step_ms_max": 213.4,
+      "slow_steps": 0,
+      "bp_pauses": 0
+    }
+  },
+  "consumer_loops_at_start": {
+    "orchestrator": {
+      "received": 0,
+      "completed": 0,
+      "retried": 0,
+      "stale": 0,
+      "commits": 0,
+      "commit_failures": 0,
+      "step_ms_max": 2465.7,
+      "slow_steps": 4,
+      "bp_pauses": 0
+    },
+    "model-worker-tier1": {
+      "received": 0,
+      "completed": 0,
+      "retried": 0,
+      "stale": 0,
+      "commits": 0,
+      "commit_failures": 0,
+      "step_ms_max": 2465.9,
+      "slow_steps": 4,
+      "bp_pauses": 0
+    },
+    "model-worker-tier2": {
+      "received": 0,
+      "completed": 0,
+      "retried": 0,
+      "stale": 0,
+      "commits": 0,
+      "commit_failures": 0,
+      "step_ms_max": 1.2,
+      "slow_steps": 0,
+      "bp_pauses": 0
+    }
+  },
+  "db_write_lock": {
+    "transactions": 2857,
+    "per_item": 7.1425,
+    "wait_ms": {
+      "n": 2857,
+      "p50": 4.428087035194039,
+      "p95": 22.340630181133747,
+      "p99": 39.07412802800536,
+      "max": 151.72293107025325,
+      "mean": 7.231567663997594
+    },
+    "hold_ms": {
+      "n": 2857,
+      "p50": 10.379323968663812,
+      "p95": 393.3129890356213,
+      "p99": 561.2174780108035,
+      "max": 2013.740599155426,
+      "mean": 64.56914888779637
+    },
+    "lock_held_share_of_wall": 5.9827616122491625
+  },
+  "counts": {
+    "orchestrator": {
+      "issued:tier1": 400,
+      "started": 400,
+      "result:ok": 533,
+      "finished:label:labeled": 400,
+      "issued:tier2": 133
+    },
+    "tier1": {
+      "ok:ok": 400
+    },
+    "tier2": {
+      "ok:ok": 133
+    }
+  },
+  "topic_volume": {
+    "label-events": {
+      "records": 801,
+      "value_bytes": 840176,
+      "key_bytes": 3540,
+      "header_bytes": 56070,
+      "mean_bytes": 1123.3283395755307
+    },
+    "label-events|posting.labeled": {
+      "records": 400,
+      "value_bytes": 303224,
+      "key_bytes": 1769,
+      "header_bytes": 28000,
+      "mean_bytes": 832.4825
+    },
+    "label-events|label.written": {
+      "records": 400,
+      "value_bytes": 536396,
+      "key_bytes": 1769,
+      "header_bytes": 28000,
+      "mean_bytes": 1415.4125
+    },
+    "label-events|policy.published": {
+      "records": 1,
+      "value_bytes": 556,
+      "key_bytes": 2,
+      "header_bytes": 70,
+      "mean_bytes": 628.0
+    },
+    "label-requests.live": {
+      "records": 400,
+      "value_bytes": 198973,
+      "key_bytes": 1769,
+      "header_bytes": 28800,
+      "mean_bytes": 573.855
+    },
+    "model-calls.tier1.live": {
+      "records": 400,
+      "value_bytes": 3871620,
+      "key_bytes": 1769,
+      "header_bytes": 27600,
+      "mean_bytes": 9752.4725
+    },
+    "model-calls.tier1.live|tier1": {
+      "records": 400,
+      "value_bytes": 3871620,
+      "key_bytes": 1769,
+      "header_bytes": 27600,
+      "mean_bytes": 9752.4725
+    },
+    "model-calls.tier2.live": {
+      "records": 133,
+      "value_bytes": 1683025,
+      "key_bytes": 580,
+      "header_bytes": 9177,
+      "mean_bytes": 12727.684210526315
+    },
+    "model-calls.tier2.live|tier2": {
+      "records": 133,
+      "value_bytes": 1683025,
+      "key_bytes": 580,
+      "header_bytes": 9177,
+      "mean_bytes": 12727.684210526315
+    },
+    "model-results.live": {
+      "records": 533,
+      "value_bytes": 2023676,
+      "key_bytes": 2349,
+      "header_bytes": 37843,
+      "mean_bytes": 3872.1726078799247
+    },
+    "model-results.live|tier1": {
+      "records": 400,
+      "value_bytes": 1532401,
+      "key_bytes": 1769,
+      "header_bytes": 28400,
+      "mean_bytes": 3906.425
+    },
+    "model-results.live|tier2": {
+      "records": 133,
+      "value_bytes": 491275,
+      "key_bytes": 580,
+      "header_bytes": 9443,
+      "mean_bytes": 3769.157894736842
+    }
+  },
+  "host": {
+    "cpus": 16,
+    "loadavg_before": [
+      19.2431640625,
+      19.39892578125,
+      17.43115234375
+    ],
+    "loadavg_after": [
+      20.9755859375,
+      19.7060546875,
+      17.6416015625
+    ],
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+    "confluent_kafka": "2.16.2",
+    "librdkafka": "2.16.0"
+  },
+  "measured_at": "2026-12-11T01:42:35Z"
+}

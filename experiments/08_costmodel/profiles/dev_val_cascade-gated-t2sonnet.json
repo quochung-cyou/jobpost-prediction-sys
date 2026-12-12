@@ -1,0 +1,89 @@
+{
+  "source_run": "dev_val/cascade-gated-t2sonnet",
+  "policy_version": "v1",
+  "engine": {
+    "engine": "cascade",
+    "tier1": {
+      "role": "tier1",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "tier2": {
+      "role": "tier2",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "max_tokens": 8000,
+      "timeout_s": 40,
+      "max_tool_calls": 4
+    },
+    "use_precedents": false,
+    "method": "m1",
+    "routing": {
+      "t1_confidence": 0.75,
+      "t2_confidence": 0.5,
+      "risk_high": 0.3,
+      "risk_low": 0.02,
+      "review_high_risk": true,
+      "trust_low_risk_allowed": true,
+      "escalate_review_low_risk": true,
+      "escalate_all": false,
+      "tier0_allow_below": 0.013457099535259674
+    },
+    "prefilter": "ensemble:ensemble_fast (models manifest 2026-12-09T11:24:16+00:00)",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "n": 400,
+  "escalation_rate": {
+    "fraud": 0.6,
+    "legit": 0.04
+  },
+  "repair_rate": {
+    "fraud": 0.03,
+    "legit": 0.0033
+  },
+  "needs_review_rate": {
+    "fraud": 0.79,
+    "legit": 0.0433
+  },
+  "tiers": {
+    "tier1": {
+      "model": "claude-haiku-5-5",
+      "items": 127,
+      "share_of_items": 0.3175,
+      "calls_per_item": 1.031,
+      "tool_calls_per_item": 0.0,
+      "input_tokens": 1273.4,
+      "cache_write_tokens": 74.0,
+      "cache_read_tokens": 9618.0,
+      "output_tokens": 630.0,
+      "cost_usd_per_item": 0.000603,
+      "share_of_cost": 0.1031,
+      "latency_ms_p50": 3683,
+      "latency_ms_p95": 9073
+    },
+    "tier2": {
+      "model": "claude-sonnet-5-5",
+      "items": 72,
+      "share_of_items": 0.18,
+      "calls_per_item": 1.0,
+      "tool_calls_per_item": 0.0,
+      "input_tokens": 1443.9,
+      "cache_write_tokens": 141.6,
+      "cache_read_tokens": 10055.4,
+      "output_tokens": 415.8,
+      "cost_usd_per_item": 0.009246,
+      "share_of_cost": 0.8969,
+      "latency_ms_p50": 3957,
+      "latency_ms_p95": 6033
+    }
+  },
+  "e2e_latency_ms": {
+    "p50": 22,
+    "p95": 8573
+  },
+  "single": {}
+}

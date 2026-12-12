@@ -1,0 +1,92 @@
+{
+ "status": "ok",
+ "reason": null,
+ "ok": true,
+ "db": "ok",
+ "queue_depth": 0,
+ "engine": "labeler.pipeline:build_cascade",
+ "engine_status": "ok",
+ "engine_error": null,
+ "workers": [
+  {
+   "worker_id": "relay-c4dba4ba446c-1-854f",
+   "engine": "relay",
+   "engine_status": "ok",
+   "engine_error": null,
+   "engine_attempts": 1,
+   "threads": 1,
+   "in_flight": 0,
+   "last_seen_s": 2.7
+  },
+  {
+   "worker_id": "orchestrator-951f6eae8090-1-9a82",
+   "engine": "cascade-claude-haiku-5-5-claude-opus-5-5-prec",
+   "engine_status": "ok",
+   "engine_error": null,
+   "engine_attempts": 1,
+   "threads": 8,
+   "in_flight": 0,
+   "last_seen_s": 3.0
+  },
+  {
+   "worker_id": "model-tier1-320dfa5cfd7b-1-7556",
+   "engine": "cascade-claude-haiku-5-5-claude-opus-5-5-prec",
+   "engine_status": "ok",
+   "engine_error": null,
+   "engine_attempts": 1,
+   "threads": 32,
+   "in_flight": 0,
+   "last_seen_s": 4.6
+  },
+  {
+   "worker_id": "model-tier2-c0938d792407-1-12a2",
+   "engine": "cascade-claude-haiku-5-5-claude-opus-5-5-prec",
+   "engine_status": "ok",
+   "engine_error": null,
+   "engine_attempts": 1,
+   "threads": 32,
+   "in_flight": 0,
+   "last_seen_s": 4.9
+  }
+ ],
+ "active_policy": "v1",
+ "jobs": {
+  "transport": "kafka",
+  "components": [
+   {
+    "component": "model-tier1-320dfa5cfd7b-1-7556",
+    "role": "model-worker-tier1",
+    "status": "ok",
+    "live": true,
+    "engine_hash": "d709a0c06017cbb1",
+    "age_s": 4.6
+   },
+   {
+    "component": "model-tier2-c0938d792407-1-12a2",
+    "role": "model-worker-tier2",
+    "status": "ok",
+    "live": true,
+    "engine_hash": "d709a0c06017cbb1",
+    "age_s": 4.9
+   },
+   {
+    "component": "orchestrator-951f6eae8090-1-9a82",
+    "role": "orchestrator",
+    "status": "ok",
+    "live": true,
+    "engine_hash": "d709a0c06017cbb1",
+    "age_s": 3.0
+   },
+   {
+    "component": "relay-c4dba4ba446c-1-854f",
+    "role": "relay",
+    "status": "ok",
+    "live": true,
+    "engine_hash": null,
+    "age_s": 2.7
+   }
+  ],
+  "outbox_pending": 0,
+  "dlq_parked": 0
+ }
+}

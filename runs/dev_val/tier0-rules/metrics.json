@@ -1,0 +1,68 @@
+{
+  "n": 400,
+  "n_fraud": 100,
+  "confusion": {
+    "1": {
+      "VIOLATING": 16,
+      "NEEDS_REVIEW": 53,
+      "ALLOWED": 31
+    },
+    "0": {
+      "VIOLATING": 4,
+      "NEEDS_REVIEW": 72,
+      "ALLOWED": 224
+    }
+  },
+  "review_rate": 0.3125,
+  "review_rate_on_legit": 0.24,
+  "cost_usd_total": 0.0,
+  "cost_usd_per_1k": 0.0,
+  "latency_ms_p50": 3.709053504280746,
+  "latency_ms_p95": 25.47575297066937,
+  "flagged": {
+    "precision": 0.47586206896551725,
+    "recall": 0.69,
+    "f1": 0.563265306122449,
+    "precision_at_prod_prevalence": 0.12175428539603322,
+    "f1_at_prod_prevalence": 0.20698494220397365,
+    "ci95": {
+      "precision": [
+        0.41911267885532594,
+        0.5367647058823529
+      ],
+      "recall": [
+        0.6,
+        0.7702499999999987
+      ],
+      "f1": [
+        0.495996694214876,
+        0.6210173188788999
+      ]
+    }
+  },
+  "strict": {
+    "precision": 0.8,
+    "recall": 0.16,
+    "f1": 0.26666666666666666,
+    "precision_at_prod_prevalence": 0.3791870393344523,
+    "f1_at_prod_prevalence": 0.22504222790073194,
+    "ci95": {
+      "precision": [
+        0.6111111111111112,
+        0.9565217391304348
+      ],
+      "recall": [
+        0.09,
+        0.23
+      ],
+      "f1": [
+        0.16071428571428573,
+        0.3650793650793651
+      ]
+    }
+  },
+  "decided_by": {
+    "rules": 400
+  },
+  "complete": true
+}

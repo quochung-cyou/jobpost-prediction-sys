@@ -1,0 +1,22 @@
+default: api
+
+sources:
+  api:
+    description: the marketplace's own posting form, with every field of the schema (EMSCAD's fields)
+    omits: []
+  ats:
+    description: >-
+      employers' own applicant-tracking boards (Greenhouse, Ashby, Lever, Workday, SmartRecruiters, ...):
+      no company profile, requirements or benefits field (all of it is in the description), and no
+      logo, screening-question, industry, function, experience or education field
+    omits: [company_profile, requirements, benefits, has_company_logo, has_questions, industry, function,
+            required_experience, required_education]
+  text_only:
+    description: an import that carries one free text and nothing else
+    omits: [title, company_profile, requirements, benefits, location, department, salary_range, employment_type,
+            required_experience, required_education, industry, function, telecommuting, has_company_logo,
+            has_questions]
+
+datasets:
+  ats9: ats
+  techscams: text_only

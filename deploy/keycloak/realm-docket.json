@@ -1,0 +1,157 @@
+{
+  "realm": "docket",
+  "displayName": "Docket",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 10,
+  "permanentLockout": false,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "revokeRefreshToken": false,
+  "roles": {
+    "realm": [
+      {"name": "analyst", "description": "Reads labels and reviews them in the analyst UI"},
+      {"name": "policy_admin", "description": "Drafts, dry-runs and publishes policies, starts re-labels"},
+      {"name": "marketplace", "description": "Submits postings and reads their results (the marketplace's service account)"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "docket-web",
+      "name": "Docket analyst UI",
+      "description": "The analyst UI: a public client, Authorization Code with PKCE (S256)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "rootUrl": "http://localhost:8000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:8000/*", "http://127.0.0.1:8000/*", "http://localhost:5173/*"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8000/*##http://127.0.0.1:8000/*##http://localhost:5173/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience docket-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "docket-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "marketplace",
+      "name": "Marketplace",
+      "description": "The marketplace's backend: client credentials; its service account has the role marketplace",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${MARKETPLACE_CLIENT_SECRET:marketplace-dev-secret}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience docket-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "docket-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "grafana",
+      "name": "Grafana",
+      "description": "Dashboards: a confidential client, Authorization Code; the roles claim maps policy_admin to Editor and analyst to Viewer",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${GRAFANA_OAUTH_CLIENT_SECRET:grafana-dev-secret}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:3000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3000/login/generic_oauth"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/login"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles as roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "ana",
+      "enabled": true,
+      "email": "ana@docket.example",
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Analyst",
+      "credentials": [{"type": "password", "value": "ana-docket-demo", "temporary": false}],
+      "realmRoles": ["analyst"]
+    },
+    {
+      "username": "paul",
+      "enabled": true,
+      "email": "paul@docket.example",
+      "emailVerified": true,
+      "firstName": "Paul",
+      "lastName": "Policy",
+      "credentials": [{"type": "password", "value": "paul-docket-demo", "temporary": false}],
+      "realmRoles": ["analyst", "policy_admin"]
+    },
+    {
+      "username": "service-account-marketplace",
+      "enabled": true,
+      "serviceAccountClientId": "marketplace",
+      "realmRoles": ["marketplace"]
+    }
+  ]
+}

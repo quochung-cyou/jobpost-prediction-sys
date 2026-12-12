@@ -1,0 +1,66 @@
+@startuml c4-cascade
+!$TECHN_FONT_SIZE = 13
+!include <C4/C4_Component>
+
+skinparam defaultFontSize 15
+UpdateRelStyle("#222222", "#555555")
+skinparam wrapWidth 210
+skinparam nodesep 40
+skinparam ranksep 70
+HIDE_STEREOTYPE()
+
+title The labeling cascade: components inside the orchestrator and the model workers
+
+ContainerQueue(kafka, "Kafka", "label-requests.*, model-calls.*, model-results.*", "Carries each posting's request, its model calls and their answers.")
+ContainerDb(pg, "Operational database", "PostgreSQL, database docket", "Labels, label history, the outbox.")
+System_Ext(bedrock, "Amazon Bedrock", "Haiku 5.5 and Opus 5.5.")
+
+Container_Boundary(orch, "Orchestrator") {
+  Component(inj, "Injection detector", "security/injection.py", "Flags text that tries to instruct the model: role tags, boundary escapes, hidden Unicode.")
+  Component(risk, "Tier-0 risk model", "prefilter/ensemble.py: TF-IDF + LightGBM", "Scores fraud risk to steer routing; never decides a label. Unused when the source lacks fields.")
+  Component(hints, "Policy hint scanner", "prefilter/rules.py", "Marks text that matches a policy section's patterns; passed to the agents as fallible hints.")
+  Component(router, "Router", "pipeline.Routing", "Escalates to tier 2 when the label differs from the rule label, confidence < 0.75, risk disagrees, injection, refusal or malformed answer, or a low-risk NEEDS_REVIEW tier 2 may clear.")
+  Component(post2, "Post-tier-2 rules", "Routing.tier2_label", "Confidence < 0.5 gives NEEDS_REVIEW; an injection is never ALLOWED; ALLOWED at risk >= 0.3 is held for review.")
+  Component(writer, "Label writer", "app/labeling.py, LabelRepo", "Stores the label (sections, quotes, route, cost, versions) and its event in one transaction.")
+}
+
+Container_Boundary(w1, "Tier-1 worker") {
+  Component(render, "Policy renderer", "agent/prompt.py", "Turns the published policy into a cached system prompt with worked examples; fences the posting.")
+  Component(agent1, "Tier-1 agent call", "agent/tier1.py", "One structured-output call to Haiku 5.5: verdict per section, verbatim quotes, confidence.")
+  Component(verify, "Quote verifier", "agent/reconcile.py, verify.py", "Checks every quote is in the posting; failed quotes get one repair turn.")
+  Component(rule, "Rule label", "policy.label_for_sections", "Code applies the policy's combination rule to the verified sections.")
+}
+
+Container_Boundary(w2, "Tier-2 worker") {
+  Component(agent2, "Tier-2 agent", "agent/tier2.py", "Opus 5.5 re-reads the posting with tier 1's notes and the 3 most similar labeled postings.")
+  Component(tools, "Read-only tools", "agent/tools.py", "verify_quote, get_section, search_precedents; at most 4 calls.")
+  Component(prec, "Precedent index", "agent/precedents.py", "Finds the most similar labeled postings (TF-IDF).")
+}
+
+Rel_R(kafka, inj, "1. label request", "label-requests.*")
+Rel_R(inj, risk, "2. posting, injection flag")
+Rel_R(risk, hints, "3. risk")
+Rel_D(hints, render, "4. tier-1 call with risk and hints", "via outbox, model-calls.tier1.*")
+Rel_R(render, agent1, "5. prompt")
+Rel_D(agent1, bedrock, "6. one structured-output call", "HTTPS: Haiku 5.5")
+Rel_R(agent1, verify, "7. answer")
+Rel_R(verify, rule, "8. verified sections")
+Rel_U(rule, router, "9. decision, rule label", "model-results.*")
+Rel_D(router, agent2, "10. escalation with reasons", "via outbox, model-calls.tier2.*")
+Rel_R(agent2, tools, "uses")
+Rel_R(tools, prec, "search_precedents")
+Rel_D(agent2, bedrock, "11. up to 4 tool turns", "HTTPS: Opus 5.5")
+Rel_U(agent2, post2, "12. tier-2 decision", "model-results.*")
+Lay_R(router, post2)
+Rel_R(router, writer, "or: settled by tier 1")
+Rel_R(post2, writer, "13. final label")
+Rel_R(writer, pg, "14. label and its event", "SQL, one transaction")
+
+legend right
+|<#438DD5><color:#FFFFFF> Container </color>|
+|<#85BBF0><color:#000000> Component: one step of the cascade </color>|
+|<#999999><color:#FFFFFF> External system </color>|
+|<#FFFFFF><color:#333333> **1 to 14**: one posting; steps 10 to 12 only on escalation </color>|
+|<#FFFFFF><color:#333333> Tier 1 down: tier 2 decides. A model down 30 min: NEEDS_REVIEW hold, re-run later. 55 s deadline: NEEDS_REVIEW. </color>|
+endlegend
+@enduml

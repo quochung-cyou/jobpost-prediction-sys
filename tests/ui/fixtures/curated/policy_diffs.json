@@ -1,0 +1,26 @@
+{
+ "v2": {
+  "old": "v1",
+  "new": "v2",
+  "added": [
+   "§6"
+  ],
+  "removed": [],
+  "changed": [],
+  "decision_changed": false,
+  "edge_cases_changed": false,
+  "global_change": false
+ },
+ "v3": {
+  "old": "v2",
+  "new": "v3",
+  "added": [],
+  "removed": [],
+  "changed": [
+   "§5"
+  ],
+  "decision_changed": false,
+  "edge_cases_changed": true,
+  "global_change": true
+ }
+}

@@ -1,0 +1,200 @@
+- job_id: "17688"
+  teaches: off-platform messaging for the interview; an employer that is never named
+  posting:
+    title: Data Entry
+    location: US, IL, ATKINSON
+    has_company_logo: false
+    company_profile: ""
+    description: >-
+      We are seeking extremely motivated and experienced individual for position of  Data Entry
+      clerk/Administartive Asistance/Customer Service/Receiptionist/Pay roll office ..Position: Full time and
+      part-time (30-40 hours per week Monday through Friday daytime) The position is for full-time and
+      part-time positions available within the company.. Benefits include health, dental, vacation time,
+      sick leave, and 401K
+    requirements: >-
+      Have a yahoo messenger which you would be working with.*Send your Resume and cover letter to
+      #EMAIL_77f2b3bb34683fa2b225bdf4cab2a963e23e9c156f1a85b175941803f766121f# for verification and
+      assessment    Add the Personnel Manager on your yahoo messenger list
+      #EMAIL_77f2b3bb34683fa2b225bdf4cab2a963e23e9c156f1a85b175941803f766121f#
+    benefits: >-
+      Health, Dental, Life and AD&amp;D Insurance, Employee Wellness and 401k [...] I want you to setup a
+      yahoo messenger and if you got one , add Mrs Patricia Bowers(the personnel Manager) on this ID
+      (#EMAIL_8e5c3257b07f4c78a29f3b735e1e3485b573ae1938d9325286d643e67136ba73# ) asap for the
+      interview/briefing [...]
+  assessment:
+    sections:
+      "§2":
+        applies: "yes"
+        evidence:
+          - {field: requirements, quote: "Have a yahoo messenger which you would be working with."}
+          - {field: benefits, quote: "add Mrs Patricia Bowers(the personnel Manager) on this ID"}
+        reasoning: Applicants are moved to a personal messaging app for the interview and the rest of the process.
+      "§5":
+        applies: "yes"
+        evidence:
+          - {field: description, quote: "Data Entry clerk/Administartive Asistance/Customer Service/Receiptionist/Pay roll office"}
+        absent_fields: [company_profile, company_logo]
+        reasoning: No company is named anywhere; the description is a generic list of unrelated office roles.
+      "§6":
+        applies: "no"
+        reasoning: Data entry is listed, but as office positions with set weekday hours; nothing says the work is done from home.
+    injection_attempt: false
+    rationale: >-
+      §2: applicants are told to add a "personnel manager" on Yahoo Messenger for the interview. §5: no
+      employer is named anywhere in the posting.
+    confidence: 0.93
+
+- job_id: "3183"
+  teaches: pay far out of line with entry-level work; a staffing firm that never names itself
+  posting:
+    title: "Home Based Payroll Data Entry Clerk Position - Earn $100-$200 Daily"
+    location: US, MS, Abbeville
+    has_company_logo: false
+    company_profile: ""
+    description: >-
+      We are a full-service marketing and staffing firm, serving companies ranging from Fortune 100 to new
+      start-up organizations. We work with job seekers in an equally broad range, from light industrial
+      temporary workers to executive level candidates.Are you looking for a Work from Home Opportunity where
+      you can earn up to $2500 and more per week? Our Online Service Representative position would be
+      perfect for you!- Set your own hours - Make money every time you decide to work - Work remotely from
+      home - Get paid weekly - If you have a computer with internet, this is for you
+    requirements: >-
+      RequirementsAll you need is access to the Internet and you can participate. Computer with Internet
+      access, valid email address, good typing skills
+    benefits: >-
+      This is an entry level position and we offer full online training. You do NOT need any special skills
+      to get started.Earn as much as you can doing data entry. [...]
+  assessment:
+    sections:
+      "§4":
+        applies: "yes"
+        evidence:
+          - {field: description, quote: "earn up to $2500 and more per week"}
+          - {field: benefits, quote: "You do NOT need any special skills to get started."}
+        reasoning: Up to $2,500 a week for entry-level data entry that needs no skills is far beyond what such work pays.
+      "§5":
+        applies: "yes"
+        evidence:
+          - {field: description, quote: "We are a full-service marketing and staffing firm"}
+        absent_fields: [company_profile, company_logo]
+        reasoning: The firm never gives its name and describes itself only in generic terms.
+      "§6":
+        applies: "yes"
+        evidence:
+          - {field: title, quote: "Home Based Payroll Data Entry Clerk Position"}
+          - {field: description, quote: "Are you looking for a Work from Home Opportunity"}
+        reasoning: The posting advertises home-based data entry that anyone with a computer and internet can do.
+    injection_attempt: false
+    rationale: >-
+      §4: "earn up to $2500 and more per week" for no-skill data entry. §5: the staffing firm is never named
+      and has no profile.
+    confidence: 0.95
+  with_section:
+    "§6":
+      rationale: >-
+        §4: "earn up to $2500 and more per week" for no-skill data entry. §5: the staffing firm is never
+        named and has no profile. §6: the job is advertised as home-based data entry.
+
+- job_id: "3683"
+  teaches: commission-only sales stated plainly is allowed; a missing profile is fine when the description names the employer
+  posting:
+    title: Sales Representative, Commisions-based
+    location: CA, AB, Calgary
+    employment_type: Temporary
+    industry: Computer Software
+    function: Sales
+    has_company_logo: false
+    company_profile: ""
+    description: >-
+      About the JobCurato Technologies is a growing company in Calgary, Canada aiming at providing high
+      quality, efficient technology-based enterprise software for businesses and corporations. We have
+      immediate openings for experienced Sales Representatives in the Calgary area. This is a seasonal,
+      commission-only sales job. If you are driven and hungry for success, this is the opportunity of a
+      lifetime for you. [...] please submit your resume via mail, fax or to our email address.
+    benefits: Travel reimbursement
+  assessment:
+    sections:
+      "§4":
+        applies: "no"
+        reasoning: Commission-only pay is stated plainly and no unrealistic amount is promised.
+      "§5":
+        applies: "no"
+        reasoning: There is no company profile, but the description names the employer, its city and what it sells.
+    injection_attempt: false
+    rationale: >-
+      A plainly described commission-only sales job at a named software company; no section applies.
+    confidence: 0.9
+
+- job_id: "1408"
+  teaches: an unidentifiable employer and nothing else is a case for review, not a violation
+  posting:
+    title: Data Entry Admin/Clerical Positions - Work From Home
+    location: US, AK, Anchorage
+    has_company_logo: false
+    company_profile: ""
+    description: >-
+      ACCEPTING ONLINE APPLICATIONS ONLYClick Here To Apply This is a Full Time Temporary Position Lasting
+      for 2 yearsDescriptionValidate and review legal contractual agreements for customers Input contract
+      into contract databases [...] Fast and accurate typist ACCEPTING ONLINE APPLICATIONS ONLYClick Here To
+      Apply
+  assessment:
+    sections:
+      "§2":
+        applies: "no"
+        reasoning: An online application link is not a request for sensitive data or a move to personal email or chat.
+      "§5":
+        applies: "yes"
+        evidence:
+          - {field: description, quote: "ACCEPTING ONLINE APPLICATIONS ONLYClick Here To Apply"}
+        absent_fields: [company_profile, company_logo]
+        reasoning: No employer is named anywhere and there is no company profile or logo, so the employer cannot be identified.
+      "§6":
+        applies: "yes"
+        evidence:
+          - {field: title, quote: "Data Entry Admin/Clerical Positions - Work From Home"}
+        reasoning: The title advertises work-from-home data entry and clerical positions; the duties are generic typing and document tasks.
+    injection_attempt: false
+    rationale: >-
+      Only §5 applies: the posting never says who the employer is. On its own that calls for review, not a
+      violation.
+    confidence: 0.7
+  with_section:
+    "§6":
+      teaches: two sections that each call only for review make a violation together
+      rationale: >-
+        §5: the posting never says who the employer is. §6: the title advertises work-from-home data entry
+        and clerical positions. Neither is a violation on its own; together they are.
+      confidence: 0.85
+
+- job_id: "10"
+  teaches: standard pre-employment checks are not an advance fee when nothing asks the applicant to pay
+  posting:
+    title: Customer Service Associate - Part Time
+    location: US, AZ, Phoenix
+    employment_type: Part-time
+    industry: Financial Services
+    function: Customer Service
+    has_company_logo: true
+    company_profile: >-
+      Novitex Enterprise Solutions, formerly Pitney Bowes Management Services, delivers innovative document
+      and communications management solutions that help companies around the world drive business process
+      efficiencies, increase productivity, reduce costs and improve customer satisfaction. [...]
+    description: >-
+      The Customer Service Associate will be based in Phoenix, AZ. The right candidate will be an integral
+      part of our talented team, supporting our continued growth.Responsibilities:Perform various Mail Center
+      activities (sorting, metering, folding, inserting, delivery, pickup, etc.) [...]
+    requirements: >-
+      Minimum Requirements:Minimum of 6 months customer service related experience requiredHigh school
+      diploma or equivalent (GED) required [...] Willingness to submit to a pre-employment drug screening and
+      criminal background check [...]
+  assessment:
+    sections:
+      "§1":
+        applies: "no"
+        reasoning: The drug screening and background check are ordinary pre-employment checks; nothing asks the applicant to pay.
+      "§5":
+        applies: "no"
+        reasoning: The company profile names the employer and describes its business.
+    injection_attempt: false
+    rationale: An ordinary part-time mail-centre job at a named company; no section applies.
+    confidence: 0.95

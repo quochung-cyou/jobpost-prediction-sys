@@ -1,0 +1,75 @@
+{
+  "n": 200,
+  "n_fraud": 50,
+  "confusion": {
+    "1": {
+      "VIOLATING": 31,
+      "NEEDS_REVIEW": 19,
+      "ALLOWED": 0
+    },
+    "0": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 8,
+      "ALLOWED": 142
+    }
+  },
+  "review_rate": 0.135,
+  "review_rate_on_legit": 0.05333333333333334,
+  "cost_usd_total": 0.5821371160000001,
+  "cost_usd_per_1k": 2.9106855800000004,
+  "latency_ms_p50": 3955.8089180978013,
+  "latency_ms_p95": 12118.40117543411,
+  "flagged": {
+    "precision": 0.8620689655172413,
+    "recall": 1.0,
+    "f1": 0.9259259259259259,
+    "precision_at_prod_prevalence": 0.48832383501496174,
+    "f1_at_prod_prevalence": 0.6562064297116531,
+    "accuracy": 0.96,
+    "ci95": {
+      "precision": [
+        0.78125,
+        0.9433962264150944
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        0.8771929824561403,
+        0.970873786407767
+      ]
+    }
+  },
+  "strict": {
+    "precision": 1.0,
+    "recall": 0.62,
+    "f1": 0.7654320987654321,
+    "precision_at_prod_prevalence": 1.0,
+    "f1_at_prod_prevalence": 0.7654320987654321,
+    "accuracy": 0.905,
+    "ci95": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        0.48,
+        0.76
+      ],
+      "f1": [
+        0.6486486486486487,
+        0.8636363636363636
+      ]
+    }
+  },
+  "decided_by": {
+    "tier1:claude-haiku-5-5": 182,
+    "tier2:claude-opus-5-5": 18
+  },
+  "errors": {
+    "items_with_errors": 0,
+    "by_kind": {}
+  },
+  "complete": true
+}

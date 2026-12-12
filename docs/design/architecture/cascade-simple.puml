@@ -1,0 +1,46 @@
+@startuml cascade-simple
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam defaultFontColor #18181B
+skinparam roundCorner 6
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #3B5B8C
+skinparam ActivityDiamondBackgroundColor #FFF4E0
+skinparam ActivityDiamondBorderColor #B7791F
+skinparam NoteBackgroundColor #FAFAFA
+skinparam NoteBorderColor #888888
+skinparam NoteFontSize 13
+
+start
+:A new posting;
+:**Tier 0**, CPU, 8 ms
+the classifier's risk score,
+injection detector, policy hints;
+:**Tier 1**, Haiku 5.5, 3.6 s
+sections, quotes, label, confidence;
+:Code checks every quote;
+if (escalate?) then (yes, about 24%)
+  note right
+    Escalate if tier 1:
+    · disagrees with the policy rule
+      applied to its own quotes
+    · held a low-risk posting
+    · disagrees with the classifier
+    · has confidence below 0.75
+    · reported an injection
+    · gave an unusable answer
+  end note
+  :**Tier 2**, Opus 5.5, 6.3 s
+  tier 1's notes, 3 precedents,
+  read-only tools;
+  :Code checks every quote;
+else (no)
+endif
+:**Decision**, in code
+the policy rule on verified sections,
+then three safety rules;
+:Label with sections, quotes,
+rationale and confidence;
+stop
+@enduml

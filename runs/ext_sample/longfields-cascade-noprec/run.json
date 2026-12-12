@@ -1,0 +1,60 @@
+{
+  "run_name": "longfields-cascade-noprec",
+  "split": "ext_sample",
+  "engine_spec": "labeler.pipeline:build_cascade",
+  "engine_kwargs": {
+    "prefilter": "ensemble-fast",
+    "use_precedents": false
+  },
+  "engine": {
+    "engine": "cascade",
+    "tier1": {
+      "role": "tier1",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "tier2": {
+      "role": "tier2",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "max_tokens": 8000,
+      "timeout_s": 40,
+      "max_tool_calls": 4
+    },
+    "use_precedents": false,
+    "method": "m1",
+    "routing": {
+      "t1_confidence": 0.75,
+      "t2_confidence": 0.5,
+      "risk_high": 0.3,
+      "risk_low": 0.02,
+      "review_high_risk": true,
+      "trust_low_risk_allowed": true,
+      "escalate_review_low_risk": true,
+      "escalate_all": false,
+      "tier0_allow_below": 0.0,
+      "padding_skips_gate": false
+    },
+    "prefilter": "ensemble:ensemble_fast (models manifest 2026-12-09T11:24:16+00:00)",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "09351d6",
+  "started_at": "2026-12-09T19:41:27+00:00",
+  "reason": null,
+  "concurrency": 4,
+  "sessions": [
+    {
+      "started_at": "2026-12-09T19:41:27+00:00",
+      "git_sha": "09351d6",
+      "concurrency": 4,
+      "reason": null,
+      "items_done_before": 0
+    }
+  ]
+}

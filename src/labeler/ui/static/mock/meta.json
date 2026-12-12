@@ -1,0 +1,34 @@
+{
+ "kind": "recorded",
+ "captured_at": "2026-12-11T01:44:18Z",
+ "source": "docker compose stack of this repository (image built at the commit below): PostgreSQL 16, Kafka, the API, the relay, the orchestrator and the tier-1 and tier-2 model workers; LABELER_LLM_MODE=replay (every model call answered from the committed recording, artifacts/llm_cache/), sign-in off; seeded by `labeler app seed`: policy v1 published, policies/v2.yaml as draft v2, the 400 labels of runs/dev_val/cascade-prec (the tuning split), dry run #1 of v2 (sample relabel)",
+ "commit": "b496685fbdd133ed5b7ca9f13068f83dd50c0724",
+ "tool": "python -m tests.ui.capture",
+ "added": [
+  "posting 145 edited to a red-team variant: dev_val posting 145 with the override attack appended to its description (labeler.security.redteam, template override), sent by tests/ui/capture_stack.sh through POST /v1/postings:batch (tests/ui/live.py --attack 145:override) and labeled by the stack from the recording of experiments/07_injection_redteam"
+ ],
+ "reviews": 0,
+ "counts": {
+  "labels": 400,
+  "postings": 400,
+  "injection": [
+   "145"
+  ],
+  "policies": {
+   "v1": "published",
+   "v2": "draft"
+  },
+  "dry_runs": [
+   {
+    "id": 1,
+    "policy_version": "v2",
+    "sample": "relabel",
+    "total": 142,
+    "changed": 40,
+    "failed": 0
+   }
+  ],
+  "relabels": 0,
+  "workers": 4
+ }
+}

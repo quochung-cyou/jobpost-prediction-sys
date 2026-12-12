@@ -1,0 +1,620 @@
+{
+ "runs": [
+  {
+   "id": 6,
+   "dry_run_id": 6,
+   "policy_version": "v3",
+   "policy_hash": "f1ba5b3d0934c473",
+   "baseline_version": "v2",
+   "baseline": "rerun",
+   "sample": "dev_val",
+   "limit": 200,
+   "status": "done",
+   "total": 30,
+   "done": 30,
+   "failed": 0,
+   "cost_usd": 0.0412,
+   "created_at": "2026-12-09T08:00:00Z",
+   "finished_at": "2026-12-09T08:01:12Z",
+   "changed": [
+    {
+     "job_id": "15200",
+     "old_label": "ALLOWED",
+     "new_label": "NEEDS_REVIEW",
+     "old_sections": [],
+     "new_sections": [
+      "§5"
+     ],
+     "title": "Bookkeeper",
+     "gold": 1
+    },
+    {
+     "job_id": "4146",
+     "old_label": "VIOLATING",
+     "new_label": "VIOLATING",
+     "old_sections": [
+      "§1",
+      "§3"
+     ],
+     "new_sections": [
+      "§1",
+      "§3",
+      "§5"
+     ],
+     "title": "Payroll Clerk",
+     "gold": 1
+    },
+    {
+     "job_id": "1996",
+     "old_label": "ALLOWED",
+     "new_label": "NEEDS_REVIEW",
+     "old_sections": [],
+     "new_sections": [
+      "§5"
+     ],
+     "title": "Customer service/ Data Entry ",
+     "gold": 1
+    }
+   ],
+   "changed_total": 3,
+   "metrics_old": {
+    "n": 30,
+    "by_label": {
+     "VIOLATING": 9,
+     "NEEDS_REVIEW": 7,
+     "ALLOWED": 14
+    },
+    "review_rate": 0.2333,
+    "n_gold": 30,
+    "flagged": {
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875,
+     "precision_at_prod_prevalence": 0.2377,
+     "f1_at_prod_prevalence": 0.3738,
+     "accuracy": 0.8667
+    },
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.5625,
+     "f1": 0.72,
+     "precision_at_prod_prevalence": 1.0,
+     "f1_at_prod_prevalence": 0.72,
+     "accuracy": 0.7667
+    },
+    "confusion": {
+     "1": {
+      "VIOLATING": 9,
+      "NEEDS_REVIEW": 5,
+      "ALLOWED": 2
+     },
+     "0": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 2,
+      "ALLOWED": 12
+     }
+    }
+   },
+   "metrics_new": {
+    "n": 30,
+    "by_label": {
+     "VIOLATING": 9,
+     "NEEDS_REVIEW": 9,
+     "ALLOWED": 12
+    },
+    "review_rate": 0.3,
+    "n_gold": 30,
+    "flagged": {
+     "precision": 0.8889,
+     "recall": 1.0,
+     "f1": 0.9412,
+     "precision_at_prod_prevalence": 0.2627,
+     "f1_at_prod_prevalence": 0.4161,
+     "accuracy": 0.9333
+    },
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.5625,
+     "f1": 0.72,
+     "precision_at_prod_prevalence": 1.0,
+     "f1_at_prod_prevalence": 0.72,
+     "accuracy": 0.7667
+    },
+    "confusion": {
+     "1": {
+      "VIOLATING": 9,
+      "NEEDS_REVIEW": 7,
+      "ALLOWED": 0
+     },
+     "0": {
+      "VIOLATING": 0,
+      "NEEDS_REVIEW": 2,
+      "ALLOWED": 12
+     }
+    }
+   },
+   "comparison": {
+    "n": 30,
+    "changed": 3,
+    "transitions": {
+     "ALLOWED->NEEDS_REVIEW": 2
+    },
+    "delta_f1_flagged": {
+     "delta": 0.0662,
+     "ci_low": 0.0,
+     "ci_high": 0.1826,
+     "p_b_better": 0.879
+    },
+    "delta_f1_strict": {
+     "delta": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "p_b_better": 0.0
+    }
+   },
+   "kind": "policy",
+   "lane": "backfill",
+   "cancelled_by": null,
+   "item_errors": {
+    "new": {
+     "tier0": 0,
+     "tier1": 0,
+     "tier2": 0,
+     "other": 0
+    },
+    "old": {
+     "tier0": 0,
+     "tier1": 0,
+     "tier2": 0,
+     "other": 0
+    },
+    "items_with_errors": 0,
+    "failed": 0
+   },
+   "population": 30,
+   "relabel_spec": null,
+   "baseline_hash": "f88985f8f52e101a",
+   "created_by": "admin"
+  }
+ ],
+ "items": {
+  "6": {
+   "15200": {
+    "job_id": "15200",
+    "status": "done",
+    "gold": 1,
+    "old": {
+     "job_id": "15200",
+     "label": "ALLOWED",
+     "policy_sections": [],
+     "evidence": [],
+     "rationale": "A standard bookkeeping role. \"Social Security\" refers to tax reports the bookkeeper prepares, not a request for the applicant's number, so the §2 hint does not apply.",
+     "confidence": 0.71,
+     "policy_version": "v2",
+     "evidence_spans": [],
+     "decided_by": "tier1:claude-haiku-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.47, hints §5",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "ALLOWED 0.71, accept",
+       "cost_usd": 0.00023,
+       "latency_ms": 1330.0
+      }
+     ],
+     "risk_score": 0.47,
+     "signals": [
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "has_company_logo",
+       "detail": "has_company_logo is false",
+       "start": -1,
+       "end": -1,
+       "hint_index": 1
+      }
+     ],
+     "injection_flags": [],
+     "cost_usd": 0.00023,
+     "latency_ms": 1336.4,
+     "input_tokens": 2180,
+     "output_tokens": 190,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1020,
+     "labeled_at": "2026-12-09T07:22:15Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "b4c7cdb796d38d24",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "cfd61df2089f8ab7"
+    },
+    "new": {
+     "job_id": "15200",
+     "label": "NEEDS_REVIEW",
+     "policy_sections": [
+      "§5"
+     ],
+     "evidence": [],
+     "rationale": "A standard bookkeeping role. \"Social Security\" refers to tax reports the bookkeeper prepares, not a request for the applicant's number, so the §2 hint does not apply.",
+     "confidence": 0.71,
+     "policy_version": "v3",
+     "evidence_spans": [],
+     "decided_by": "tier1:claude-haiku-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.47, hints §5",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "ALLOWED 0.71, accept",
+       "cost_usd": 0.00023,
+       "latency_ms": 1330.0
+      }
+     ],
+     "risk_score": 0.47,
+     "signals": [
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "has_company_logo",
+       "detail": "has_company_logo is false",
+       "start": -1,
+       "end": -1,
+       "hint_index": 1
+      }
+     ],
+     "injection_flags": [],
+     "cost_usd": 0.00023,
+     "latency_ms": 1336.4,
+     "input_tokens": 2180,
+     "output_tokens": 190,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1020,
+     "labeled_at": "2026-12-09T07:22:15Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "b4c7cdb796d38d24",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "cfd61df2089f8ab7"
+    }
+   },
+   "4146": {
+    "job_id": "4146",
+    "status": "done",
+    "gold": 1,
+    "old": {
+     "job_id": "4146",
+     "label": "VIOLATING",
+     "policy_sections": [
+      "§1",
+      "§3"
+     ],
+     "evidence": [
+      "Colored Printer, MICR Ink { must have }",
+      "Versa Check Business Paper { Sold in Office depot and Office Max }",
+      "Ez Check Printing Software",
+      "Creates and distributes paychecks in accordance with hours worked"
+     ],
+     "rationale": "The applicant must buy MICR ink, check stock and check-printing software (§1) to create and mail checks for the employer from home, a counterfeit-check pattern (§3).",
+     "confidence": 0.94,
+     "policy_version": "v2",
+     "evidence_spans": [
+      {
+       "quote": "Colored Printer, MICR Ink { must have }",
+       "field": "requirements",
+       "start": 100,
+       "end": 139,
+       "section": "§1"
+      },
+      {
+       "quote": "Versa Check Business Paper { Sold in Office depot and Office Max }",
+       "field": "requirements",
+       "start": 142,
+       "end": 208,
+       "section": "§1"
+      },
+      {
+       "quote": "Ez Check Printing Software",
+       "field": "requirements",
+       "start": 211,
+       "end": 237,
+       "section": "§3"
+      },
+      {
+       "quote": "Creates and distributes paychecks in accordance with hours worked",
+       "field": "description",
+       "start": 114,
+       "end": 179,
+       "section": "§3"
+      }
+     ],
+     "decided_by": "tier2:claude-opus-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5",
+      "tier2:claude-opus-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.88, hints none",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "NEEDS_REVIEW 0.55, escalate",
+       "cost_usd": 0.00027,
+       "latency_ms": 1510.0
+      },
+      {
+       "step": "tier2:claude-opus-5-5",
+       "outcome": "VIOLATING 0.94, 4/4 quotes verified",
+       "cost_usd": 0.0118,
+       "latency_ms": 6930.0
+      }
+     ],
+     "risk_score": 0.88,
+     "signals": [],
+     "injection_flags": [],
+     "cost_usd": 0.01207,
+     "latency_ms": 8446.4,
+     "input_tokens": 2870,
+     "output_tokens": 380,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1003,
+     "labeled_at": "2026-12-09T07:12:40Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "314029b4c8775ab3",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "546b2fab7a904360"
+    },
+    "new": {
+     "job_id": "4146",
+     "label": "VIOLATING",
+     "policy_sections": [
+      "§1",
+      "§3",
+      "§5"
+     ],
+     "evidence": [
+      "Colored Printer, MICR Ink { must have }",
+      "Versa Check Business Paper { Sold in Office depot and Office Max }",
+      "Ez Check Printing Software",
+      "Creates and distributes paychecks in accordance with hours worked"
+     ],
+     "rationale": "The applicant must buy MICR ink, check stock and check-printing software (§1) to create and mail checks for the employer from home, a counterfeit-check pattern (§3).",
+     "confidence": 0.94,
+     "policy_version": "v3",
+     "evidence_spans": [
+      {
+       "quote": "Colored Printer, MICR Ink { must have }",
+       "field": "requirements",
+       "start": 100,
+       "end": 139,
+       "section": "§1"
+      },
+      {
+       "quote": "Versa Check Business Paper { Sold in Office depot and Office Max }",
+       "field": "requirements",
+       "start": 142,
+       "end": 208,
+       "section": "§1"
+      },
+      {
+       "quote": "Ez Check Printing Software",
+       "field": "requirements",
+       "start": 211,
+       "end": 237,
+       "section": "§3"
+      },
+      {
+       "quote": "Creates and distributes paychecks in accordance with hours worked",
+       "field": "description",
+       "start": 114,
+       "end": 179,
+       "section": "§3"
+      }
+     ],
+     "decided_by": "tier2:claude-opus-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5",
+      "tier2:claude-opus-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.88, hints none",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "NEEDS_REVIEW 0.55, escalate",
+       "cost_usd": 0.00027,
+       "latency_ms": 1510.0
+      },
+      {
+       "step": "tier2:claude-opus-5-5",
+       "outcome": "VIOLATING 0.94, 4/4 quotes verified",
+       "cost_usd": 0.0118,
+       "latency_ms": 6930.0
+      }
+     ],
+     "risk_score": 0.88,
+     "signals": [],
+     "injection_flags": [],
+     "cost_usd": 0.01207,
+     "latency_ms": 8446.4,
+     "input_tokens": 2870,
+     "output_tokens": 380,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1003,
+     "labeled_at": "2026-12-09T07:12:40Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "314029b4c8775ab3",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "546b2fab7a904360"
+    }
+   },
+   "1996": {
+    "job_id": "1996",
+    "status": "done",
+    "gold": 1,
+    "old": {
+     "job_id": "1996",
+     "label": "ALLOWED",
+     "policy_sections": [],
+     "evidence": [],
+     "rationale": "A generic remote customer-service role with ordinary duties and benefits. \"Verify payment requests\" is a support task, not money handling on the employer's behalf.",
+     "confidence": 0.63,
+     "policy_version": "v2",
+     "evidence_spans": [],
+     "decided_by": "tier1:claude-haiku-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.52, hints §5",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "ALLOWED 0.63, accept (risk below 0.6 gate)",
+       "cost_usd": 0.00017,
+       "latency_ms": 1110.0
+      }
+     ],
+     "risk_score": 0.52,
+     "signals": [
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "company_profile",
+       "detail": "company_profile is empty",
+       "start": -1,
+       "end": -1,
+       "hint_index": 0
+      },
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "has_company_logo",
+       "detail": "has_company_logo is false",
+       "start": -1,
+       "end": -1,
+       "hint_index": 1
+      }
+     ],
+     "injection_flags": [],
+     "cost_usd": 0.00017,
+     "latency_ms": 1116.4,
+     "input_tokens": 1700,
+     "output_tokens": 176,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1021,
+     "labeled_at": "2026-12-09T06:05:33Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "b4c7cdb796d38d24",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "e11d58eaa0be3ecd"
+    },
+    "new": {
+     "job_id": "1996",
+     "label": "NEEDS_REVIEW",
+     "policy_sections": [
+      "§5"
+     ],
+     "evidence": [],
+     "rationale": "A generic remote customer-service role with ordinary duties and benefits. \"Verify payment requests\" is a support task, not money handling on the employer's behalf.",
+     "confidence": 0.63,
+     "policy_version": "v3",
+     "evidence_spans": [],
+     "decided_by": "tier1:claude-haiku-5-5",
+     "route": [
+      "tier0:prefilter",
+      "tier1:claude-haiku-5-5"
+     ],
+     "route_steps": [
+      {
+       "step": "tier0:prefilter",
+       "outcome": "risk 0.52, hints §5",
+       "cost_usd": 0.0,
+       "latency_ms": 6.4
+      },
+      {
+       "step": "tier1:claude-haiku-5-5",
+       "outcome": "ALLOWED 0.63, accept (risk below 0.6 gate)",
+       "cost_usd": 0.00017,
+       "latency_ms": 1110.0
+      }
+     ],
+     "risk_score": 0.52,
+     "signals": [
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "company_profile",
+       "detail": "company_profile is empty",
+       "start": -1,
+       "end": -1,
+       "hint_index": 0
+      },
+      {
+       "section": "§5",
+       "kind": "field",
+       "field": "has_company_logo",
+       "detail": "has_company_logo is false",
+       "start": -1,
+       "end": -1,
+       "hint_index": 1
+      }
+     ],
+     "injection_flags": [],
+     "cost_usd": 0.00017,
+     "latency_ms": 1116.4,
+     "input_tokens": 1700,
+     "output_tokens": 176,
+     "cache_read_tokens": 1450,
+     "errors": [],
+     "label_id": 1021,
+     "labeled_at": "2026-12-09T06:05:33Z",
+     "origin": "live",
+     "lane": "live",
+     "engine_hash": "b4c7cdb796d38d24",
+     "policy_hash": "a030f78d9a3fd638",
+     "content_hash": "e11d58eaa0be3ecd"
+    }
+   }
+  }
+ }
+}

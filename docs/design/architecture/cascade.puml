@@ -1,0 +1,63 @@
+@startuml cascade
+!pragma layout smetana
+
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam defaultFontColor #18181B
+skinparam roundCorner 6
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #3B5B8C
+skinparam ActivityDiamondBackgroundColor #FFF4E0
+skinparam ActivityDiamondBorderColor #B7791F
+skinparam ActivityDiamondFontSize 14
+skinparam NoteBackgroundColor #FAFAFA
+skinparam NoteBorderColor #888888
+skinparam NoteFontSize 13
+
+title The cascade for one posting
+
+start
+:Posting and the published policy version;
+:**Injection detector**, **tier 0** (CPU): fraud risk,
+policy hints; risk unused for routing if the
+source lacks fields;
+:**Tier 1**, Haiku 5.5: one structured-output call;
+if (tier 1 answers?) then (yes)
+  :Verify quotes (one repair turn);
+  :Rule label in code;
+  note right
+    **Route**: escalate on
+    label differs from the rule label
+    confidence < 0.75
+    disagreement with tier-0 risk
+    injection
+    refusal or malformed answer
+    a low-risk hold tier 2 might clear
+  end note
+else (tier 1 down)
+endif
+if (escalate?) then (yes, or tier 1 down)
+  :**Tier 2**, Opus 5.5: tier-1 notes and the
+  3 nearest confirmed postings (as context),
+  at most 4 read-only tool calls
+  (verify_quote, get_section, search_precedents);
+  :Verify and reconcile;
+  :confidence < 0.5: NEEDS_REVIEW
+  an injection is never ALLOWED
+  ALLOWED at risk >= 0.3: held;
+else (no)
+endif
+:**Label**: label, sections, evidence spans,
+route, per-step cost, latency,
+policy and engine versions;
+note right
+  **Failures**
+  content problem: NEEDS_REVIEW,
+  error recorded
+  a model down for 30 min:
+  NEEDS_REVIEW hold,
+  re-run after recovery
+  55 s deadline: NEEDS_REVIEW
+end note
+stop
+@enduml

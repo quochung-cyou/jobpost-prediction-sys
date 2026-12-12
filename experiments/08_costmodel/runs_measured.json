@@ -1,0 +1,1688 @@
+{
+  "generated": "2026-12-09",
+  "prevalence": 0.04843400447427293,
+  "source": "runs/<split>/<run>/predictions.jsonl via `labeler costmodel runs`",
+  "runs": {
+    "chosen": {
+      "run": "fixed_eval/cascade-prec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": true
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.02
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.62,
+          "needs_review": 0.82,
+          "violating": 0.15,
+          "deferred_below_0.02": 0.0,
+          "usd_per_item": 0.01530480622
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.22,
+          "needs_review": 0.1067,
+          "violating": 0.0,
+          "deferred_below_0.02": 0.0633,
+          "usd_per_item": 0.0049450293200000005
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.02,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1196.48,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 634.17,
+            "cost_usd_per_item": 0.00058582942
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.62,
+            "calls_per_item": 1.032258064516129,
+            "tool_calls_per_item": 0.03225806451612903,
+            "input_tokens": 2022.2096774193549,
+            "cache_write_tokens": 172.30645161290323,
+            "cache_read_tokens": 10855.306451612903,
+            "output_tokens": 523.0322580645161,
+            "cost_usd_per_item": 0.023740285161290325
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0233333333333334,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1337.9833333333333,
+            "cache_write_tokens": 31.32,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 509.8333333333333,
+            "cost_usd_per_item": 0.00053731612
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.22,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1772.378787878788,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10683.0,
+            "output_tokens": 449.3787878787879,
+            "cost_usd_per_item": 0.02003506
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.02,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1331.13,
+          "cache_write_tokens": 29.8,
+          "cache_read_tokens": 9583.92,
+          "output_tokens": 515.86,
+          "cost_usd_per_item": 0.00054
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.239374,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1803.72,
+          "cache_write_tokens": 21.62,
+          "cache_read_tokens": 10704.62,
+          "output_tokens": 458.62,
+          "cost_usd_per_item": 0.0205
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.239374,
+        "needs_review": 0.141248,
+        "violating": 0.007265,
+        "deferred_below_0.02": 0.060234,
+        "usd_per_item": 0.005447
+      },
+      "usd_per_1k_at_prod": 5.4468,
+      "usd_per_1k_run_mix": 7.534974,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.549444,
+        "tier2": 6.985529
+      },
+      "latency_ms": {
+        "p50": 3843,
+        "p95": 15017
+      }
+    },
+    "chosen_noprec": {
+      "run": "fixed_eval/cascade-noprec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false,
+        "tier0_allow_below": 0
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.02
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.62,
+          "needs_review": 0.82,
+          "violating": 0.15,
+          "deferred_below_0.02": 0.0,
+          "usd_per_item": 0.01240786162
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.22,
+          "needs_review": 0.1433,
+          "violating": 0.0033,
+          "deferred_below_0.02": 0.0967,
+          "usd_per_item": 0.004829382653333333
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.02,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1196.48,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 634.17,
+            "cost_usd_per_item": 0.00058582942
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.62,
+            "calls_per_item": 1.0161290322580645,
+            "tool_calls_per_item": 0.016129032258064516,
+            "input_tokens": 1538.5,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10361.467741935483,
+            "output_tokens": 455.4032258064516,
+            "cost_usd_per_item": 0.019067793870967745
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0233333333333334,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1337.9833333333333,
+            "cache_write_tokens": 31.32,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 509.8333333333333,
+            "cost_usd_per_item": 0.00053731612
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.22,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1308.1515151515152,
+            "cache_write_tokens": 309.0,
+            "cache_read_tokens": 9888.0,
+            "output_tokens": 449.030303030303,
+            "cost_usd_per_item": 0.019509393333333333
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.02,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1331.13,
+          "cache_write_tokens": 29.8,
+          "cache_read_tokens": 9583.92,
+          "output_tokens": 515.86,
+          "cost_usd_per_item": 0.00054
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.239374,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1337.05,
+          "cache_write_tokens": 270.24,
+          "cache_read_tokens": 9947.4,
+          "output_tokens": 449.83,
+          "cost_usd_per_item": 0.019454
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.239374,
+        "needs_review": 0.176075,
+        "violating": 0.010405,
+        "deferred_below_0.02": 0.092016,
+        "usd_per_item": 0.005196
+      },
+      "usd_per_1k_at_prod": 5.1964,
+      "usd_per_1k_run_mix": 6.724002,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.549444,
+        "tier2": 6.174558
+      },
+      "latency_ms": {
+        "p50": 3837,
+        "p95": 13202
+      }
+    },
+    "fast_path": {
+      "run": "fixed_eval/cascade-gated-noprec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.02
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 0.99,
+          "escalated": 0.62,
+          "needs_review": 0.82,
+          "violating": 0.15,
+          "deferred_below_0.02": 0.0,
+          "usd_per_item": 0.01240233016
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 0.09,
+          "escalated": 0.0333,
+          "needs_review": 0.0367,
+          "violating": 0.0,
+          "deferred_below_0.02": 0.01,
+          "usd_per_item": 0.0007619623733333334
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.99,
+            "calls_per_item": 1.02020202020202,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1194.5858585858587,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9585.818181818182,
+            "output_tokens": 635.1111111111111,
+            "cost_usd_per_item": 0.0005861595555555556
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.62,
+            "calls_per_item": 1.0161290322580645,
+            "tool_calls_per_item": 0.016129032258064516,
+            "input_tokens": 1538.5,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10361.467741935483,
+            "output_tokens": 455.4032258064516,
+            "cost_usd_per_item": 0.019067793870967745
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.09,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1032.3703703703704,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9396.0,
+            "output_tokens": 489.48148148148147,
+            "cost_usd_per_item": 0.00048613155555555555
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.03333333333333333,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1063.4,
+            "cache_write_tokens": 1019.7,
+            "cache_read_tokens": 9177.3,
+            "output_tokens": 420.0,
+            "cost_usd_per_item": 0.021546316000000003
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.133591,
+          "calls_per_item": 1.01,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1090.59,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 9464.13,
+          "output_tokens": 541.75,
+          "cost_usd_per_item": 0.000522
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.061748,
+          "calls_per_item": 1.01,
+          "tool_calls_per_item": 0.01,
+          "input_tokens": 1294.45,
+          "cache_write_tokens": 523.8,
+          "cache_read_tokens": 9753.18,
+          "output_tokens": 437.22,
+          "cost_usd_per_item": 0.020341
+        }
+      },
+      "at_prod": {
+        "agent_read": 0.133591,
+        "escalated": 0.061716,
+        "needs_review": 0.074638,
+        "violating": 0.007265,
+        "deferred_below_0.02": 0.009516,
+        "usd_per_item": 0.001326
+      },
+      "usd_per_1k_at_prod": 1.3258,
+      "usd_per_1k_run_mix": 3.672054,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.177888,
+        "tier2": 3.494166
+      },
+      "latency_ms": {
+        "p50": 24,
+        "p95": 10089
+      }
+    },
+    "haiku_all": {
+      "run": "fixed_eval/single-haiku-low",
+      "engine_kwargs": {
+        "prefilter": "none"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.02
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.47,
+          "violating": 0.13,
+          "deferred_below_0.02": 0.0,
+          "usd_per_item": 0.00054884874
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.2433,
+          "violating": 0.0,
+          "deferred_below_0.02": 0.0,
+          "usd_per_item": 0.0005333516466666667
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "single": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1182.45,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9771.84,
+            "output_tokens": 565.98,
+            "cost_usd_per_item": 0.00054884874
+          }
+        },
+        "legit": {
+          "single": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1335.6633333333334,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9677.88,
+            "output_tokens": 509.04,
+            "cost_usd_per_item": 0.0005333516466666667
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "single": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1328.24,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 9682.43,
+          "output_tokens": 511.8,
+          "cost_usd_per_item": 0.000534
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.0,
+        "needs_review": 0.25428,
+        "violating": 0.006296,
+        "deferred_below_0.02": 0.0,
+        "usd_per_item": 0.000534
+      },
+      "usd_per_1k_at_prod": 0.5341,
+      "usd_per_1k_run_mix": 0.537226,
+      "tier_usd_per_1k_run_mix": {
+        "single": 0.537226
+      },
+      "latency_ms": {
+        "p50": 3573,
+        "p95": 5824
+      }
+    },
+    "opus_all": {
+      "run": "dev_val/single-opus-low",
+      "engine_kwargs": {
+        "prefilter": "none",
+        "model": "claude-opus-5-5",
+        "effort": "low"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.44,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.0171018408
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.2067,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.016835960533333333
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "single": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1226.39,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9302.04,
+            "output_tokens": 434.36,
+            "cost_usd_per_item": 0.0171018408
+          }
+        },
+        "legit": {
+          "single": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1490.4566666666667,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9176.76,
+            "output_tokens": 364.45,
+            "cost_usd_per_item": 0.016835960533333333
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "single": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1477.67,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 9182.83,
+          "output_tokens": 367.84,
+          "cost_usd_per_item": 0.016849
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.0,
+        "needs_review": 0.218,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.0,
+        "deferred_below_0.05": 0.0,
+        "deferred_below_0.1": 0.0,
+        "deferred_below_0.3": 0.0,
+        "usd_per_item": 0.016849
+      },
+      "usd_per_1k_at_prod": 16.8488,
+      "usd_per_1k_run_mix": 16.902431,
+      "tier_usd_per_1k_run_mix": {
+        "single": 16.902431
+      },
+      "latency_ms": {
+        "p50": 5224,
+        "p95": 7738
+      }
+    },
+    "sonnet_all": {
+      "run": "dev_val/single-sonnet-low",
+      "engine_kwargs": {
+        "prefilter": "none",
+        "model": "claude-sonnet-5-5",
+        "effort": "low"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.4,
+          "violating": 0.12,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.008793153599999999
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.2167,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.008148326266666667
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "single": {
+            "model": "claude-sonnet-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1281.85,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9489.96,
+            "output_tokens": 443.41,
+            "cost_usd_per_item": 0.008793153599999999
+          }
+        },
+        "legit": {
+          "single": {
+            "model": "claude-sonnet-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1333.8566666666666,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9333.36,
+            "output_tokens": 377.52,
+            "cost_usd_per_item": 0.008148326266666667
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "single": {
+          "model": "claude-sonnet-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1331.34,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 9340.94,
+          "output_tokens": 380.71,
+          "cost_usd_per_item": 0.00818
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.0,
+        "needs_review": 0.225578,
+        "violating": 0.005812,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.0,
+        "deferred_below_0.05": 0.0,
+        "deferred_below_0.1": 0.0,
+        "deferred_below_0.3": 0.0,
+        "usd_per_item": 0.00818
+      },
+      "usd_per_1k_at_prod": 8.1796,
+      "usd_per_1k_run_mix": 8.309533,
+      "tier_usd_per_1k_run_mix": {
+        "single": 8.309533
+      },
+      "latency_ms": {
+        "p50": 3754,
+        "p95": 5003
+      }
+    },
+    "fast_path_sonnet_t2": {
+      "run": "dev_val/cascade-gated-t2sonnet",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false,
+        "tier2": "claude-sonnet-5-5"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 0.99,
+          "escalated": 0.6,
+          "needs_review": 0.79,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.02,
+          "deferred_below_0.1": 0.03,
+          "deferred_below_0.3": 0.05,
+          "usd_per_item": 0.005980068160000001
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 0.0933,
+          "escalated": 0.04,
+          "needs_review": 0.0433,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.01,
+          "deferred_below_0.1": 0.0133,
+          "deferred_below_0.3": 0.0167,
+          "usd_per_item": 0.00048087028
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.99,
+            "calls_per_item": 1.0303030303030303,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1271.171717171717,
+            "cache_write_tokens": 94.9090909090909,
+            "cache_read_tokens": 9585.818181818182,
+            "output_tokens": 654.2525252525253,
+            "cost_usd_per_item": 0.0006181617777777778
+          },
+          "tier2": {
+            "model": "claude-sonnet-5-5",
+            "share_of_items": 0.6,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1478.8833333333334,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 415.6,
+            "cost_usd_per_item": 0.008946813333333333
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.09333333333333334,
+            "calls_per_item": 1.0357142857142858,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1281.392857142857,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9731.57142857143,
+            "output_tokens": 544.4642857142857,
+            "cost_usd_per_item": 0.0005474558571428571
+          },
+          "tier2": {
+            "model": "claude-sonnet-5-5",
+            "share_of_items": 0.04,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1268.8333333333333,
+            "cache_write_tokens": 849.75,
+            "cache_read_tokens": 9347.25,
+            "output_tokens": 417.0833333333333,
+            "cost_usd_per_item": 0.010744360000000001
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.136762,
+          "calls_per_item": 1.03,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1277.81,
+          "cache_write_tokens": 33.28,
+          "cache_read_tokens": 9680.47,
+          "output_tokens": 582.96,
+          "cost_usd_per_item": 0.000572
+        },
+        "tier2": {
+          "model": "claude-sonnet-5-5",
+          "share_of_items": 0.067123,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1359.77,
+          "cache_write_tokens": 481.86,
+          "cache_read_tokens": 9715.14,
+          "output_tokens": 416.44,
+          "cost_usd_per_item": 0.009966
+        }
+      },
+      "at_prod": {
+        "agent_read": 0.136731,
+        "escalated": 0.067123,
+        "needs_review": 0.079466,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.0,
+        "deferred_below_0.05": 0.010484,
+        "deferred_below_0.1": 0.014109,
+        "deferred_below_0.3": 0.018313,
+        "usd_per_item": 0.000747
+      },
+      "usd_per_1k_at_prod": 0.7472,
+      "usd_per_1k_run_mix": 1.85567,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.191317,
+        "tier2": 1.664353
+      },
+      "latency_ms": {
+        "p50": 22,
+        "p95": 8573
+      }
+    },
+    "fast_path_haiku_t2": {
+      "run": "dev_val/cascade-gated-t2haiku",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false,
+        "tier2": "claude-haiku-5-5"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 0.99,
+          "escalated": 0.6,
+          "needs_review": 0.79,
+          "violating": 0.14,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.03,
+          "deferred_below_0.1": 0.04,
+          "deferred_below_0.3": 0.07,
+          "usd_per_item": 0.0010760261600000001
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 0.0933,
+          "escalated": 0.04,
+          "needs_review": 0.05,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0033,
+          "deferred_below_0.05": 0.0133,
+          "deferred_below_0.1": 0.02,
+          "deferred_below_0.3": 0.0233,
+          "usd_per_item": 8.754032833333333e-05
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.99,
+            "calls_per_item": 1.0303030303030303,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1271.171717171717,
+            "cache_write_tokens": 94.9090909090909,
+            "cache_read_tokens": 9585.818181818182,
+            "output_tokens": 654.2525252525253,
+            "cost_usd_per_item": 0.0006181617777777778
+          },
+          "tier2": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.6,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1478.8833333333334,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 906.4833333333333,
+            "cost_usd_per_item": 0.0007734100000000001
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.09333333333333334,
+            "calls_per_item": 1.0357142857142858,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1281.392857142857,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9731.57142857143,
+            "output_tokens": 544.4642857142857,
+            "cost_usd_per_item": 0.0005474558571428571
+          },
+          "tier2": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.04,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1268.8333333333333,
+            "cache_write_tokens": 849.75,
+            "cache_read_tokens": 9347.25,
+            "output_tokens": 1003.4166666666666,
+            "cost_usd_per_item": 0.0009111112083333334
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.136762,
+          "calls_per_item": 1.03,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1277.81,
+          "cache_write_tokens": 33.28,
+          "cache_read_tokens": 9680.47,
+          "output_tokens": 582.96,
+          "cost_usd_per_item": 0.000572
+        },
+        "tier2": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.067123,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1359.77,
+          "cache_write_tokens": 481.86,
+          "cache_read_tokens": 9715.14,
+          "output_tokens": 961.45,
+          "cost_usd_per_item": 0.000851
+        }
+      },
+      "at_prod": {
+        "agent_read": 0.136731,
+        "escalated": 0.067123,
+        "needs_review": 0.085841,
+        "violating": 0.006781,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.00314,
+        "deferred_below_0.05": 0.014109,
+        "deferred_below_0.1": 0.020969,
+        "deferred_below_0.3": 0.025562,
+        "usd_per_item": 0.000135
+      },
+      "usd_per_1k_at_prod": 0.1354,
+      "usd_per_1k_run_mix": 0.334662,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.191317,
+        "tier2": 0.143345
+      },
+      "latency_ms": {
+        "p50": 20,
+        "p95": 10883
+      }
+    },
+    "dev_val.chosen": {
+      "run": "dev_val/cascade-prec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": true
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.61,
+          "needs_review": 0.81,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.01,
+          "deferred_below_0.02": 0.01,
+          "deferred_below_0.05": 0.04,
+          "deferred_below_0.1": 0.05,
+          "deferred_below_0.3": 0.08,
+          "usd_per_item": 0.013940505920000002
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.24,
+          "needs_review": 0.1567,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.1,
+          "deferred_below_0.02": 0.1,
+          "deferred_below_0.05": 0.11,
+          "deferred_below_0.1": 0.1167,
+          "deferred_below_0.3": 0.12,
+          "usd_per_item": 0.005431954806666667
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.03,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1267.67,
+            "cache_write_tokens": 93.96,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 654.7,
+            "cost_usd_per_item": 0.00061787132
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.61,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1928.344262295082,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10683.0,
+            "output_tokens": 500.24590163934425,
+            "cost_usd_per_item": 0.021840384590163936
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.04,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1350.98,
+            "cache_write_tokens": 156.6,
+            "cache_read_tokens": 9615.24,
+            "output_tokens": 524.0866666666667,
+            "cost_usd_per_item": 0.0005641556066666667
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.24,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1714.1944444444443,
+            "cache_write_tokens": 148.375,
+            "cache_read_tokens": 10534.625,
+            "output_tokens": 436.65277777777777,
+            "cost_usd_per_item": 0.020282496666666667
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.04,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1346.94,
+          "cache_write_tokens": 153.57,
+          "cache_read_tokens": 9613.72,
+          "output_tokens": 530.41,
+          "cost_usd_per_item": 0.000567
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.257921,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1738.73,
+          "cache_write_tokens": 131.38,
+          "cache_read_tokens": 10551.62,
+          "output_tokens": 443.94,
+          "cost_usd_per_item": 0.020461
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.257921,
+        "needs_review": 0.188342,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.095641,
+        "deferred_below_0.02": 0.095641,
+        "deferred_below_0.05": 0.10661,
+        "deferred_below_0.1": 0.113469,
+        "deferred_below_0.3": 0.118063,
+        "usd_per_item": 0.005844
+      },
+      "usd_per_1k_at_prod": 5.8441,
+      "usd_per_1k_run_mix": 7.559093,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.577585,
+        "tier2": 6.981508
+      },
+      "latency_ms": {
+        "p50": 3804,
+        "p95": 13939
+      }
+    },
+    "dev_val.chosen_noprec": {
+      "run": "dev_val/cascade-noprec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.61,
+          "needs_review": 0.81,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.01,
+          "deferred_below_0.02": 0.02,
+          "deferred_below_0.05": 0.05,
+          "deferred_below_0.1": 0.06,
+          "deferred_below_0.3": 0.09,
+          "usd_per_item": 0.01186598072
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.24,
+          "needs_review": 0.1933,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.1367,
+          "deferred_below_0.02": 0.14,
+          "deferred_below_0.05": 0.15,
+          "deferred_below_0.1": 0.1567,
+          "deferred_below_0.3": 0.16,
+          "usd_per_item": 0.0050577795400000005
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.03,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1267.67,
+            "cache_write_tokens": 93.96,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 654.7,
+            "cost_usd_per_item": 0.00061787132
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.61,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1474.311475409836,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 441.327868852459,
+            "cost_usd_per_item": 0.018439523606557377
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.04,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1350.98,
+            "cache_write_tokens": 156.6,
+            "cache_read_tokens": 9615.24,
+            "output_tokens": 524.0866666666667,
+            "cost_usd_per_item": 0.0005641556066666667
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.24,
+            "calls_per_item": 1.0138888888888888,
+            "tool_calls_per_item": 0.013888888888888888,
+            "input_tokens": 1267.888888888889,
+            "cache_write_tokens": 141.625,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 460.1111111111111,
+            "cost_usd_per_item": 0.018723433055555558
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.04,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1346.94,
+          "cache_write_tokens": 153.57,
+          "cache_read_tokens": 9613.72,
+          "output_tokens": 530.41,
+          "cost_usd_per_item": 0.000567
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.257921,
+          "calls_per_item": 1.01,
+          "tool_calls_per_item": 0.01,
+          "input_tokens": 1291.53,
+          "cache_write_tokens": 125.4,
+          "cache_read_tokens": 10197.0,
+          "output_tokens": 457.96,
+          "cost_usd_per_item": 0.018691
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.257921,
+        "needs_review": 0.223169,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.130563,
+        "deferred_below_0.02": 0.134188,
+        "deferred_below_0.05": 0.145157,
+        "deferred_below_0.1": 0.152016,
+        "deferred_below_0.3": 0.15661,
+        "usd_per_item": 0.005388
+      },
+      "usd_per_1k_at_prod": 5.3875,
+      "usd_per_1k_run_mix": 6.75983,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.577585,
+        "tier2": 6.182245
+      },
+      "latency_ms": {
+        "p50": 3796,
+        "p95": 13166
+      }
+    },
+    "dev_val.fast_path": {
+      "run": "dev_val/cascade-gated-noprec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": false
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 0.99,
+          "escalated": 0.6,
+          "needs_review": 0.8,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.01,
+          "deferred_below_0.05": 0.04,
+          "deferred_below_0.1": 0.05,
+          "deferred_below_0.3": 0.08,
+          "usd_per_item": 0.011682336159999999
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 0.0933,
+          "escalated": 0.04,
+          "needs_review": 0.0467,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0033,
+          "deferred_below_0.05": 0.0133,
+          "deferred_below_0.1": 0.02,
+          "deferred_below_0.3": 0.0233,
+          "usd_per_item": 0.0007255308133333334
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.99,
+            "calls_per_item": 1.0303030303030303,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1271.171717171717,
+            "cache_write_tokens": 94.9090909090909,
+            "cache_read_tokens": 9585.818181818182,
+            "output_tokens": 654.2525252525253,
+            "cost_usd_per_item": 0.0006181617777777778
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.6,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1478.8833333333334,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 440.9166666666667,
+            "cost_usd_per_item": 0.018450593333333334
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.09333333333333334,
+            "calls_per_item": 1.0357142857142858,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1281.392857142857,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9731.57142857143,
+            "output_tokens": 544.4642857142857,
+            "cost_usd_per_item": 0.0005474558571428571
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.04,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1268.8333333333333,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10197.0,
+            "output_tokens": 410.6666666666667,
+            "cost_usd_per_item": 0.016860873333333335
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.136762,
+          "calls_per_item": 1.03,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1277.81,
+          "cache_write_tokens": 33.28,
+          "cache_read_tokens": 9680.47,
+          "output_tokens": 582.96,
+          "cost_usd_per_item": 0.000572
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.067123,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1359.77,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 10197.0,
+          "output_tokens": 423.76,
+          "cost_usd_per_item": 0.017549
+        }
+      },
+      "at_prod": {
+        "agent_read": 0.136731,
+        "escalated": 0.067123,
+        "needs_review": 0.083185,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.003625,
+        "deferred_below_0.05": 0.014593,
+        "deferred_below_0.1": 0.021453,
+        "deferred_below_0.3": 0.026046,
+        "usd_per_item": 0.001256
+      },
+      "usd_per_1k_at_prod": 1.2562,
+      "usd_per_1k_run_mix": 3.464732,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.191317,
+        "tier2": 3.273415
+      },
+      "latency_ms": {
+        "p50": 97,
+        "p95": 10336
+      }
+    },
+    "dev_val.fast_path_prec": {
+      "run": "dev_val/cascade-gated-prec",
+      "engine_kwargs": {
+        "prefilter": "ensemble-fast",
+        "use_precedents": true
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 0.99,
+          "escalated": 0.6,
+          "needs_review": 0.8,
+          "violating": 0.13,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.03,
+          "deferred_below_0.1": 0.04,
+          "deferred_below_0.3": 0.07,
+          "usd_per_item": 0.01373898416
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 0.0933,
+          "escalated": 0.04,
+          "needs_review": 0.0433,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.01,
+          "deferred_below_0.1": 0.0167,
+          "deferred_below_0.3": 0.02,
+          "usd_per_item": 0.0008318582800000001
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.99,
+            "calls_per_item": 1.0303030303030303,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1271.171717171717,
+            "cache_write_tokens": 94.9090909090909,
+            "cache_read_tokens": 9585.818181818182,
+            "output_tokens": 654.2525252525253,
+            "cost_usd_per_item": 0.0006181617777777778
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.6,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1933.3666666666666,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10683.0,
+            "output_tokens": 500.96666666666664,
+            "cost_usd_per_item": 0.02187834
+          }
+        },
+        "legit": {
+          "tier1": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 0.09333333333333334,
+            "calls_per_item": 1.0357142857142858,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1281.392857142857,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9731.57142857143,
+            "output_tokens": 544.4642857142857,
+            "cost_usd_per_item": 0.0005474558571428571
+          },
+          "tier2": {
+            "model": "claude-opus-5-5",
+            "share_of_items": 0.04,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1741.1666666666667,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 10683.0,
+            "output_tokens": 432.1666666666667,
+            "cost_usd_per_item": 0.01951906
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "tier1": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 0.136762,
+          "calls_per_item": 1.03,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1277.81,
+          "cache_write_tokens": 33.28,
+          "cache_read_tokens": 9680.47,
+          "output_tokens": 582.96,
+          "cost_usd_per_item": 0.000572
+        },
+        "tier2": {
+          "model": "claude-opus-5-5",
+          "share_of_items": 0.067123,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1824.38,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 10683.0,
+          "output_tokens": 461.95,
+          "cost_usd_per_item": 0.02054
+        }
+      },
+      "at_prod": {
+        "agent_read": 0.136731,
+        "escalated": 0.067123,
+        "needs_review": 0.07995,
+        "violating": 0.006296,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.0,
+        "deferred_below_0.05": 0.010969,
+        "deferred_below_0.1": 0.017829,
+        "deferred_below_0.3": 0.022422,
+        "usd_per_item": 0.001457
+      },
+      "usd_per_1k_at_prod": 1.457,
+      "usd_per_1k_run_mix": 4.05864,
+      "tier_usd_per_1k_run_mix": {
+        "tier1": 0.191317,
+        "tier2": 3.867323
+      },
+      "latency_ms": {
+        "p50": 95,
+        "p95": 11895
+      }
+    },
+    "dev_val.haiku_all": {
+      "run": "dev_val/single-haiku-low",
+      "engine_kwargs": {
+        "prefilter": "none",
+        "model": "claude-haiku-5-5",
+        "effort": "low"
+      },
+      "review_only_sections": [
+        "\u00a75"
+      ],
+      "deferred_review_bounds": [
+        0.013457,
+        0.02,
+        0.05,
+        0.1,
+        0.3
+      ],
+      "n": 400,
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.48,
+          "violating": 0.11,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.0005723577200000001
+        },
+        "legit": {
+          "n": 300,
+          "agent_read": 1.0,
+          "escalated": 0.0,
+          "needs_review": 0.2467,
+          "violating": 0.0,
+          "deferred_below_0.013457": 0.0,
+          "deferred_below_0.02": 0.0,
+          "deferred_below_0.05": 0.0,
+          "deferred_below_0.1": 0.0,
+          "deferred_below_0.3": 0.0,
+          "usd_per_item": 0.0005718178400000001
+        }
+      },
+      "tiers_by_class": {
+        "fraud": {
+          "single": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1282.17,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9583.92,
+            "output_tokens": 587.84,
+            "cost_usd_per_item": 0.0005723577200000001
+          }
+        },
+        "legit": {
+          "single": {
+            "model": "claude-haiku-5-5",
+            "share_of_items": 1.0,
+            "calls_per_item": 1.0,
+            "tool_calls_per_item": 0.0,
+            "input_tokens": 1561.7766666666666,
+            "cache_write_tokens": 0.0,
+            "cache_read_tokens": 9615.24,
+            "output_tokens": 524.0466666666666,
+            "cost_usd_per_item": 0.0005718178400000001
+          }
+        }
+      },
+      "tiers_at_prod": {
+        "single": {
+          "model": "claude-haiku-5-5",
+          "share_of_items": 1.0,
+          "calls_per_item": 1.0,
+          "tool_calls_per_item": 0.0,
+          "input_tokens": 1548.23,
+          "cache_write_tokens": 0.0,
+          "cache_read_tokens": 9613.72,
+          "output_tokens": 527.14,
+          "cost_usd_per_item": 0.000572
+        }
+      },
+      "at_prod": {
+        "agent_read": 1.0,
+        "escalated": 0.0,
+        "needs_review": 0.258,
+        "violating": 0.005328,
+        "deferred_below_0.013457": 0.0,
+        "deferred_below_0.02": 0.0,
+        "deferred_below_0.05": 0.0,
+        "deferred_below_0.1": 0.0,
+        "deferred_below_0.3": 0.0,
+        "usd_per_item": 0.000572
+      },
+      "usd_per_1k_at_prod": 0.5718,
+      "usd_per_1k_run_mix": 0.571953,
+      "tier_usd_per_1k_run_mix": {
+        "single": 0.571953
+      },
+      "latency_ms": {
+        "p50": 3615,
+        "p95": 7385
+      }
+    }
+  },
+  "scenarios": {
+    "fast_path_deferred_read": {
+      "gate_run": "dev_val/cascade-gated-noprec",
+      "read_run": "dev_val/cascade-prec",
+      "by_class": {
+        "fraud": {
+          "n": 100,
+          "gated": 0.01,
+          "read_usd_per_item": 0.00020152175999999997,
+          "read_needs_review": 0.01,
+          "read_violating": 0.0
+        },
+        "legit": {
+          "n": 300,
+          "gated": 0.9066666666666666,
+          "read_usd_per_item": 0.004600096526666667,
+          "read_needs_review": 0.11333333333333333,
+          "read_violating": 0.0
+        }
+      },
+      "at_prod": {
+        "gated": 0.86323751,
+        "read_usd_per_item": 0.00438706,
+        "read_needs_review": 0.10832849,
+        "read_violating": 0.0
+      },
+      "read_usd_per_gated_posting": 0.005082,
+      "not_allowed_share_of_gated": 0.125491
+    }
+  }
+}

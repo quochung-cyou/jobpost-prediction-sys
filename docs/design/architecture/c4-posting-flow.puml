@@ -1,0 +1,62 @@
+@startuml c4-posting-flow
+!$TECHN_FONT_SIZE = 13
+!include <C4/C4_Dynamic>
+LAYOUT_LANDSCAPE()
+
+skinparam defaultFontSize 15
+UpdateRelStyle("#222222", "#555555")
+skinparam wrapWidth 200
+skinparam nodesep 40
+skinparam ranksep 85
+HIDE_STEREOTYPE()
+
+title One posting through the system, and its review
+
+System_Ext(mkt, "Marketplace backend", "Sends the posting, acts on the label event.")
+Person(analyst, "Trust & Safety analyst", "Reviews NEEDS_REVIEW postings.")
+Person(dataops, "Data / ops analyst", "Reads the dashboards.")
+System_Ext(bedrock, "Amazon Bedrock", "Haiku 5.5, Opus 5.5.")
+
+System_Boundary(docket, "Docket labeling system") {
+  Container(web, "Analyst web app", "React SPA", "Review queue and posting case.")
+  Container(api, "Labeling API", "FastAPI", "Intake, labels, reviews.")
+  ContainerDb(pg, "Operational database", "PostgreSQL, database docket", "Postings, labels, reviews, ledger, outbox.")
+  Container(relay, "Outbox relay", "Python", "Publishes committed outbox rows.")
+  ContainerQueue(kafka, "Kafka", "topics labeler.*", "Jobs and label events.")
+  Container(orch, "Orchestrator", "Python", "Tier 0, routing, label writing.")
+  Container(t1, "Tier-1 worker", "Haiku 5.5 agent", "Labels every posting.")
+  Container(t2, "Tier-2 worker", "Opus 5.5 agent", "Re-reads escalated postings.")
+  ContainerDb(ch, "Data warehouse", "ClickHouse", "ReplacingMergeTree tables of label events.")
+  Container(grafana, "Dashboards", "Grafana", "Quality, cost, latency.")
+}
+
+Rel_R(mkt, api, "new or edited posting; 202 with its job_id", "POST /v1/postings")
+Rel_R(api, pg, "posting, job ledger row, outbox command", "SQL, one transaction")
+Rel_L(relay, pg, "reads the committed command", "SQL")
+Rel_R(relay, kafka, "label request", "label-requests.live")
+Rel_L(kafka, orch, "label request; tier 0 runs in process: injection check, risk, hints")
+Rel_R(orch, t1, "tier-1 call", "outbox, relay, model-calls.tier1.live")
+Rel_R(t1, bedrock, "one structured-output call; then quote check and rule label", "HTTPS: Haiku 5.5")
+Rel_L(t1, orch, "answer; the router decides: settle or escalate", "model-results.live")
+Rel_R(orch, t2, "only on escalation: tier-2 call with the reasons", "outbox, relay, model-calls.tier2.live")
+Rel_R(t2, bedrock, "up to 4 tool turns", "HTTPS: Opus 5.5")
+Rel_L(t2, orch, "answer; post-tier-2 rules", "model-results.live")
+Rel_L(orch, pg, "label and its posting.labeled event", "SQL, one transaction")
+Rel_R(relay, kafka, "the event", "label-events")
+Rel_L(kafka, mkt, "distribute, remove or hold the posting", "label-events")
+Rel_R(kafka, ch, "the event into the warehouse", "Kafka engine table")
+Rel_L(dataops, grafana, "opens the dashboards", "HTTPS")
+Rel_L(grafana, ch, "queries the facts", "SQL over HTTP")
+Rel_R(analyst, web, "if NEEDS_REVIEW: opens the review queue", "HTTPS")
+Rel_D(web, api, "the queue, the case, then confirm or overturn (a note on overturn)", "GET /v1/labels?label=NEEDS_REVIEW, GET /v1/postings/{job_id}, POST /v1/labels/{job_id}/review")
+Rel_R(api, pg, "the review with its review.completed and label.changed events, which go on to the marketplace as in steps 13 and 14", "SQL, one transaction")
+
+Lay_D(analyst, mkt)
+Lay_D(t1, t2)
+Lay_R(grafana, bedrock)
+Lay_D(bedrock, dataops)
+
+legend right
+|<#FFFFFF><color:#333333> Numbers: the order of the steps. 6 to 11 are model calls; 9 to 11 only on escalation. </color>|
+endlegend
+@enduml

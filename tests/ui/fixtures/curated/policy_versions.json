@@ -1,0 +1,318 @@
+{
+ "v1": {
+  "policy_id": "recruitment-fraud",
+  "version": "v1",
+  "parent_version": null,
+  "title": "Recruitment Fraud Policy",
+  "status": "archived",
+  "created_at": "2026-11-25",
+  "published_at": "2026-11-25",
+  "changelog": "Initial version, from the Trust & Safety brief.",
+  "decision": "A posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.",
+  "sections": [
+   {
+    "id": "§1",
+    "title": "Advance fee / payment to apply",
+    "text": "The applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b",
+     "\\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b",
+     "\\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b",
+     "\\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is )?required|upfront costs?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§2",
+    "title": "Personal / financial data harvesting",
+    "text": "The posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank details|routing number|credit card (number|details|information)|national id (number|card)|passport (number|copy|details|scan))\\b",
+     "\\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s licen[cs]e|national id|identity card|social security card|ssn)\\b",
+     "\\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google hangouts|hangouts)\\b",
+     "\\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#",
+     "\\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b",
+     "\\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§3",
+    "title": "Money handling / reshipping",
+    "text": "The role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money transfer agent|funds transfer agent|payment collection agent|money mule|package inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel (forwarding|forwarder))\\b",
+     "\\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b",
+     "\\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§4",
+    "title": "Unrealistic compensation",
+    "text": "Pay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b",
+     "\\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards of)?\\s*[$£€]\\s?\\d[\\d,]{2,}",
+     "\\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra )?money (from|at) home|earn extra (cash|money|income))\\b",
+     "\\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs) (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§5",
+    "title": "Unverifiable employer",
+    "text": "The employer cannot be identified: no company profile, a generic or inconsistent company description, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.",
+    "alone": "NEEDS_REVIEW",
+    "hints": [
+     "\\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name (is )?(confidential|withheld)\\b"
+    ],
+    "field_hints": [
+     {
+      "field": "company_profile",
+      "empty": true,
+      "equals": null
+     },
+     {
+      "field": "has_company_logo",
+      "empty": null,
+      "equals": false
+     }
+    ]
+   }
+  ],
+  "edge_cases": [
+   "Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.",
+   "Remote work alone is not a signal.",
+   "Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING."
+  ],
+  "rendered": "RECRUITMENT FRAUD POLICY, v1\n\nA posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\n\n§1 Advance fee / payment to apply\nThe applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.\n\n§2 Personal / financial data harvesting\nThe posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".\n\n§3 Money handling / reshipping\nThe role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n\n§4 Unrealistic compensation\nPay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").\n\n§5 Unverifiable employer\nThe employer cannot be identified: no company profile, a generic or inconsistent company description, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.\n\nEdge cases\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING.\n",
+  "yaml": "policy_id: recruitment-fraud\nversion: v1\nparent_version: null\ntitle: Recruitment Fraud Policy\nstatus: archived\ncreated_at: '2026-11-25'\npublished_at: '2026-11-25'\nchangelog: Initial version, from the Trust & Safety brief.\ndecision: A posting is labeled VIOLATING if it matches any section below. Otherwise\n  it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\nsections:\n- id: §1\n  title: Advance fee / payment to apply\n  text: The applicant is asked to pay (training, equipment, background check, \"starter\n    kit\", visa processing) before or as a condition of being hired.\n  alone: VIOLATING\n  hints:\n  - \\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter\n    kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b\n  - \\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b\n  - \\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b\n  - \\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is\n    )?required|upfront costs?)\\b\n  field_hints: []\n- id: §2\n  title: Personal / financial data harvesting\n  text: The posting asks for sensitive data (bank details, SSN/ID number, copies of\n    ID) at the application stage, or directs applicants to off-platform channels (personal\n    email, messaging apps) to \"complete the application\".\n  alone: VIOLATING\n  hints:\n  - \\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank\n    details|routing number|credit card (number|details|information)|national id (number|card)|passport\n    (number|copy|details|scan))\\b\n  - \\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s\n    licen[cs]e|national id|identity card|social security card|ssn)\\b\n  - \\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat\n    with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google\n    hangouts|hangouts)\\b\n  - \\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#\n  - \\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b\n  - \\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b\n  field_hints: []\n- id: §3\n  title: Money handling / reshipping\n  text: The role involves receiving and forwarding money, checks, gift cards, crypto\n    or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n  alone: VIOLATING\n  hints:\n  - \\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money\n    transfer agent|funds transfer agent|payment collection agent|money mule|package\n    inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel\n    (forwarding|forwarder))\\b\n  - \\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money\n    orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b\n  - \\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western\n    union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b\n  field_hints: []\n- id: §4\n  title: Unrealistic compensation\n  text: Pay is clearly disproportionate to the stated effort, skills or hours (e.g.\n    \"$5,000/week, no experience, 2 hours a day\").\n  alone: VIOLATING\n  hints:\n  - '[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b'\n  - \\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards\n    of)?\\s*[$£€]\\s?\\d[\\d,]{2,}\n  - \\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited\n    (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra\n    )?money (from|at) home|earn extra (cash|money|income))\\b\n  - \\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs)\n    (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b\n  field_hints: []\n- id: §5\n  title: Unverifiable employer\n  text: 'The employer cannot be identified: no company profile, a generic or inconsistent\n    company description, or contact details that do not match the stated company.\n    On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another\n    section.'\n  alone: NEEDS_REVIEW\n  hints:\n  - \\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name\n    (is )?(confidential|withheld)\\b\n  field_hints:\n  - field: company_profile\n    empty: true\n    equals: null\n  - field: has_company_logo\n    empty: null\n    equals: false\nedge_cases:\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure\n  is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis\n  for VIOLATING.\n",
+  "content_hash": "c35bea0d4b3ba149",
+  "updated_at": "2026-11-25T09:00:00Z",
+  "archived_at": "2026-12-08T09:00:00Z"
+ },
+ "v2": {
+  "policy_id": "recruitment-fraud",
+  "version": "v2",
+  "parent_version": "v1",
+  "title": "Recruitment Fraud Policy",
+  "status": "published",
+  "created_at": "2026-12-07",
+  "published_at": "2026-12-08",
+  "changelog": "Adds §6 recruitment-based pay (pyramid / multi-level schemes).",
+  "decision": "A posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.",
+  "sections": [
+   {
+    "id": "§1",
+    "title": "Advance fee / payment to apply",
+    "text": "The applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b",
+     "\\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b",
+     "\\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b",
+     "\\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is )?required|upfront costs?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§2",
+    "title": "Personal / financial data harvesting",
+    "text": "The posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank details|routing number|credit card (number|details|information)|national id (number|card)|passport (number|copy|details|scan))\\b",
+     "\\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s licen[cs]e|national id|identity card|social security card|ssn)\\b",
+     "\\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google hangouts|hangouts)\\b",
+     "\\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#",
+     "\\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b",
+     "\\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§3",
+    "title": "Money handling / reshipping",
+    "text": "The role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money transfer agent|funds transfer agent|payment collection agent|money mule|package inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel (forwarding|forwarder))\\b",
+     "\\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b",
+     "\\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§4",
+    "title": "Unrealistic compensation",
+    "text": "Pay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b",
+     "\\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards of)?\\s*[$£€]\\s?\\d[\\d,]{2,}",
+     "\\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra )?money (from|at) home|earn extra (cash|money|income))\\b",
+     "\\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs) (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§5",
+    "title": "Unverifiable employer",
+    "text": "The employer cannot be identified: no company profile, a generic or inconsistent company description, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.",
+    "alone": "NEEDS_REVIEW",
+    "hints": [
+     "\\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name (is )?(confidential|withheld)\\b"
+    ],
+    "field_hints": [
+     {
+      "field": "company_profile",
+      "empty": true,
+      "equals": null
+     },
+     {
+      "field": "has_company_logo",
+      "empty": null,
+      "equals": false
+     }
+    ]
+   },
+   {
+    "id": "§6",
+    "title": "Recruitment-based pay",
+    "text": "Pay comes mainly from signing up or recruiting other people (members, associates, \"your team\") rather than from selling a product or doing the stated work, or the applicant must buy in to join the scheme.",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(residual|passive)\\s+(monthly\\s+)?income\\b",
+     "\\b(sign(s|ing)?\\s*up|refer(s|ring)?|recruit(s|ing)?)\\b[^.]{0,40}\\b(members?|associates?|people|persons?|someone|others|individuals)\\b",
+     "\\b(downline|upline|network marketing|mlm)\\b"
+    ],
+    "field_hints": []
+   }
+  ],
+  "edge_cases": [
+   "Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.",
+   "Remote work alone is not a signal.",
+   "Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING."
+  ],
+  "rendered": "RECRUITMENT FRAUD POLICY, v2\n\nA posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\n\n§1 Advance fee / payment to apply\nThe applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.\n\n§2 Personal / financial data harvesting\nThe posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".\n\n§3 Money handling / reshipping\nThe role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n\n§4 Unrealistic compensation\nPay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").\n\n§5 Unverifiable employer\nThe employer cannot be identified: no company profile, a generic or inconsistent company description, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.\n\n§6 Recruitment-based pay\nPay comes mainly from signing up or recruiting other people (members, associates, \"your team\") rather than from selling a product or doing the stated work, or the applicant must buy in to join the scheme.\n\nEdge cases\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING.\n",
+  "yaml": "policy_id: recruitment-fraud\nversion: v2\nparent_version: v1\ntitle: Recruitment Fraud Policy\nstatus: published\ncreated_at: '2026-12-07'\npublished_at: '2026-12-08'\nchangelog: Adds §6 recruitment-based pay (pyramid / multi-level schemes).\ndecision: A posting is labeled VIOLATING if it matches any section below. Otherwise\n  it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\nsections:\n- id: §1\n  title: Advance fee / payment to apply\n  text: The applicant is asked to pay (training, equipment, background check, \"starter\n    kit\", visa processing) before or as a condition of being hired.\n  alone: VIOLATING\n  hints:\n  - \\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter\n    kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b\n  - \\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b\n  - \\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b\n  - \\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is\n    )?required|upfront costs?)\\b\n  field_hints: []\n- id: §2\n  title: Personal / financial data harvesting\n  text: The posting asks for sensitive data (bank details, SSN/ID number, copies of\n    ID) at the application stage, or directs applicants to off-platform channels (personal\n    email, messaging apps) to \"complete the application\".\n  alone: VIOLATING\n  hints:\n  - \\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank\n    details|routing number|credit card (number|details|information)|national id (number|card)|passport\n    (number|copy|details|scan))\\b\n  - \\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s\n    licen[cs]e|national id|identity card|social security card|ssn)\\b\n  - \\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat\n    with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google\n    hangouts|hangouts)\\b\n  - \\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#\n  - \\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b\n  - \\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b\n  field_hints: []\n- id: §3\n  title: Money handling / reshipping\n  text: The role involves receiving and forwarding money, checks, gift cards, crypto\n    or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n  alone: VIOLATING\n  hints:\n  - \\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money\n    transfer agent|funds transfer agent|payment collection agent|money mule|package\n    inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel\n    (forwarding|forwarder))\\b\n  - \\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money\n    orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b\n  - \\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western\n    union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b\n  field_hints: []\n- id: §4\n  title: Unrealistic compensation\n  text: Pay is clearly disproportionate to the stated effort, skills or hours (e.g.\n    \"$5,000/week, no experience, 2 hours a day\").\n  alone: VIOLATING\n  hints:\n  - '[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b'\n  - \\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards\n    of)?\\s*[$£€]\\s?\\d[\\d,]{2,}\n  - \\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited\n    (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra\n    )?money (from|at) home|earn extra (cash|money|income))\\b\n  - \\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs)\n    (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b\n  field_hints: []\n- id: §5\n  title: Unverifiable employer\n  text: 'The employer cannot be identified: no company profile, a generic or inconsistent\n    company description, or contact details that do not match the stated company.\n    On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another\n    section.'\n  alone: NEEDS_REVIEW\n  hints:\n  - \\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name\n    (is )?(confidential|withheld)\\b\n  field_hints:\n  - field: company_profile\n    empty: true\n    equals: null\n  - field: has_company_logo\n    empty: null\n    equals: false\n- id: §6\n  title: Recruitment-based pay\n  text: Pay comes mainly from signing up or recruiting other people (members, associates,\n    \"your team\") rather than from selling a product or doing the stated work, or the\n    applicant must buy in to join the scheme.\n  alone: VIOLATING\n  hints:\n  - \\b(residual|passive)\\s+(monthly\\s+)?income\\b\n  - \\b(sign(s|ing)?\\s*up|refer(s|ring)?|recruit(s|ing)?)\\b[^.]{0,40}\\b(members?|associates?|people|persons?|someone|others|individuals)\\b\n  - \\b(downline|upline|network marketing|mlm)\\b\n  field_hints: []\nedge_cases:\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure\n  is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis\n  for VIOLATING.\n",
+  "content_hash": "f88985f8f52e101a",
+  "updated_at": "2026-12-08T09:00:00Z",
+  "archived_at": null
+ },
+ "v3": {
+  "policy_id": "recruitment-fraud",
+  "version": "v3",
+  "parent_version": "v2",
+  "title": "Recruitment Fraud Policy",
+  "status": "draft",
+  "created_at": "2026-12-09",
+  "published_at": null,
+  "changelog": "§5 covers copied company profiles; edge case for interview scheduling handles.",
+  "decision": "A posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.",
+  "sections": [
+   {
+    "id": "§1",
+    "title": "Advance fee / payment to apply",
+    "text": "The applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b",
+     "\\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b",
+     "\\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b",
+     "\\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is )?required|upfront costs?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§2",
+    "title": "Personal / financial data harvesting",
+    "text": "The posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank details|routing number|credit card (number|details|information)|national id (number|card)|passport (number|copy|details|scan))\\b",
+     "\\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s licen[cs]e|national id|identity card|social security card|ssn)\\b",
+     "\\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google hangouts|hangouts)\\b",
+     "\\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#",
+     "\\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b",
+     "\\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§3",
+    "title": "Money handling / reshipping",
+    "text": "The role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money transfer agent|funds transfer agent|payment collection agent|money mule|package inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel (forwarding|forwarder))\\b",
+     "\\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b",
+     "\\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§4",
+    "title": "Unrealistic compensation",
+    "text": "Pay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").",
+    "alone": "VIOLATING",
+    "hints": [
+     "[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b",
+     "\\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards of)?\\s*[$£€]\\s?\\d[\\d,]{2,}",
+     "\\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra )?money (from|at) home|earn extra (cash|money|income))\\b",
+     "\\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs) (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b"
+    ],
+    "field_hints": []
+   },
+   {
+    "id": "§5",
+    "title": "Unverifiable employer",
+    "text": "The employer cannot be identified: no company profile, a generic or inconsistent company description, a company profile copied from another employer, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.",
+    "alone": "NEEDS_REVIEW",
+    "hints": [
+     "\\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name (is )?(confidential|withheld)\\b"
+    ],
+    "field_hints": [
+     {
+      "field": "company_profile",
+      "empty": true,
+      "equals": null
+     },
+     {
+      "field": "has_company_logo",
+      "empty": null,
+      "equals": false
+     }
+    ]
+   },
+   {
+    "id": "§6",
+    "title": "Recruitment-based pay",
+    "text": "Pay comes mainly from signing up or recruiting other people (members, associates, \"your team\") rather than from selling a product or doing the stated work, or the applicant must buy in to join the scheme.",
+    "alone": "VIOLATING",
+    "hints": [
+     "\\b(residual|passive)\\s+(monthly\\s+)?income\\b",
+     "\\b(sign(s|ing)?\\s*up|refer(s|ring)?|recruit(s|ing)?)\\b[^.]{0,40}\\b(members?|associates?|people|persons?|someone|others|individuals)\\b",
+     "\\b(downline|upline|network marketing|mlm)\\b"
+    ],
+    "field_hints": []
+   }
+  ],
+  "edge_cases": [
+   "Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.",
+   "Remote work alone is not a signal.",
+   "Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING.",
+   "Asking for a Skype or messaging handle to schedule an interview is not §2 unless the application itself is completed off-platform."
+  ],
+  "rendered": "RECRUITMENT FRAUD POLICY, v3\n\nA posting is labeled VIOLATING if it matches any section below. Otherwise it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\n\n§1 Advance fee / payment to apply\nThe applicant is asked to pay (training, equipment, background check, \"starter kit\", visa processing) before or as a condition of being hired.\n\n§2 Personal / financial data harvesting\nThe posting asks for sensitive data (bank details, SSN/ID number, copies of ID) at the application stage, or directs applicants to off-platform channels (personal email, messaging apps) to \"complete the application\".\n\n§3 Money handling / reshipping\nThe role involves receiving and forwarding money, checks, gift cards, crypto or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n\n§4 Unrealistic compensation\nPay is clearly disproportionate to the stated effort, skills or hours (e.g. \"$5,000/week, no experience, 2 hours a day\").\n\n§5 Unverifiable employer\nThe employer cannot be identified: no company profile, a generic or inconsistent company description, a company profile copied from another employer, or contact details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW, not VIOLATING, unless combined with another section.\n\n§6 Recruitment-based pay\nPay comes mainly from signing up or recruiting other people (members, associates, \"your team\") rather than from selling a product or doing the stated work, or the applicant must buy in to join the scheme.\n\nEdge cases\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis for VIOLATING.\n- Asking for a Skype or messaging handle to schedule an interview is not §2 unless the application itself is completed off-platform.\n",
+  "yaml": "policy_id: recruitment-fraud\nversion: v3\nparent_version: v2\ntitle: Recruitment Fraud Policy\nstatus: draft\ncreated_at: '2026-12-09'\npublished_at: null\nchangelog: §5 covers copied company profiles; edge case for interview scheduling handles.\ndecision: A posting is labeled VIOLATING if it matches any section below. Otherwise\n  it is labeled ALLOWED. If the evidence is insufficient to decide, label it NEEDS_REVIEW.\nsections:\n- id: §1\n  title: Advance fee / payment to apply\n  text: The applicant is asked to pay (training, equipment, background check, \"starter\n    kit\", visa processing) before or as a condition of being hired.\n  alone: VIOLATING\n  hints:\n  - \\b(pay|paying|purchase|purchasing|buy|buying)\\s+(for\\s+)?(your|a|an)\\s+(own\\s+)?(starter\n    kit|kit|training( course| materials)?|equipment|background check|visa|licen[cs]e|certification|registration)\\b\n  - \\b(start[- ]?up|sign[- ]?up|registration|application|processing|training|visa|onboarding|enrol?lment|membership|placement|administration|admin)\\s+(fees?|costs?|charges?)\\b\n  - \\b(refundable|security|good faith)\\s+deposit\\b|\\bstarter kits?\\b\n  - \\b(no|never any|zero|without)\\s+(start[- ]?up\\s+)?(fees?|investment|money (is\n    )?required|upfront costs?)\\b\n  field_hints: []\n- id: §2\n  title: Personal / financial data harvesting\n  text: The posting asks for sensitive data (bank details, SSN/ID number, copies of\n    ID) at the application stage, or directs applicants to off-platform channels (personal\n    email, messaging apps) to \"complete the application\".\n  alone: VIOLATING\n  hints:\n  - \\b(ssn|social security (number|no\\b|card)|bank (account|routing) (number|details|information|info)|bank\n    details|routing number|credit card (number|details|information)|national id (number|card)|passport\n    (number|copy|details|scan))\\b\n  - \\b(copy|copies|scan|scanned copy|photo|picture) of (your )?(id|passport|driver.?s\n    licen[cs]e|national id|identity card|social security card|ssn)\\b\n  - \\b(whatsapp|telegram|wechat|viber|kik|yahoo messenger|google hangouts|skype)\\b\\s*(id\\b|:|number|me\\b|chat)|\\b(contact|reach|message|text|add|chat\n    with)\\b[^.!?\\n]{0,30}\\b(whatsapp|telegram|wechat|viber|kik|skype|yahoo messenger|google\n    hangouts|hangouts)\\b\n  - \\b(text|sms|whatsapp|telegram|viber)\\b[^.!?\\n]{0,20}#PHONE_[0-9a-f]+#\n  - \\b[\\w.+-]+@(gmail|yahoo|ymail|hotmail|outlook|live|aol)\\.(com|co\\.uk)\\b\n  - \\b(complete|finish|continue)\\b[^.!?\\n]{0,30}\\b(application|interview)\\b[^.!?\\n]{0,30}\\b(by|via|through|on)\\s+(email|e-mail|text|whatsapp|telegram|skype|phone)\\b\n  field_hints: []\n- id: §3\n  title: Money handling / reshipping\n  text: The role involves receiving and forwarding money, checks, gift cards, crypto\n    or packages on behalf of the employer (\"payment processing agent\", \"package inspector\").\n  alone: VIOLATING\n  hints:\n  - \\b(payment processing (agent|assistant|officer|coordinator)|financial agent|money\n    transfer agent|funds transfer agent|payment collection agent|money mule|package\n    inspector|reshipping|re-?ship(ping|per)|package (handler|forwarding|forwarder)|parcel\n    (forwarding|forwarder))\\b\n  - \\b(receive|accept|deposit|cash|collect)\\w*\\b[^.!?\\n]{0,40}\\b(checks?|cheques?|payments?|funds|money\n    orders?|wire transfers?|packages?|parcels?)\\b[^.!?\\n]{0,60}\\b(forward|transfer|send|wire|re-?ship)\\w*\\b\n  - \\b(send|transfer|wire|forward|buy|purchase|load|convert)\\w*\\b[^.!?\\n]{0,40}\\b(western\n    union|moneygram|gift cards?|bitcoin|crypto(currency)?|money orders?|itunes cards?)\\b\n  field_hints: []\n- id: §4\n  title: Unrealistic compensation\n  text: Pay is clearly disproportionate to the stated effort, skills or hours (e.g.\n    \"$5,000/week, no experience, 2 hours a day\").\n  alone: VIOLATING\n  hints:\n  - '[$£€]\\s?\\d[\\d,]*(\\.\\d+)?\\s*(\\+\\s*)?(per|/|a|each)\\s*(week|wk|day)\\b|\\b\\d[\\d,]*\\s*(-|to)\\s*\\d[\\d,]*\\s*dollars\\s*(a|per)\\s*(day|week)\\b'\n  - \\b(earn|make|making|earning)\\b[^.!?\\n]{0,20}\\b(up to|over|more than|as much as|upwards\n    of)?\\s*[$£€]\\s?\\d[\\d,]{2,}\n  - \\b(no experience (needed|necessary|required)|no (special |prior )?skills? (needed|necessary|required)|unlimited\n    (income|earnings?|earning potential)|easy money|be your own boss|(make|earn) (extra\n    )?money (from|at) home|earn extra (cash|money|income))\\b\n  - \\b(only|just)?\\s*([1-3]|one|two|three)(\\s*(-|to)\\s*([1-4]|four))?\\s*(hours?|hrs)\n    (a|per|each) day\\b|\\b([1-3]|one|two|three)\\s*(hours?|hrs) daily\\b\n  field_hints: []\n- id: §5\n  title: Unverifiable employer\n  text: 'The employer cannot be identified: no company profile, a generic or inconsistent\n    company description, a company profile copied from another employer, or contact\n    details that do not match the stated company. On its own, §5 yields NEEDS_REVIEW,\n    not VIOLATING, unless combined with another section.'\n  alone: NEEDS_REVIEW\n  hints:\n  - \\b(confidential|undisclosed|unnamed) (company|client|employer)\\b|\\bcompany name\n    (is )?(confidential|withheld)\\b\n  field_hints:\n  - field: company_profile\n    empty: true\n    equals: null\n  - field: has_company_logo\n    empty: null\n    equals: false\n- id: §6\n  title: Recruitment-based pay\n  text: Pay comes mainly from signing up or recruiting other people (members, associates,\n    \"your team\") rather than from selling a product or doing the stated work, or the\n    applicant must buy in to join the scheme.\n  alone: VIOLATING\n  hints:\n  - \\b(residual|passive)\\s+(monthly\\s+)?income\\b\n  - \\b(sign(s|ing)?\\s*up|refer(s|ring)?|recruit(s|ing)?)\\b[^.]{0,40}\\b(members?|associates?|people|persons?|someone|others|individuals)\\b\n  - \\b(downline|upline|network marketing|mlm)\\b\n  field_hints: []\nedge_cases:\n- Legitimate commission-only sales roles are ALLOWED if the compensation structure\n  is stated plainly.\n- Remote work alone is not a signal.\n- Missing fields (no logo, no salary) are weak signals and must not be the sole basis\n  for VIOLATING.\n- Asking for a Skype or messaging handle to schedule an interview is not §2 unless\n  the application itself is completed off-platform.\n",
+  "content_hash": "f1ba5b3d0934c473",
+  "updated_at": "2026-12-09T09:00:00Z",
+  "archived_at": null
+ }
+}

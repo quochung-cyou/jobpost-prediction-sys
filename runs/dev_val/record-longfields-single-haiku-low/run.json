@@ -1,0 +1,41 @@
+{
+  "run_name": "record-longfields-single-haiku-low",
+  "split": "dev_val",
+  "engine_spec": "labeler.pipeline:build_single",
+  "engine_kwargs": {
+    "prefilter": "none",
+    "model": "claude-haiku-5-5",
+    "effort": "low"
+  },
+  "engine": {
+    "engine": "single",
+    "role": {
+      "role": "single",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 6000,
+      "timeout_s": 25,
+      "max_tool_calls": 4
+    },
+    "method": "m1",
+    "confidence_threshold": 0.0,
+    "prefilter": "none",
+    "detector": true,
+    "deadline_s": 55.0
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "6b1fedd-dirty",
+  "started_at": "2026-12-09T19:38:07+00:00",
+  "reason": null,
+  "concurrency": 4,
+  "sessions": [
+    {
+      "started_at": "2026-12-09T19:38:07+00:00",
+      "git_sha": "6b1fedd-dirty",
+      "concurrency": 4,
+      "reason": null,
+      "items_done_before": 0
+    }
+  ]
+}

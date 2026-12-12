@@ -1,0 +1,37 @@
+@startuml c4-context
+!$TECHN_FONT_SIZE = 13
+!include <C4/C4_Context>
+LAYOUT_LANDSCAPE()
+
+skinparam defaultFontSize 15
+UpdateRelStyle("#222222", "#555555")
+skinparam wrapWidth 240
+skinparam nodesep 50
+skinparam ranksep 110
+HIDE_STEREOTYPE()
+
+title Docket labeling system: system context
+
+Person(analyst, "Trust & Safety analyst", "Works the review queue: confirms or overturns the labels the models could not settle.")
+Person(admin, "Policy admin", "Edits, dry-runs and publishes policy versions, then watches the re-label.")
+System_Ext(mkt, "Marketplace backend", "The job marketplace. Sends every new or edited posting, reads labels back, and distributes, removes or holds postings on label events.")
+System(docket, "Docket labeling system", "Labels every job posting against the published policy: ALLOWED, VIOLATING or NEEDS_REVIEW, with the policy sections it breaks and verbatim quotes as evidence. Holds the review queue, the policy versions and the analytics.")
+Person(dataops, "Data / ops analyst", "Watches quality, cost and latency on dashboards.")
+System_Ext(bedrock, "Amazon Bedrock", "Hosts the language models: Haiku 5.5 reads every posting, Opus 5.5 re-reads the hard ones.")
+
+Rel_R(mkt, docket, "postings in, labels out", "HTTPS/JSON: POST /v1/postings, GET /v1/postings/{job_id}")
+Rel_L(docket, mkt, "label events", "Kafka: label-events")
+Rel_R(analyst, docket, "reviews NEEDS_REVIEW postings", "web app, HTTPS")
+Rel_R(admin, docket, "drafts, dry-runs, publishes policies", "web app, HTTPS")
+Rel_R(docket, bedrock, "model calls", "HTTPS: bedrock-runtime, us-west-2")
+Rel_L(dataops, docket, "reads dashboards", "Grafana, HTTPS, Keycloak sign-in")
+Lay_D(analyst, admin)
+Lay_D(admin, mkt)
+Lay_D(bedrock, dataops)
+
+legend right
+|<#08427B><color:#FFFFFF> Person </color>|
+|<#1168BD><color:#FFFFFF> The system </color>|
+|<#999999><color:#FFFFFF> External system </color>|
+endlegend
+@enduml

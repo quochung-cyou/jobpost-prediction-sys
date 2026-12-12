@@ -1,0 +1,38 @@
+{
+  "train_prior": 0.03899297423887588,
+  "production_prior": 0.04843400447427293,
+  "stackers": {
+    "ensemble_fast": {
+      "inputs": [
+        "tfidf",
+        "tabular"
+      ],
+      "coef": [
+        0.44062260324129016,
+        0.5735459658885089
+      ],
+      "intercept": 0.16722963579379982,
+      "fit_rows": 17080,
+      "fit_positives": 666,
+      "fit_on": "dev_train OOF, all folds"
+    },
+    "ensemble_full": {
+      "inputs": [
+        "tfidf",
+        "tabular",
+        "transformer"
+      ],
+      "coef": [
+        0.15063412168392412,
+        0.8299658462423749,
+        0.164372273419792
+      ],
+      "intercept": 0.36382928258062847,
+      "fit_rows": 3416,
+      "fit_positives": 134,
+      "fit_on": "dev_train OOF fold 4 (encoder held-out fold)"
+    }
+  },
+  "default": "ensemble_fast",
+  "default_reason": "dev_val (experiments/02_classical/report_dev_val.md, router_dev_val.md): ensemble_full matches ensemble_fast (ROC-AUC 0.991 vs 0.991, PR-AUC 0.975 vs 0.975) and gives no consistent router gain, while the encoder adds about 64 ms p50 single-thread per posting (experiments/03_transformer/latency.json). The encoder stays available with encoder=on."
+}

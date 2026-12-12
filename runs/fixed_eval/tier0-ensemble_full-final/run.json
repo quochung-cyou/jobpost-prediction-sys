@@ -1,0 +1,25 @@
+{
+  "run_name": "tier0-ensemble_full-final",
+  "split": "fixed_eval",
+  "engine_spec": "labeler.prefilter.engines:build_classifier_engine",
+  "engine_kwargs": {
+    "model": "ensemble",
+    "encoder": "on",
+    "t_low": 0.03193659350281355,
+    "t_high": 0.2728066364434616
+  },
+  "engine": {
+    "name": "tier0-ensemble_full",
+    "model": "ensemble",
+    "score_key": "ensemble_full",
+    "t_low": 0.03193659350281355,
+    "t_high": 0.2728066364434616,
+    "scale": "P(fraud) at the 4.84% production prior",
+    "models_manifest_created_at": "2026-12-09T11:24:16+00:00"
+  },
+  "policy_version": "v1",
+  "policy_hash": "c35bea0d4b3ba149",
+  "git_sha": "3130cb5-dirty",
+  "started_at": "2026-12-09T11:30:15+00:00",
+  "reason": "tier-0 baselines final"
+}

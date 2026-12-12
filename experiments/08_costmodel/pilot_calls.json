@@ -1,0 +1,139 @@
+{
+  "generated": "2026-12-09",
+  "source": "artifacts/llm_cache/spend.jsonl",
+  "calls": 7917,
+  "groups": {
+    "redteam-naive|claude-haiku-5-5": {
+      "tag": "redteam-naive",
+      "model": "claude-haiku-5-5",
+      "n": 990,
+      "in": 4245.6,
+      "out": 1256.8,
+      "cache_read": 0.0,
+      "cache_write": 0.0,
+      "usd": 0.001158,
+      "ms_p50": 7950,
+      "ms_p95": 10918
+    },
+    "single|claude-haiku-5-5": {
+      "tag": "single",
+      "model": "claude-haiku-5-5",
+      "n": 3901,
+      "in": 1233.2,
+      "out": 623.1,
+      "cache_read": 9457.3,
+      "cache_write": 67.3,
+      "usd": 0.000592,
+      "ms_p50": 3772,
+      "ms_p95": 7922
+    },
+    "single|claude-opus-5-5": {
+      "tag": "single",
+      "model": "claude-opus-5-5",
+      "n": 400,
+      "in": 1236.5,
+      "out": 381.9,
+      "cache_read": 9208.1,
+      "cache_write": 187.9,
+      "usd": 0.016903,
+      "ms_p50": 5209,
+      "ms_p95": 7723
+    },
+    "single|claude-sonnet-5-5": {
+      "tag": "single",
+      "model": "claude-sonnet-5-5",
+      "n": 400,
+      "in": 1236.5,
+      "out": 390.9,
+      "cache_read": 9325.5,
+      "cache_write": 70.5,
+      "usd": 0.00824,
+      "ms_p50": 3738,
+      "ms_p95": 4969
+    },
+    "single-repair|claude-haiku-5-5": {
+      "tag": "single-repair",
+      "model": "claude-haiku-5-5",
+      "n": 117,
+      "in": 1960.9,
+      "out": 776.3,
+      "cache_read": 9540.9,
+      "cache_write": 0.0,
+      "usd": 0.000748,
+      "ms_p50": 4668,
+      "ms_p95": 7018
+    },
+    "single-repair|claude-sonnet-5-5": {
+      "tag": "single-repair",
+      "model": "claude-sonnet-5-5",
+      "n": 2,
+      "in": 2773.0,
+      "out": 611.0,
+      "cache_read": 9396.0,
+      "cache_write": 0.0,
+      "usd": 0.013855,
+      "ms_p50": 5070,
+      "ms_p95": 5749
+    },
+    "tier1|claude-haiku-5-5": {
+      "tag": "tier1",
+      "model": "claude-haiku-5-5",
+      "n": 753,
+      "in": 1228.8,
+      "out": 667.8,
+      "cache_read": 9553.5,
+      "cache_write": 51.3,
+      "usd": 0.000615,
+      "ms_p50": 3931,
+      "ms_p95": 8316
+    },
+    "tier1-repair|claude-haiku-5-5": {
+      "tag": "tier1-repair",
+      "model": "claude-haiku-5-5",
+      "n": 14,
+      "in": 2155.5,
+      "out": 867.5,
+      "cache_read": 9549.9,
+      "cache_write": 0.0,
+      "usd": 0.000819,
+      "ms_p50": 5248,
+      "ms_p95": 7570
+    },
+    "tier2|claude-haiku-5-5": {
+      "tag": "tier2",
+      "model": "claude-haiku-5-5",
+      "n": 72,
+      "in": 1443.9,
+      "out": 922.6,
+      "cache_read": 10055.4,
+      "cache_write": 141.6,
+      "usd": 0.000796,
+      "ms_p50": 6256,
+      "ms_p95": 8138
+    },
+    "tier2|claude-opus-5-5": {
+      "tag": "tier2",
+      "model": "claude-opus-5-5",
+      "n": 1178,
+      "in": 1771.5,
+      "out": 450.0,
+      "cache_read": 10382.7,
+      "cache_write": 115.2,
+      "usd": 0.020611,
+      "ms_p50": 6088,
+      "ms_p95": 10166
+    },
+    "tier2|claude-sonnet-5-5": {
+      "tag": "tier2",
+      "model": "claude-sonnet-5-5",
+      "n": 72,
+      "in": 1443.9,
+      "out": 415.8,
+      "cache_read": 10055.4,
+      "cache_write": 141.6,
+      "usd": 0.009246,
+      "ms_p50": 3957,
+      "ms_p95": 6033
+    }
+  }
+}

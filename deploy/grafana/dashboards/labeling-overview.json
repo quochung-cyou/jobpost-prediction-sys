@@ -1,0 +1,257 @@
+{
+  "uid": "labeling-overview",
+  "title": "Labeling overview",
+  "description": "Label events from the warehouse (ClickHouse, deploy/clickhouse/): one row per label written and per analyst review.",
+  "tags": ["labeling", "warehouse"],
+  "editable": false,
+  "graphTooltip": 1,
+  "refresh": "30s",
+  "schemaVersion": 41,
+  "version": 1,
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "utc",
+  "annotations": {"list": []},
+  "links": [],
+  "templating": {
+    "list": [
+      {
+        "name": "policy_version",
+        "label": "Policy version",
+        "type": "query",
+        "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+        "query": "SELECT DISTINCT policy_version FROM warehouse.label_events ORDER BY policy_version",
+        "definition": "SELECT DISTINCT policy_version FROM warehouse.label_events ORDER BY policy_version",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": "'__all__'",
+        "current": {"selected": true, "text": ["All"], "value": ["$__all"]},
+        "options": [],
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Labels written",
+      "description": "Label rows written in the time range: first labels, labels of postings tier 2 re-read, re-labels after a policy publish and reused labels.",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT count() AS labels\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "NEEDS_REVIEW share",
+      "description": "Share of labels written that are NEEDS_REVIEW (they wait for an analyst).",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT countIf(label = 'NEEDS_REVIEW') / count() AS needs_review_share\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit", "decimals": 1, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Tier-2 share",
+      "description": "Share of labels written whose posting tier 2 (Opus with precedents) read: escalated by tier 1, or sent to tier 2 directly.",
+      "gridPos": {"h": 4, "w": 3, "x": 8, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT countIf(has(tiers, 'tier2')) / count() AS tier2_share\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit", "decimals": 1, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Model cost per 1,000 postings",
+      "description": "Model cost of the labels written, per 1,000 labels (re-labels included; the same definition as cost_per_1k_usd of GET /v1/stats). Replay mode reports the recorded cost of each call.",
+      "gridPos": {"h": 4, "w": 6, "x": 11, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT sum(cost_usd) / count() * 1000 AS cost_per_1000\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "currencyUSD", "decimals": 2, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Analyst reviews",
+      "description": "Analyst decisions recorded in the time range (confirmations and overturns).",
+      "gridPos": {"h": 4, "w": 3, "x": 17, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT count() AS reviews\nFROM warehouse.reviews\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Analyst overturn rate",
+      "description": "Share of analyst reviews whose label differs from the model's label.",
+      "gridPos": {"h": 4, "w": 4, "x": 20, "y": 0},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT countIf(overturned = 1) / count() AS overturn_rate\nFROM warehouse.reviews\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit", "decimals": 1, "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "none", "graphMode": "none", "textMode": "value", "justifyMode": "auto", "orientation": "auto", "showPercentChange": false, "wideLayout": true}
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Labels per hour, by label",
+      "description": "Label rows written per hour (UTC), stacked by label.",
+      "gridPos": {"h": 9, "w": 14, "x": 0, "y": 4},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT formatDateTime(toStartOfHour(event_at), '%m-%d %H:00') AS hour,\n       countIf(label = 'ALLOWED') AS ALLOWED,\n       countIf(label = 'NEEDS_REVIEW') AS NEEDS_REVIEW,\n       countIf(label = 'VIOLATING') AS VIOLATING\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))\nGROUP BY hour\nORDER BY hour"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "#338ced"}, "custom": {"fillOpacity": 90, "lineWidth": 0, "gradientMode": "none", "axisPlacement": "auto", "axisSoftMin": 0}},
+        "overrides": [
+          {"matcher": {"id": "byName", "options": "ALLOWED"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#00a888"}}]},
+          {"matcher": {"id": "byName", "options": "NEEDS_REVIEW"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d28e05"}}]},
+          {"matcher": {"id": "byName", "options": "VIOLATING"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#eb6263"}}]}
+        ]
+      },
+      "options": {"xField": "hour", "orientation": "vertical", "stacking": "normal", "groupWidth": 0.7, "barWidth": 0.9, "barRadius": 0.05, "showValue": "never", "xTickLabelRotation": 0, "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom", "calcs": []}, "tooltip": {"mode": "multi", "sort": "none"}}
+    },
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Violations by policy section",
+      "description": "VIOLATING labels written, by the policy section they cite (a label citing two sections counts under each).",
+      "gridPos": {"h": 9, "w": 10, "x": 14, "y": 4},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT section, count() AS violations\nFROM warehouse.labels\nARRAY JOIN policy_sections AS section\nWHERE label = 'VIOLATING'\n  AND $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))\nGROUP BY section\nORDER BY violations DESC, section"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "color": {"mode": "fixed", "fixedColor": "#338ced"}, "custom": {"fillOpacity": 90, "lineWidth": 0, "gradientMode": "none", "axisSoftMin": 0}}, "overrides": []},
+      "options": {"xField": "section", "orientation": "horizontal", "stacking": "none", "groupWidth": 0.7, "barWidth": 0.8, "barRadius": 0.05, "showValue": "always", "legend": {"showLegend": false, "displayMode": "list", "placement": "bottom", "calcs": []}, "tooltip": {"mode": "single", "sort": "none"}}
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Latency p50 / p95 by tier",
+      "description": "Per tier over the labels where the tier ran: tier 0 on the orchestrator's CPU, tiers 1 and 2 the model time of their calls (replay mode reports each call's recorded latency), end to end from enqueue to label written on this stack.",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 13},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "WITH l AS (\n  SELECT * FROM warehouse.labels\n  WHERE $__timeFilter(event_at)\n    AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))\n)\nSELECT tier AS Tier, p50 AS `p50 (ms)`, p95 AS `p95 (ms)`, n AS Labels FROM (\n  SELECT 1 AS o, 'tier 0' AS tier, quantileExact(0.5)(tier0_latency_ms) AS p50, quantileExact(0.95)(tier0_latency_ms) AS p95, count(tier0_latency_ms) AS n FROM l\n  UNION ALL\n  SELECT 2, 'tier 1', quantileExact(0.5)(tier1_latency_ms), quantileExact(0.95)(tier1_latency_ms), count(tier1_latency_ms) FROM l\n  UNION ALL\n  SELECT 3, 'tier 2', quantileExact(0.5)(tier2_latency_ms), quantileExact(0.95)(tier2_latency_ms), count(tier2_latency_ms) FROM l\n  UNION ALL\n  SELECT 4, 'end to end', quantileExact(0.5)(e2e_latency_ms), quantileExact(0.95)(e2e_latency_ms), count(e2e_latency_ms) FROM l\n)\nORDER BY o"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {"custom": {"align": "auto", "cellOptions": {"type": "auto"}}, "color": {"mode": "fixed", "fixedColor": "text"}},
+        "overrides": [
+          {"matcher": {"id": "byRegexp", "options": "p.. \\(ms\\)"}, "properties": [{"id": "unit", "value": "ms"}, {"id": "decimals", "value": 0}]},
+          {"matcher": {"id": "byName", "options": "Labels"}, "properties": [{"id": "unit", "value": "short"}, {"id": "decimals", "value": 0}]}
+        ]
+      },
+      "options": {"showHeader": true, "cellHeight": "sm", "footer": {"show": false, "reducer": ["sum"], "fields": ""}}
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "Model cost per 1,000 postings, by policy version and tier",
+      "description": "Model cost per 1,000 labels written under each policy version, split by the tier that spent it (billed turns of discarded attempts are in the total of the stat above, not here).",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 13},
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {"type": "grafana-clickhouse-datasource", "uid": "warehouse-clickhouse"},
+          "editorType": "sql",
+          "queryType": "table",
+          "format": 1,
+          "rawSql": "SELECT policy_version,\n       sum(tier1_cost_usd) / count() * 1000 AS `tier 1`,\n       sum(tier2_cost_usd) / count() * 1000 AS `tier 2`\nFROM warehouse.labels\nWHERE $__timeFilter(event_at)\n  AND ('__all__' IN (${policy_version:singlequote}) OR policy_version IN (${policy_version:singlequote}))\nGROUP BY policy_version\nORDER BY policy_version"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "currencyUSD", "decimals": 2, "color": {"mode": "fixed", "fixedColor": "#338ced"}, "custom": {"fillOpacity": 90, "lineWidth": 0, "gradientMode": "none", "axisSoftMin": 0}},
+        "overrides": [
+          {"matcher": {"id": "byName", "options": "tier 1"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#338ced"}}]},
+          {"matcher": {"id": "byName", "options": "tier 2"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#9887ef"}}]}
+        ]
+      },
+      "options": {"xField": "policy_version", "orientation": "horizontal", "stacking": "normal", "groupWidth": 0.6, "barWidth": 0.9, "barRadius": 0.05, "showValue": "auto", "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom", "calcs": []}, "tooltip": {"mode": "multi", "sort": "none"}}
+    }
+  ]
+}

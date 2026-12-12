@@ -1,0 +1,696 @@
+{
+ "about": "Served tier-0 outputs (ensemble-fast risk, policy v1 hint signals, detector flags) for the first 100 dev_val postings, and the SDK retry backoff; tests/test_golden.py compares (risk to 1e-6). Rewrite with `labeler intake golden` only for an intended model or rule change.",
+ "prefilter": "ensemble:ensemble_fast (models manifest 2026-12-09T11:24:16+00:00)",
+ "libraries_when_written": {
+  "anthropic": "2.18.0",
+  "google-re2": "1.1.20261208",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1"
+ },
+ "sdk_retry": {
+  "initial_retry_delay": 0.5,
+  "max_retry_delay": 8.0
+ },
+ "items": [
+  {
+   "job_id": "120",
+   "risk": 0.00022197453021930124,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "145",
+   "risk": 0.21159657538620188,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "277",
+   "risk": 0.0005790921947064246,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "285",
+   "risk": 0.00022197453021930124,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "309",
+   "risk": 0.0026890568432779,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "330",
+   "risk": 0.0005806281736610183,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "377",
+   "risk": 0.0416000779677957,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "511",
+   "risk": 0.33344566833150807,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "524",
+   "risk": 0.003498782697375108,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "607",
+   "risk": 0.9126603192634386,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "628",
+   "risk": 8.571685632848705e-05,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "741",
+   "risk": 0.9979342767371264,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "750",
+   "risk": 0.001027915900816716,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "815",
+   "risk": 0.996809958750656,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "826",
+   "risk": 0.9976836597333624,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "844",
+   "risk": 0.9368327783507269,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "860",
+   "risk": 0.9957914705119486,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "993",
+   "risk": 0.006390099287643441,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1009",
+   "risk": 0.004750578819451766,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1034",
+   "risk": 0.10570098278582948,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1035",
+   "risk": 0.0016422731837017655,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1044",
+   "risk": 0.005886743927886343,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1160",
+   "risk": 0.006590438220752797,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1200",
+   "risk": 0.8178674560383046,
+   "hints": [
+    "§4:pattern:requirements:2:124-147",
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1226",
+   "risk": 0.0020377249757984064,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1268",
+   "risk": 0.00041195901159974963,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1319",
+   "risk": 0.008752933577875153,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1348",
+   "risk": 0.0019445731985613442,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1519",
+   "risk": 0.9970316222927618,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1584",
+   "risk": 0.007128737216430165,
+   "hints": [
+    "§5:field:company_profile:0:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1607",
+   "risk": 0.0010217594876558175,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1639",
+   "risk": 0.0019768184255089527,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1850",
+   "risk": 0.001181676498041794,
+   "hints": [
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1858",
+   "risk": 0.9995107779821533,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1864",
+   "risk": 0.0020337407080876367,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1942",
+   "risk": 0.09439644051929788,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1951",
+   "risk": 0.003575433421226458,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "1977",
+   "risk": 0.012204338212915642,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2020",
+   "risk": 0.9991299560376123,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2022",
+   "risk": 0.9990218707920101,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2026",
+   "risk": 0.005786354544203595,
+   "hints": [
+    "§5:field:company_profile:0:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2034",
+   "risk": 0.001327572489460651,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2049",
+   "risk": 0.000919651175436312,
+   "hints": [
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2076",
+   "risk": 0.9989411006272524,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2213",
+   "risk": 0.005391616452851725,
+   "hints": [
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2219",
+   "risk": 0.002534240088369227,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2229",
+   "risk": 0.010925834168498879,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2243",
+   "risk": 0.00048233916493473593,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2260",
+   "risk": 0.00029758491670770084,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2266",
+   "risk": 0.00041745490188743755,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2314",
+   "risk": 0.022048877242241006,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2321",
+   "risk": 0.003933888426374108,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2355",
+   "risk": 0.0005666275569413305,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2399",
+   "risk": 0.00613808473561539,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2438",
+   "risk": 0.0002684181641857526,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2445",
+   "risk": 0.10315266828918565,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2530",
+   "risk": 0.002524493616012711,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2568",
+   "risk": 0.0006457665194771827,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2658",
+   "risk": 0.0047072285918867435,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2660",
+   "risk": 0.000866273816954552,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2695",
+   "risk": 0.001936311802585796,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2746",
+   "risk": 0.04446697562256435,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2768",
+   "risk": 0.026163666756363283,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2809",
+   "risk": 0.0035868607144755693,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2820",
+   "risk": 0.04940527274927984,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2828",
+   "risk": 0.0004972345944957677,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2854",
+   "risk": 0.0018708310590581138,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2905",
+   "risk": 0.00041184416106133037,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2924",
+   "risk": 0.0006558996227581104,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "2961",
+   "risk": 0.00023845978320398265,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3043",
+   "risk": 0.2760177433898119,
+   "hints": [
+    "§5:field:company_profile:0:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3105",
+   "risk": 0.06441895415188315,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3139",
+   "risk": 0.0037225040883392584,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3180",
+   "risk": 0.9983043023284035,
+   "hints": [
+    "§4:pattern:title:1:47-56",
+    "§4:pattern:description:1:310-326",
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3255",
+   "risk": 0.00525301809020976,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3314",
+   "risk": 0.0012295535572068713,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3356",
+   "risk": 0.0028582740055720923,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3361",
+   "risk": 0.0014468011835515634,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3373",
+   "risk": 0.01441909343655911,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3376",
+   "risk": 0.0004278308827341799,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3412",
+   "risk": 0.0006146765437972251,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3425",
+   "risk": 0.0005499434386988187,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3463",
+   "risk": 0.06754898560569692,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3592",
+   "risk": 0.0010943282937566584,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3724",
+   "risk": 0.7271778843851832,
+   "hints": [
+    "§5:field:company_profile:0:-1--1",
+    "§5:field:has_company_logo:1:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3943",
+   "risk": 4.400044896478383e-05,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "3948",
+   "risk": 0.9978228536831302,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4026",
+   "risk": 0.0013331359106293138,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4058",
+   "risk": 0.0062227116879050885,
+   "hints": [
+    "§5:field:company_profile:0:-1--1"
+   ],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4125",
+   "risk": 0.00190518351331496,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4164",
+   "risk": 0.002845642812709905,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4173",
+   "risk": 0.001177394256883382,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4184",
+   "risk": 0.9951778120100127,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4248",
+   "risk": 0.00023170007871733465,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4398",
+   "risk": 0.0003875829461676352,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4401",
+   "risk": 0.0017328250149680785,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4403",
+   "risk": 0.9947357547155705,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4452",
+   "risk": 0.003698780454575011,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4483",
+   "risk": 0.0014734320089693335,
+   "hints": [],
+   "detector_flags": []
+  },
+  {
+   "job_id": "4530",
+   "risk": 0.0004922188993741407,
+   "hints": [],
+   "detector_flags": []
+  }
+ ]
+}

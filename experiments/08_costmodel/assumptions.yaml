@@ -1,0 +1,178 @@
+volume:
+  postings_per_day: {value: 200000, status: given, why: "assignment brief"}
+  peak_factor: {value: 5, status: given, why: "peaks at 5x the average rate"}
+  growth_factor: {value: 10, status: given, why: "growth scenario in the brief"}
+  days_per_month: {value: 30, status: assumed, why: "equals the 30-day re-label window, so a month of postings is the 6.0M a full backfill touches"}
+  latency_slo_s: {value: 60, status: given, why: "a label within 60 s for 95% of items"}
+
+routing:
+  agent_read_share: {value: 1.0, status: assumed, why: "fallback: the chosen cascade reads every posting (tier 0 never ALLOWS a posting unread)"}
+  escalation_rate: {value: 0.24, status: assumed, why: "fallback: share of all postings sent to tier 2, per gold class re-weighted to 4.84% (the evaluation sets are enriched to 25% fraud)"}
+  repair_rate: {value: 0.03, status: assumed, why: "fallback: share of tier-1 answers whose quotes fail verbatim verification and get one repair turn"}
+  needs_review_rate: {value: 0.14, status: assumed, why: "fallback: share of postings that end NEEDS_REVIEW, at 4.84% prevalence"}
+  violating_rate: {value: 0.01, status: assumed, why: "fallback: share of postings labeled VIOLATING, at 4.84% prevalence"}
+  deferred_review_rate: {value: 0.0, status: assumed, why: "fallback: share of postings held for review on a review-only section alone at low tier-0 risk, which can be published while they wait (0 = every review item is held)"}
+  fast_path:
+    agent_read_share: {value: 0.14, status: assumed, why: "fallback: share the agent reads with the tier-0 fast path on (experiments/02_classical/router.md: 86% of production traffic is below the 1% recall point)"}
+    escalation_rate: {value: 0.06, status: assumed, why: "fallback: share of all postings escalated with the fast path on"}
+    needs_review_rate: {value: 0.08, status: assumed, why: "fallback: NEEDS_REVIEW share with the fast path on"}
+    violating_rate: {value: 0.007, status: assumed, why: "fallback: VIOLATING share with the fast path on"}
+  cache_hit_rate: {value: 0.95, status: assumed, why: "estimate path only: share of calls whose static prefix (instructions + policy) is read from the prompt cache. At >=2.3 calls/s the 5-minute cache never goes cold; the rest covers policy or prompt changes and requests landing in a region whose cache is cold. Measured profiles record cache reads and writes as they happened"}
+
+token_estimate:
+  chars_per_token: {value: 3.5, status: assumed, why: "English prose with markup; replaced by `labeler costmodel count-tokens` (Bedrock CountTokens) when token_ratio.json exists"}
+  tier1_instruction_chars: {value: 4500, status: assumed, why: "fallback: tier-1 system prompt without the policy (role, output contract, evidence rules, data-boundary warning)"}
+  tier1_schema_tokens: {value: 250, status: assumed, why: "structured-output JSON schema sent with every request"}
+  hint_chars: {value: 250, status: assumed, why: "tier-0 risk and up to three pattern-hit spans rendered as hints"}
+  answer_tokens: {value: 220, status: assumed, why: "label, sections, two or three verbatim quotes (~40 tokens each), a two-sentence rationale, confidence"}
+  thinking_tokens:
+    claude-haiku-5-5: {value: 300, status: assumed, why: "fallback: adaptive thinking at effort low; billed as output"}
+    claude-sonnet-5-5: {value: 400, status: assumed, why: "fallback: adaptive thinking at effort low; billed as output"}
+    claude-opus-5-5: {value: 500, status: assumed, why: "fallback: adaptive thinking at effort low; billed as output"}
+  repair_extra_input_tokens: {value: 150, status: assumed, why: "verifier message listing the quotes that are not substrings of the posting"}
+  repair_output_tokens: {value: 350, status: assumed, why: "a corrected answer with some thinking"}
+  tier2_instruction_chars: {value: 6000, status: assumed, why: "fallback: escalation-agent system prompt without the policy"}
+  tier2_tool_def_tokens: {value: 700, status: assumed, why: "fallback: three tool definitions: verify_quote, search_precedents, get_section"}
+  tier2_draft_tokens: {value: 350, status: assumed, why: "fallback: tier-1 answer, routing reason and injection flags passed to tier 2"}
+  tier2_calls: {value: 3.0, status: assumed, why: "fallback: model calls per escalated item if the agent used its tools (max_tool_calls is 4); measured runs show about one call"}
+  tier2_tool_result_tokens: {value: 600, status: assumed, why: "fallback: per tool round, three precedents of ~180 tokens or a short verification result"}
+  tier2_output_per_call: {value: 700, status: assumed, why: "fallback: thinking plus a tool call or the final answer"}
+
+latency:
+  tier1_call_s: {value: 3.0, status: assumed, why: "fallback: Haiku 5.5, ~1.1k input + ~0.5k output tokens"}
+  tier2_call_s: {value: 9.0, status: assumed, why: "fallback: Opus 5.5 per call with thinking"}
+
+quotas:
+  tpm:
+    claude-haiku-5-5: {value: 10000000, status: sourced, why: "cross-region (us.) tokens per minute, adjustable; the global profile has a separate quota of the same size"}
+    claude-sonnet-5-5: {value: 6000000, status: sourced, why: "cross-region (us.) tokens per minute, adjustable"}
+    claude-opus-5-5: {value: 30000000, status: sourced, why: "cross-region (us.) tokens per minute, adjustable"}
+  output_burndown:
+    claude-opus-5-5: {value: 10, status: sourced, why: "one output token consumes 10 quota tokens"}
+    claude-haiku-5-5: {value: 10, status: assumed, why: "not published for Haiku 5.5; the newest published rate (Opus 5.5, Sonnet 5, Opus 5) is 10x, so 10x is the conservative choice"}
+    claude-sonnet-5-5: {value: 10, status: assumed, why: "not published for Sonnet 5.5; same reasoning as Haiku 5.5"}
+  cache_read_counts: {value: false, status: sourced, why: "cache-read tokens are not counted toward the quota"}
+  tokens_per_day: {value: 700000000, status: sourced, why: "Cross-Model Max Tokens Per Day, bedrock-runtime endpoint, per account and Region; not adjustable in Service Quotas (a Support limit-increase case can be considered); AWS estimates the count from on-demand pricing, so the raw-token comparison here is first-order"}
+
+backfill:
+  items_full: {value: 6000000, status: given, why: "re-label the last 30 days (200k x 30)"}
+  target_hours_affected: {value: 24, status: assumed, why: "an affected-scope re-label finishes within a day, so the next weekly change never overlaps"}
+  target_hours_full: {value: 72, status: assumed, why: "a full re-label (decision text or edge cases changed) runs over a weekend"}
+  needs_review_share_of_window: {value: 0.15, status: assumed, why: "fallback: NEEDS_REVIEW and VIOLATING postings always re-run; replaced by the measured share of the chosen run"}
+  dedicated_account_regions: {value: 3, status: assumed, why: "a separate AWS account for re-labels calls the us.* profiles from us-west-2, us-east-1 and us-east-2; quotas are per account and per Region"}
+
+media:
+  share_with_images: {value: 0.15, status: assumed, why: "postings with at least one image (logo, flyer, screenshot); the EMSCAD data has none, so this is a planning number"}
+  images_per_posting: {value: 1.5, status: assumed, why: "mean over postings that have images"}
+  image_long_edge_px: {value: 1000, status: assumed, why: "images are downscaled to a 1000 px long edge before the model sees them"}
+  image_aspect: {value: 0.75, status: assumed, why: "short/long edge ratio of a typical flyer or screenshot"}
+  link_fetch_gb_s: {value: 0.75, status: assumed, why: "512 MB Lambda for 1.5 s per fetch (redirect chain, head of page)"}
+
+review:
+  minutes_per_review: {value: 1.5, status: assumed, why: "the UI shows the cited sections with highlighted verbatim evidence, so most decisions take one read of the posting"}
+  productive_hours_per_shift: {value: 6, status: assumed, why: "8-hour shift minus breaks, calibration and appeals"}
+  coverage_factor: {value: 1.4, status: assumed, why: "7-day coverage with 5-day working weeks (7/5)"}
+  audit_allowed_per_day: {value: 300, status: assumed, why: "stratified random sample of ALLOWED decisions for recall estimation"}
+  audit_violating_per_day: {value: 100, status: assumed, why: "random sample of automatic VIOLATING decisions for precision"}
+  loaded_usd_per_hour: {value: 30, status: assumed, why: "fully loaded analyst cost, for scale only; the comparison table shows 20 and 40 too"}
+
+infra:
+  tier0_vcpu_s:
+    value: 0.04
+    status: assumed
+    why: "fallback: TF-IDF LR + LightGBM on one vCPU; replaced by the p95 in experiments/02_classical/latency.json"
+  tasks_1x:
+    value:
+      api: {count: 2, vcpu: 0.5, gb: 1}
+      relay: {count: 1, vcpu: 0.25, gb: 0.5}
+      orchestrator: {count: 2, vcpu: 0.5, gb: 1}
+      model_worker_tier1: {count: 2, vcpu: 0.5, gb: 1}
+      model_worker_tier2: {count: 2, vcpu: 0.5, gb: 2}
+      backfill_scale_out: {count: 0.4, vcpu: 1, gb: 2}
+    status: assumed
+    why: "a service per role, two tasks each for availability (one relay: ECS replaces it and the outbox keeps what it has not sent). Memory above the peaks measured in experiments/23_warehouse (API 272, relay 213, orchestrator 357, tier-1 worker 338, tier-2 worker 1,044 MiB). CPU at the 5x peak from experiments/16_model_jobs: the orchestrator spends 22 ms per posting with tier 0 (0.26 vCPU at 11.6 postings/s); a model worker holds 32 calls in flight, against 41 tier-1 and 17 tier-2 calls in flight at the peak. backfill_scale_out: extra orchestrator and model-worker tasks while a re-label runs, as a month average"
+  tasks_10x:
+    value:
+      api: {count: 4, vcpu: 1, gb: 2}
+      relay: {count: 2, vcpu: 0.5, gb: 1}
+      orchestrator: {count: 6, vcpu: 0.5, gb: 1}
+      model_worker_tier1: {count: 13, vcpu: 0.5, gb: 1}
+      model_worker_tier2: {count: 6, vcpu: 0.5, gb: 2}
+      backfill_scale_out: {count: 3, vcpu: 1, gb: 2}
+    status: assumed
+    why: "the processes config/kafka_topics.yaml sizes for the 10x peak (6 orchestrators at half a core, 13 tier-1 and 6 tier-2 model workers at 32 calls in flight each), held all month: conservative, since autoscaling on lag runs fewer off peak"
+  aurora_1x: {value: {instance: aurora_pg_r7g_large_hour, count: 2, storage_gb: 600, io_per_item: 30}, status: assumed, why: "writer plus a reader in a second AZ; 13 months hot at ~8 KB per posting with label history. Keycloak's and Grafana's databases are two more databases on this cluster (keycloak_db, grafana below)"}
+  aurora_10x: {value: {instance: aurora_pg_r7g_2xlarge_hour, count: 3, storage_gb: 6000, io_per_item: 30}, status: assumed, why: "larger writer, two readers; same retention"}
+  opensearch_1x: {value: {instance: opensearch_r7g_large_hour, count: 3, gb_per_node: 100}, status: assumed, why: "analyst search and precedent retrieval over 90 days (~18M documents, one replica), three AZs"}
+  opensearch_10x: {value: {instance: opensearch_r7g_xlarge_hour, count: 6, gb_per_node: 400}, status: assumed, why: "same 90-day window at 10x volume"}
+  aurora_instance_memory_gib:
+    value: {aurora_pg_r7g_large_hour: 16, aurora_pg_r7g_2xlarge_hour: 64}
+    status: sourced
+    why: "memory of db.r7g.large and db.r7g.2xlarge (attribute `memory` of the AWS Price List rows whose SKUs experiments/08_costmodel/infra_prices.yaml records); the default max_connections of Aurora PostgreSQL is LEAST(DBInstanceClassMemory/9531392, 5000) (Aurora User Guide, 'Maximum connections to an Aurora PostgreSQL DB instance'), and DBInstanceClassMemory is somewhat below the instance memory"
+  app_db_pool_per_task: {value: 16, status: assumed, why: "the default of LABELER_DB_POOL_SIZE (src/labeler/app/db.py): connections one role process keeps at most"}
+  keycloak_1x:
+    value: {count: 2, vcpu: 0.5, gb: 2}
+    status: assumed
+    why: "ECS Fargate; two tasks for availability (the marketplace needs a token to submit, analysts to sign in). Memory: Keycloak's sizing guide puts an instance at 1,250 MB with realm caches and 10,000 cached sessions; 561 MiB was the peak measured in experiments/23_warehouse (1,536 MiB cap). CPU: the guide allocates 1 vCPU per 15 password logins or per 120 client-credential or refresh-token grants a second; analysts sign in a few times a day, refresh every 4 minutes (300 s tokens), and the marketplace takes a client-credential token every 5 minutes"
+  keycloak_10x: {value: {count: 2, vcpu: 0.5, gb: 2}, status: assumed, why: "ten times the analysts is still far below one vCPU of logins and refreshes"}
+  keycloak_db:
+    value: {pool_per_task: 100, storage_gb: 1}
+    status: assumed
+    why: "its own database on the Aurora cluster, no cluster of its own. pool_per_task: Keycloak's default db-pool-max-size (Keycloak server configuration); experiments/24_keycloak saw at most 4 Keycloak connections and 74 MiB for both databases together on one PostgreSQL. Storage: one realm, its users and sessions, inside aurora.storage_gb; Keycloak's guide budgets 1,400 write IOPS per 100 logins, logouts and refreshes a second, and this load is under one a second, so the I/O is inside aurora.io_per_item"
+  grafana_1x:
+    value: {count: 1, vcpu: 0.5, gb: 1, db_connections: 10}
+    status: assumed
+    why: "ECS Fargate, one task: dashboards are off the labeling path and ECS replaces a failed task; 548 MiB was the peak measured in experiments/23_warehouse (768 MiB cap). Its own state (users from Keycloak sign-ins, preferences, dashboards made in the UI) in a database on the Aurora cluster, with [database] max_open_conn set to 10; its panels query ClickHouse"
+  grafana_10x: {value: {count: 2, vcpu: 0.5, gb: 1, db_connections: 10}, status: assumed, why: "a second task for ten times the analysts; both share the database on Aurora"}
+  clickhouse_1x:
+    value: {instance: ec2_r7g_xlarge_hour, memory_gib: 32}
+    status: assumed
+    why: "self-hosted on one EC2 instance (single AZ; the events stay in Kafka for 7 days, so a replaced instance re-loads what it missed). ClickHouse's usage recommendations: 32 GB of RAM or more, below 16 GB only with tuning and without the Kafka integration this warehouse loads through, and up to ~200 GB of compressed data as much memory as data; 13 months at 1x are under 32 GB (clickhouse_disk). The 259 MiB peak of experiments/23_warehouse holds 528 rows and does not size months of data"
+  clickhouse_10x: {value: {instance: ec2_r7g_2xlarge_hour, memory_gib: 64}, status: assumed, why: "13 months at 10x exceed 200 GB compressed; 64 GiB keeps several months, far more than the dashboard's default last 24 hours, in the page cache"}
+  clickhouse_disk:
+    value: {bytes_per_row: 200, retention_months: 13, merge_headroom: 2.0, root_gb: 20}
+    status: assumed
+    why: "bytes_per_row: compressed size of one label_events row (deploy/clickhouse/init/01-warehouse.sql: 40 columns, most LowCardinality or numeric, default LZ4); not measured, the end-to-end run holds only 528 rows. One row per label written (live and re-label) and per analyst review. retention_months: as S3 (a year plus a month). merge_headroom: a merge writes the new part before it drops the old ones. root_gb: system and ClickHouse binaries. gp3 includes 3,000 IOPS and 125 MiB/s"
+  msk_1x:
+    value: {broker: msk_kafka_m7g_large_hour, brokers: 3}
+    status: assumed
+    why: "MSK provisioned, three Standard brokers in three AZs (DESIGN.md; replication 3 and min.insync.replicas 2 in config/kafka_topics.yaml, as MSK's best practices advise). kafka.m7g.large is the smallest non-burstable size; MSK recommends at most 1,000 partition replicas per kafka.m7g.large broker, against the replicas the topic config gives (infra_sizing in results.json)"
+  msk_10x: {value: {broker: msk_kafka_m7g_xlarge_hour, brokers: 3}, status: assumed, why: "one size up for ten times the records: broker CPU under this load is not measured, and MSK advises CPU (user + system) under 60% so that two brokers can carry a third one's leaders during patching"}
+  kafka:
+    disk_max_utilization: {value: 0.7, status: assumed, why: "broker storage holds every topic's retention of live traffic plus a full re-label of the 30-day window (all of it stays on disk until its retention ends) and is then at most 70% full: MSK's best practices alarm at 85% KafkaDataLogsDiskUsed, and broker storage cannot shrink"}
+    cross_az_share: {value: 0.6667, status: assumed, why: "partition leaders spread evenly over brokers in three AZs, so a client in one AZ reaches a leader in another for two partitions of three; replication between brokers is free (Amazon MSK pricing), client traffic between AZs is billed on the sending and the receiving side (AWS CUR user guide, data transfer within a Region)"}
+    consumer_groups: {value: {label-events: 2}, status: assumed, why: "each topic is read by one consumer group, except label-events: the warehouse (clickhouse-warehouse) and the marketplace's search, feeds and alerts"}
+    offsets_partitions: {value: 50, status: assumed, why: "__consumer_offsets at Kafka's default offsets.topic.num.partitions, replicated three times"}
+    events_per_review: {value: 2.5, status: assumed, why: "fallback: outbox events per analyst review; replaced by the count from experiments/23_warehouse/results.json"}
+  kafka_bytes:
+    label_request: {value: 600, status: assumed, why: "fallback: ids, lane, deadline and the envelope"}
+    model_call_tier1: {value: 10000, status: assumed, why: "fallback: a model call carries the posting (2,676 characters of text on average, measured.json), the policy version and the cascade state"}
+    model_call_tier2: {value: 13000, status: assumed, why: "fallback: as tier 1 plus tier 1's answer"}
+    model_result_tier1: {value: 4000, status: assumed, why: "fallback: the answer, usage and the run record"}
+    model_result_tier2: {value: 4000, status: assumed, why: "fallback: as tier 1"}
+    label_event: {value: 1100, status: assumed, why: "fallback: posting.labeled and label.written envelopes"}
+    label_events_per_posting: {value: 2.0, status: assumed, why: "fallback: posting.labeled and label.written per labeled posting"}
+  apigw_requests_per_item: {value: 2, status: assumed, why: "submit plus one result read; results are pushed as events, not polled"}
+  analyst_requests_per_day: {value: 100000, status: assumed, why: "50 analysts x 2,000 UI calls"}
+  s3_kb_per_item: {value: 12, status: assumed, why: "raw posting, decision record and compressed model trace"}
+  s3_retention_months: {value: 13, status: assumed, why: "a year of history plus one month for year-over-year audits"}
+  s3_puts_per_item: {value: 1, status: assumed, why: "one trace object per item (posting and decision are batched)"}
+  log_kb_per_item: {value: 2, status: assumed, why: "structured logs carry ids, timings and tokens, never posting text"}
+  custom_metrics: {value: 150, status: assumed, why: "per-tier latency, tokens, cost, label mix, consumer lag, drift signals"}
+  vpc_endpoints: {value: 6, status: assumed, why: "bedrock-runtime, logs, monitoring, ecr.api, ecr.dkr, secretsmanager (S3 uses a free gateway endpoint; MSK, Aurora, OpenSearch and ClickHouse are inside the VPC)"}
+  azs: {value: 2, status: assumed, why: "two availability zones for the VPC endpoints"}
+  vpc_endpoint_gb_per_item: {value: 0.00003, status: assumed, why: "~30 KB per item across Bedrock requests and responses and logs"}
+
+service_tiers:
+  basic:
+    design: {value: haiku_cached, status: assumed, why: "tier 0 + Haiku on every item with prompt caching, no tier 2: NEEDS_REVIEW goes back to the customer"}
+    usd_per_1k: {value: 2.0, status: assumed, why: "list price per 1,000 postings; about 2.3x the cost"}
+  pro:
+    design: {value: chosen, status: assumed, why: "the full cascade (tier 0, Haiku, Opus escalation with precedents), custom policy packs, re-labels, analyst UI; the customer's analysts review"}
+    usd_per_1k: {value: 15.0, status: assumed, why: "list price per 1,000 postings; about 2.6x the measured cost, so the margin stays above 50% up to a 30% escalation rate (section 3)"}
+  enterprise:
+    design: {value: chosen, status: assumed, why: "the full cascade on a dedicated stack with geo-pinned inference, own keys, SSO, higher SLA"}
+    usd_per_1k: {value: 20.0, status: assumed, why: "list price per 1,000 postings, plus the platform fee below"}
+    platform_fee_month: {value: 5000, status: assumed, why: "covers a dedicated stack (database, search, workers) for one customer"}
+    dedicated_infra_share: {value: 1.0, status: assumed, why: "the Enterprise customer pays for a full copy of the 1x infrastructure"}
+  managed_review_usd_per_item: {value: 1.25, status: assumed, why: "optional add-on: our analysts review the customer's NEEDS_REVIEW items"}
